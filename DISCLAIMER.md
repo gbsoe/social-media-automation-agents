@@ -1,6 +1,6 @@
 # Disclaimer and limitation of liability
 
-**Version 3. Last updated: 25 December 2026**
+**Version 4. Last updated: 25 December 2026**
 
 **Read this before you use this project. It limits the liability of the author and puts the responsibility on you.**
 
@@ -8,6 +8,7 @@
 
 - You use this project at your own risk. You alone answer for what you do with it.
 - Fraud, spam, copyright violations and every other illegal use are strictly against the purpose of this project.
+- No politics. The author never works for politics, in any country, and has no part in any political use of this project.
 - There is no warranty. To the fullest extent that the law allows, the author is not liable for anything that you or anyone else does with it.
 - This is not legal, tax, financial or other professional advice.
 
@@ -62,6 +63,8 @@ The Project is meant only for honest publishing by a brand or person on their ow
 - l. anything else that breaks a law, a court order or another person's rights.
 
 Whoever does this acts alone, against the purpose of the Project, and without any connection to the Author. The Author may give information to the authorities where the law requires or allows it.
+
+**No politics, in any country.** It is a ground rule of the Author never to work for politics: not for a political party, candidate, politician, campaign or other political group. If one of them uses the Project, it does so without the Author. The Author is not part of it, does not support it, and has no connection with it. Nobody may say or suggest anything else. The Author asks everyone not to use the Project for political purposes. This does not change the licenses in section 2.3.
 
 ## 5. Laws, permissions and platform rules
 

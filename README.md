@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.18)
+**Last updated:** 25 December 2026 (version 8.19)
 
 ## Want it set up for you?
 
@@ -33,6 +33,8 @@ It works for any brand and any country. Everything that differs is a setting in 
 - Every month: one call, a check of the tools and keys, repairs, answers and small changes. All monthly work together is up to 10 hours.
 
 Not included: advertising, AI plans and other subscriptions, the computer, filming and photos. The agreement has the full list, the refund rules and the limits.
+
+**No politics.** I never work for political parties, candidates or campaigns, in any country.
 
 Work starts within 10 working days after the payment. Paid work follows that agreement and is not part of the free project.
 
@@ -186,7 +188,7 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 ## Disclaimer
 
-**You use this project at your own risk, and you alone are responsible for what you do with it.** Fraud, spam, copyright violations and every other illegal use are strictly against its purpose. It comes without any warranty, and it is not legal or other professional advice. To the fullest extent that the law allows, the author is not liable for any use or misuse, by you or by anyone else.
+**You use this project at your own risk, and you alone are responsible for what you do with it.** Fraud, spam, copyright violations and every other illegal use are strictly against its purpose. The author never works for politics, in any country, and has no part in any political use of this project. It comes without any warranty, and it is not legal or other professional advice. To the fullest extent that the law allows, the author is not liable for any use or misuse, by you or by anyone else.
 
 The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
@@ -194,6 +196,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.19 | No politics, in any country: in the offer, the disclaimer and the service agreement |
 | 25 December 2026 | 8.18 | The service agreement has a consent for posting through Chrome |
 | 25 December 2026 | 8.17 | TikTok and Reddit: posting through Chrome with your consent, and what can happen |
 | 25 December 2026 | 8.16 | The paid setup, training and support are remote |

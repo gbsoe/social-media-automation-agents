@@ -2,7 +2,7 @@
 
 > This is the standard agreement for the [paid setup](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.3, 25 December 2026
+> Version 1.4, 25 December 2026
 
 ## 1. Key terms
 
@@ -159,6 +159,7 @@ Whoever ends the agreement does so in writing and gives the reason.
 
 - The Client decides what is published. It is responsible for every post that it approves, also when AI made it: facts, prices, photo and music rights, advertising rules and AI labels.
 - The Client follows the law and the platforms’ terms. It does not use the Automation for fraud, spam, fake accounts, fake reviews, copied work or illegal products. The Provider may refuse or pause work on such content.
+- **No politics:** it is a ground rule of the Provider never to work for politics, in any country. The Client confirms that it is not a political party, candidate, politician, campaign or other political group, and does not act for one. It does not use the Automation for political content, such as posts for or against a party, a candidate or a vote. If it does, the Provider may stop the work at once, and this counts as a serious breach in section 7.
 - If somebody makes a claim against the Provider because of the Client’s content, products or accounts, the Client pays the damages and reasonable legal costs, except for the part that the Provider caused.
 
 ## 9. Accounts and security
