@@ -1,6 +1,6 @@
-# Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
+# Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.4)
+Last updated: 25 December 2026 (version 8.5)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -21,7 +21,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 | [guide-google.md](guide-google.md) | You and Claude Code, for Google Analytics, Google Ads, and what to do when you are signed out |
 | [guide-care.md](guide-care.md) | You. Account safety before the first post, the monthly update, and photo and music rights |
 
-> **Read the [disclaimer](https://github.com/gbsoe/social-media-automation/blob/main/DISCLAIMER.md) first.** You use this guide at your own risk, and you alone are responsible for what you publish. Fraud, spam, copyright violations and every other illegal use are strictly against its purpose. To the fullest extent that the law allows, the author is not liable for any use or misuse, by you or by anyone else.
+> **Read the [disclaimer](https://github.com/gbsoe/social-media-automation-agents/blob/main/DISCLAIMER.md) first.** You use this guide at your own risk, and you alone are responsible for what you publish. Fraud, spam, copyright violations and every other illegal use are strictly against its purpose. To the fullest extent that the law allows, the author is not liable for any use or misuse, by you or by anyone else.
 
 ## Part 1: read this first (for people)
 
@@ -284,7 +284,7 @@ Show the person what you did, and wait before the next step. Run the commands yo
 
 ### Step 1: ask, then write `config.md`
 
-**First, the disclaimer.** Give the person the link to the [disclaimer](https://github.com/gbsoe/social-media-automation/blob/main/DISCLAIMER.md) and ask them to read it. Go on only when they type `I have read and accept the disclaimer`. Write `DISCLAIMER_ACCEPTED` in `config.md`, with the date and their name. Never accept it for them, and do not explain it as legal advice. Without it, stop here.
+**First, the disclaimer.** Give the person the link to the [disclaimer](https://github.com/gbsoe/social-media-automation-agents/blob/main/DISCLAIMER.md) and ask them to read it. Go on only when they type `I have read and accept the disclaimer`. Write `DISCLAIMER_ACCEPTED` in `config.md`, with the date and their name. Never accept it for them, and do not explain it as legal advice. Without it, stop here.
 
 Then ask for these and record the answers. Leave a line marked MISSING when there is no answer. Never guess.
 

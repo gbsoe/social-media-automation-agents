@@ -1,4 +1,4 @@
-# Social media automation using Claude Code and OpenCode
+# Social media automation agents, using Claude Code and OpenCode
 
 A step-by-step guide to run a brand's social media with an AI coding agent, Claude Code or OpenCode: it prepares a week of posts, you approve them in one chat box, and a plain script publishes them on time. It can also read your Google Analytics numbers and prepare Google Ads drafts.
 
@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.4)
+**Last updated:** 25 December 2026 (version 8.5)
 
 ## Choose your agent
 
@@ -151,6 +151,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.5 | New title and address: social-media-automation-agents. The old link still works |
 | 25 December 2026 | 8.4 | Computer for a local AI model: GB10 with 128 GB or Mac Studio with 96 GB. Stronger locks with a sandbox, and times and names that match the scripts |
 | 25 December 2026 | 8.3 | Local AI model: llama.cpp on Linux and Windows, oMLX on a Mac, Ollama as the easiest. A second computer table in the main guide |
 | 25 December 2026 | 8.2 | Which computer to buy for a local AI model: Mac mini, Mac Studio, mini PC or GB10 |
@@ -177,7 +178,7 @@ GitHub: [@gbsoe](https://github.com/gbsoe). LinkedIn: [georgebsumantri](https://
 
 Copyright 2026 George B Sumantri. This guide is under [CC BY 4.0](LICENSE): you may use, share and change it, also for business, if you give credit.
 
-Credit it like this: "Social media automation using Claude Code and OpenCode" by George B Sumantri ([@gbsoe](https://github.com/gbsoe)), https://github.com/gbsoe/social-media-automation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Say if you changed something.
+Credit it like this: "Social media automation agents, using Claude Code and OpenCode" by George B Sumantri ([@gbsoe](https://github.com/gbsoe)), https://github.com/gbsoe/social-media-automation-agents, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Say if you changed something.
 
 ## Open source projects used
 
