@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.16)
+**Last updated:** 25 December 2026 (version 8.17)
 
 ## Want it set up for you?
 
@@ -93,8 +93,20 @@ The scripts need the folders `.claude` and `.opencode` inside `code`. If you do 
 | Instagram | Automatic, after approval |
 | Threads | Automatic, after approval. Off until you turn it on |
 | YouTube Shorts and longer videos | Automatic, after approval. Off until you turn it on |
-| TikTok | Prepared by the agent, scheduled by a person in TikTok Studio, once a week |
-| Reddit | Prepared by the agent. It opens in your Chrome, and a person clicks Post. Off until you turn it on |
+| TikTok | Prepared by the agent. After approval, a person schedules it in TikTok Studio once a week, or the agent posts it through Chrome [with your consent](#posting-through-chrome-only-with-your-consent) |
+| Reddit | Prepared by the agent. After approval, a person clicks Post, or the agent posts it through Chrome [with your consent](#posting-through-chrome-only-with-your-consent). Off until you turn it on |
+
+### Posting through Chrome, only with your consent
+
+On TikTok and Reddit, the agent can control Chrome and post for you. You only approve the content first. Turn this on only if the owner of the account agrees to these consequences:
+
+- **Your account is at risk.** Both platforms are reported to restrict automated posting. They can limit, suspend or remove the account, and you may not get it back.
+- **It can stop at any time.** Chrome or the website can block the agent. Then a person finishes the post by hand.
+- **The risk is yours.** The [disclaimer](DISCLAIMER.md) applies.
+
+The author has tested this on real accounts, and so far it is still fine. That is no promise for your account.
+
+**Not in the ready scripts yet:** the rules in version 0.9.2 keep the agent away from TikTok and Reddit, so with these scripts a person still does the last step. Claude in Chrome is also reported to refuse Reddit at the moment.
 
 ## Official API pages
 
@@ -182,6 +194,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.17 | TikTok and Reddit: posting through Chrome with your consent, and what can happen |
 | 25 December 2026 | 8.16 | The paid setup, training and support are remote |
 | 25 December 2026 | 8.15 | The paid service includes updates to the agents |
 | 25 December 2026 | 8.14 | The service agreement for the paid setup, and what the price covers |

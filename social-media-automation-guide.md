@@ -1,6 +1,6 @@
 # Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.16)
+Last updated: 25 December 2026 (version 8.17)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -820,7 +820,7 @@ A scheduled video cannot be edited, only deleted and scheduled again. TikTok Stu
 
 | Way | Result |
 |---|---|
-| Claude Code clicks through TikTok in Chrome | It can be done, but not used here. TikTok's terms are reported to forbid automated scripts without its written permission, and the brand's account could be restricted or removed. Ask TikTok first if you want to use it |
+| Claude Code clicks through TikTok in Chrome | Possible, but only with the consent of the account's owner, and not in the ready scripts yet. TikTok's terms are reported to forbid automated scripts without its written permission, and the brand's account could be restricted or removed. The author has tested it on real accounts, and so far it is still fine. [Read the consequences first](https://github.com/gbsoe/social-media-automation-agents#posting-through-chrome-only-with-your-consent) |
 | Our own app posts through TikTok's API | Posts stay private until TikTok audits the app, and the audit is not for a tool that only posts to your own accounts |
 | Our own app sends a draft to the TikTok inbox | Not easier: the text does not come along, each video must be opened and finished in the TikTok app, and only 5 can wait at a time. TikTok also does not approve apps for private use, and does not say whether a draft from a test app can be made public |
 | A posting service that TikTok has approved | Works officially. The brand connects the account once on the service's website, and the service then holds access to it |
