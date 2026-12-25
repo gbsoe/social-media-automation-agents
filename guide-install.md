@@ -1,6 +1,6 @@
 # Install everything on the computer
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 7.4)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -181,8 +181,42 @@ Work in normal Windows, not in WSL: Claude in Chrome does not work there.
 
 ## 5. For all three: Chrome, the folder and the first chat
 
-1. **Make the folder** in your home folder, for example `social-mybrand-sg`, and put all the guide files in it.
-2. **Open a terminal in it:** type `cd `, with a space, drag the folder into the window, and press Enter.
+1. **Make the folders.** One main folder, and in it one folder for each brand and country:
+
+   ```
+   your home folder/
+     social/
+       social-mybrand-sg/      one brand in one country, with all the guide files in it
+       social-mybrand-id/      the next country, only when the first one runs well
+     .config/
+       social-mybrand-sg/      key files, for example from Google
+   another drive/
+     social-backup/            BACKUP_FOLDER, never on the same drive
+   ```
+
+   | System | Main folder |
+   |---|---|
+   | Ubuntu | `/home/you/social` |
+   | Mac | `/Users/you/social` |
+   | Windows | `C:\social` |
+
+   To make them, type in the terminal:
+
+   ```bash
+   mkdir -p ~/social/social-mybrand-sg ~/.config/social-mybrand-sg
+   ```
+
+   On Windows, in PowerShell:
+
+   ```powershell
+   mkdir C:\social\social-mybrand-sg, $HOME\.config\social-mybrand-sg
+   ```
+
+   - **Not in Desktop, Documents or Downloads.** iCloud and OneDrive can move or lock files there, and a Mac can stop scheduled jobs from reading them.
+   - **No spaces** and no special letters in the names.
+   - **Open the agent in the brand's folder, never in `social/` itself.** Then it sees only that brand.
+   - **Do not move a folder later.** The scheduled jobs hold its address.
+2. **Open a terminal in it:** type `cd `, with a space, drag the brand's folder into the window, and press Enter.
 3. **With Claude Code:**
    - Type `claude`, sign in with the brand's Claude account, and say yes when it asks whether you trust the folder.
    - Open Chrome and make a new profile called "Claude work". In that profile, install "Claude" from the [Chrome Web Store](https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn) and sign it in with the same Claude account.

@@ -1,6 +1,6 @@
 # Tools, plugins and MCP servers
 
-Last updated: 25 December 2026 (version 7.3)
+Last updated: 25 December 2026 (version 7.4)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -29,7 +29,7 @@ Add one only when you have the need, after the first two good weeks.
 
 | Extra | Add it when | Works with | Good to know |
 |---|---|---|---|
-| **Google Analytics MCP** (Google's own) | You want to ask in the chat how many visits came from social media | Both | Free. It only reads, unless you switch writing on. Leave that off. Google calls it experimental, and the setup needs a Google Cloud project |
+| **Google Analytics MCP** (Google's own) | You want to ask in the chat how many visits came from social media | Both | Free. It only reads, unless you switch writing on. Leave that off. Google calls it experimental, and the setup needs a Google Cloud project. For the weekly numbers use the script in [guide-google.md](guide-google.md) |
 | **ElevenLabs MCP** (ElevenLabs' own) | You want to try voices in the chat | Both | It uses the credits of your ElevenLabs plan and does not count toward `AI_MONTHLY_LIMIT_USD`. For the weekly videos keep the script |
 | **security-guidance** plugin (Anthropic) | The agent writes or changes scripts | Claude Code | It looks for leaked keys and unsafe code. It is reported to be on already in new versions |
 | **code-review** plugin (Anthropic) | Before you use a changed script for real | Claude Code | It uses more of your plan than normal work, so use it only for scripts |
@@ -71,6 +71,7 @@ With OpenCode, ask for the same check in words: "Review tools/publish.mjs for le
 | A plugin that can change the shop, such as Shopify's AI Toolkit | The product list is public, and the script reads it without any access to the shop |
 | MCP servers for email, files or a bank, in this folder | Not needed here, and text from a website could trick the agent into using them |
 | Tools that hide that a robot is working, or that solve human checks | The brand can lose its accounts |
+| Graphify and other "map of the code" tools | They help in big projects with hundreds of files. Here the agent can read all scripts in one go, so it is one more thing to install and update |
 | Plugins from makers you do not know | A plugin can run programs on your computer |
 
 ## 5. Rules for every extra
@@ -94,4 +95,5 @@ Read on 25 December 2026, some as copies from the days or weeks before.
 - Google Analytics MCP: https://github.com/googleanalytics/google-analytics-mcp
 - ElevenLabs MCP: https://github.com/elevenlabs/elevenlabs-mcp (the old local version, which points to the new hosted one)
 - Shopify AI Toolkit: https://shopify.dev/docs/apps/build/ai-toolkit
+- Graphify: https://github.com/safishamsi/graphify
 - Chrome DevTools MCP: https://github.com/ChromeDevTools/chrome-devtools-mcp

@@ -1,12 +1,12 @@
 # Social media automation using Claude Code and OpenCode
 
-A step-by-step guide to run a brand's social media with an AI coding agent, Claude Code or OpenCode: it prepares a week of posts, you approve them in one chat box, and a plain script publishes them on time.
+A step-by-step guide to run a brand's social media with an AI coding agent, Claude Code or OpenCode: it prepares a week of posts, you approve them in one chat box, and a plain script publishes them on time. It can also read your Google Analytics numbers and prepare Google Ads drafts.
 
 It works for any brand and any country. Everything that differs is a setting in one file.
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.3)
+**Last updated:** 25 December 2026 (version 7.4)
 
 ## Choose your agent
 
@@ -41,6 +41,7 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 | [guide-meta.md](guide-meta.md) | Facebook, Instagram and Threads |
 | [guide-youtube.md](guide-youtube.md) | YouTube |
 | [guide-reddit.md](guide-reddit.md) | Reddit |
+| [guide-google.md](guide-google.md) | Google Analytics, Google Ads, and what to do when you are signed out |
 
 ## How it works
 
@@ -125,6 +126,7 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.4 | Google Analytics and Google Ads, step by step through the API or Chrome. Which folders to make on the computer. Signing in again when an account signs you out |
 | 25 December 2026 | 7.3 | Tools, plugins and MCP servers for Claude Code and OpenCode |
 | 25 December 2026 | 7.2 | AI models and costs: Claude Pro with Sonnet and Haiku, DeepSeek Flash, local models. How to start in the terminal |
 | 25 December 2026 | 7.1 | Install guide for Ubuntu, Mac mini and Windows, system versions, Reddit |

@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 7.3)
+Last updated: 25 December 2026 (version 7.4)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -18,6 +18,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 | [guide-youtube.md](guide-youtube.md) | Claude Code, and the owner of the YouTube channel |
 | [guide-meta.md](guide-meta.md) | Claude Code, and the owner of the Facebook and Instagram accounts |
 | [guide-reddit.md](guide-reddit.md) | You and Claude Code, if you use Reddit |
+| [guide-google.md](guide-google.md) | You and Claude Code, for Google Analytics, Google Ads, and what to do when you are signed out |
 
 ## Part 1: read this first (for people)
 
@@ -87,6 +88,16 @@ Four limits:
 > **If it stops again,** Claude does not keep trying. It offers another way, or leaves that part out.
 >
 > **If the website limits or closes the account, you cannot simply undo it.** Claude stops using Chrome there. If it is an account that you post with, type `stop posting`. Then follow the website's own appeal steps. Claude never uses tools that hide that it is a robot.
+
+**Sometimes you must sign in again**
+
+Google, Facebook, Instagram, TikTok, Reddit and the other websites sign you out from time to time. That is normal.
+
+- **In Chrome:** the agent stops and tells you. Sign in by hand, then type `continue`.
+- **For automatic posts:** you get an alert when a key has ended or ends soon. Posts wait and never go out late by themselves.
+- **Never type a password or a code into the chat.** You sign in yourself, on the website's own page.
+
+What to do for each account: [guide-google.md](guide-google.md), section 6.
 
 **What it costs each month** (our estimates, without the AI plan for the chat)
 
@@ -188,7 +199,7 @@ Nothing in this guide has run for a real brand yet. Do the two-week test in Step
 **How to start with Claude Code**
 
 1. Install the programs: [guide-install.md](guide-install.md).
-2. Make an empty folder called `social-brand-xx`: a short brand name and the country's two letters, for example `social-mybrand-sg`. Put this file and the eight `guide-` files in it.
+2. In your home folder, make a folder `social`, and in it an empty folder called `social-brand-xx` ([guide-install.md](guide-install.md), section 5): a short brand name and the country's two letters, for example `social-mybrand-sg`. Put this file and the nine `guide-` files in it.
 3. Open the **terminal** in that folder and type `claude`. Say yes when it asks whether you trust the folder. Then type: `/model sonnet`, and after that: `Read social-media-automation-guide.md and start with step 1.`
 
 From here on, Claude does the technical work and asks you before each step.
@@ -252,6 +263,7 @@ If the country has more than one time zone, choose the one where most customers 
 | `AI_MONTHLY_LIMIT_USD` | The most to spend through API keys each month, for video, music, voice and sound effects together. Suggested: 10 |
 
 - `CHROME_SITES`: the websites that Claude may work on in Chrome. Start with the brand's own website, Flow, and ElevenLabs if it is used.
+- `ANALYTICS`: `no` (start with this) or `api`, and `ADS`: `no` ([guide-google.md](guide-google.md)).
 - `COMMENTS`: `manual` (start with this) or `read`. `RESULTS`: `manual` or `api` (Step 13).
 - Where edited pictures are hosted ([guide-meta.md](guide-meta.md), section 3).
 - `BACKUP_FOLDER`: a second drive, or a private cloud folder that only the brand can open (Step 11).
@@ -301,7 +313,7 @@ social-brand-xx/
   package.json, package-lock.json, node_modules/   the fixed HyperFrames version (Step 2)
   jobs/            scheduled job instructions
   reports/         daily and weekly notes, and publish-log.jsonl
-  guide-*.md       the eight extra guide files
+  guide-*.md       the nine extra guide files
   STOP.txt         if this file exists, no job runs and nothing is published
 ```
 
@@ -718,11 +730,11 @@ The scheduler follows the computer's own clock. If the computer is in another ti
 On Windows, write `jobs/run.ps1` with the same steps and use Task Scheduler:
 
 ```
-schtasks /Create /SC WEEKLY /D THU /ST 09:00 /TN "social-brand-xx-weekly-drafts" /TR "powershell -File C:\social-brand-xx\jobs\run.ps1"
-schtasks /Create /SC MINUTE /MO 10 /TN "social-brand-xx-publisher" /TR "cmd /c cd /d C:\social-brand-xx && node tools\publish.mjs --live"
-schtasks /Create /SC DAILY /ST 18:00 /TN "social-brand-xx-daily-check" /TR "cmd /c cd /d C:\social-brand-xx && node tools\daily_check.mjs"
-schtasks /Create /SC WEEKLY /D FRI /ST 19:00 /TN "social-brand-xx-backup" /TR "cmd /c cd /d C:\social-brand-xx && node tools\backup.mjs"
-schtasks /Create /SC WEEKLY /D MON /ST 10:00 /TN "social-brand-xx-threads-token" /TR "cmd /c cd /d C:\social-brand-xx && node tools\refresh_threads_token.mjs"
+schtasks /Create /SC WEEKLY /D THU /ST 09:00 /TN "social-brand-xx-weekly-drafts" /TR "powershell -File C:\social\social-brand-xx\jobs\run.ps1"
+schtasks /Create /SC MINUTE /MO 10 /TN "social-brand-xx-publisher" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\publish.mjs --live"
+schtasks /Create /SC DAILY /ST 18:00 /TN "social-brand-xx-daily-check" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\daily_check.mjs"
+schtasks /Create /SC WEEKLY /D FRI /ST 19:00 /TN "social-brand-xx-backup" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\backup.mjs"
+schtasks /Create /SC WEEKLY /D MON /ST 10:00 /TN "social-brand-xx-threads-token" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\refresh_threads_token.mjs"
 ```
 
 Replace `brand` and `xx` everywhere. On Windows two tasks with the same name replace each other, so both parts of the name matter. Then open each task in Task Scheduler and choose "Run whether user is logged on or not". Otherwise it runs only while someone is signed in.
@@ -819,7 +831,7 @@ Before the first post, write down the last four weeks of reach and followers for
 Every link gets tags, for example:
 `<product page>?utm_source=instagram&utm_medium=social&utm_campaign=mybrand_xx&utm_content=2027-03-01` (`xx` is the country code)
 
-Weekly report (`reports/week-NN.md`), with numbers from the platforms and the shop only. With `RESULTS: api`, `tools/read_results.mjs` (plain code) reads them through the official connections, seven days after each post, so that every post had the same time. With `manual`, the person reads them out from each app. TikTok and Reddit are always manual. Leave a blank rather than guess.
+Weekly report (`reports/week-NN.md`), with numbers from the platforms and the shop only. With `RESULTS: api`, `tools/read_results.mjs` (plain code) reads them through the official connections, seven days after each post, so that every post had the same time. With `manual`, the person reads them out from each app. TikTok and Reddit are always manual. Leave a blank rather than guess. Visits and sales on the website can come from Google Analytics by themselves: [guide-google.md](guide-google.md), section 4.
 
 - posts planned, scheduled and live
 - reach or views, and profile visits
@@ -858,7 +870,7 @@ In a country with few orders (under about 100 a month), a few weeks cannot prove
 Start only when the first one has passed the two-week test and has run for four weeks without a wrong or double post.
 
 1. Make a new folder `social-brand-xx` with the new brand name and country code.
-2. Copy only these from the working folder: this guide and the eight `guide-` files, `opencode.json` and `.opencode/` if you use them, `CLAUDE.md`, `.claude/`, `tools/`, `templates/`, `jobs/`, `package.json` and `package-lock.json` (then run `npm ci`). Leave out `jobs/run.lock` and `jobs/started`.
+2. Copy only these from the working folder: this guide and the nine `guide-` files, `opencode.json` and `.opencode/` if you use them, `CLAUDE.md`, `.claude/`, `tools/`, `templates/`, `jobs/`, `package.json` and `package-lock.json` (then run `npm ci`). Leave out `jobs/run.lock` and `jobs/started`.
 3. **Do not copy** `.env`, `config.md`, `brand.md`, `calendar.tsv`, `approvals.json`, `pending.json`, `content/` or `reports/`. They belong to the first one.
 4. Do Step 1 again with the new answers, then Steps 5, 6 and 7. For a new country, change the texts in the video templates. For a new brand, also change the colours, fonts and logo.
 5. Do Step 9 with the new accounts. Use a separate system user and token for each country. A different company also needs its own Meta app. Each YouTube channel gets its own sign-in.
