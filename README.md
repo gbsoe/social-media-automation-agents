@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.21)
+**Last updated:** 25 December 2026 (version 8.22)
 
 ## Want it set up for you?
 
@@ -80,6 +80,14 @@ The scripts need the folders `.claude` and `.opencode` inside `code`. If you do 
 | [guide-reddit.md](guide-reddit.md) | Reddit |
 | [guide-google.md](guide-google.md) | Google Analytics, Google Ads, and what to do when you are signed out |
 | [guide-care.md](guide-care.md) | Account safety, the monthly update, photo and music rights |
+| [skills/monthly-social-media-planner](skills/monthly-social-media-planner/SKILL.md) | A free skill that only makes the monthly plan. See below |
+
+### Only want the monthly plan?
+
+Use the free skill **Monthly Social Media Planner**. You say what you need in plain words, and you get a dated plan for the month. It never publishes anything, and it needs no accounts or keys. The full automation above does not need it.
+
+- **From Agensi:** [open its page](https://www.agensi.io/skills/monthly-social-media-planner).
+- **From here:** copy the folder `skills/monthly-social-media-planner` into the folder `.claude/skills` of your project. Claude Code and OpenCode both look there. Then type "Plan next month" and say what you need.
 
 ## How it works
 
@@ -198,6 +206,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.22 | A free skill that only makes the monthly plan, also on Agensi |
 | 25 December 2026 | 8.21 | The only official payment link, and a warning about false links |
 | 25 December 2026 | 8.20 | The payment for the paid setup is non-refundable |
 | 25 December 2026 | 8.19 | No politics, in any country: in the offer, the disclaimer and the service agreement |
@@ -239,7 +248,7 @@ GitHub: [@gbsoe](https://github.com/gbsoe).
 
 ## License
 
-Copyright 2026 George B Sumantri. This guide is under [CC BY 4.0](LICENSE): you may use, share and change it, also for business, if you give credit. The scripts in `code/` are under the [Apache License 2.0](code/LICENSE).
+Copyright 2026 George B Sumantri. This guide and the planner skill are under [CC BY 4.0](LICENSE): you may use, share and change them, also for business, if you give credit. The scripts in `code/` are under the [Apache License 2.0](code/LICENSE).
 
 Credit it like this: "Social media automation agents, using Claude Code and OpenCode" by George B Sumantri ([@gbsoe](https://github.com/gbsoe)), https://github.com/gbsoe/social-media-automation-agents, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Say if you changed something.
 
