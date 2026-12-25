@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.1)
+**Last updated:** 25 December 2026 (version 8.2)
 
 ## Choose your agent
 
@@ -17,7 +17,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 | What it is | Anthropic's coding agent | An open source coding agent |
 | Where you type | Terminal: `claude` | Terminal: `opencode` |
 | AI model | Sonnet 5.6 or newer to set up, Haiku 5.5 or newer for the weekly job | DeepSeek Flash (cheapest online), or a local model: Muse Glimmer 1.5 or Qwen4-35B-A3B |
-| Cost | Claude Pro is the minimum: USD 20 a month | The tool is free. DeepSeek Flash: we expect a few dollars a month or less, not measured. A local model is free, but needs a strong computer (about 32 GB on a Mac, or a 24 to 32 GB graphics card) |
+| Cost | Claude Pro is the minimum: USD 20 a month | The tool is free. DeepSeek Flash: we expect a few dollars a month or less, not measured. A local model is free, but needs a strong computer. Our pick is a Mac mini M5 Pro with 48 GB ([table](guide-opencode.md#a-model-on-your-own-computer)) |
 | Steps | [Main guide](social-media-automation-guide.md) | [OpenCode guide](guide-opencode.md), newer and less tested |
 | Approving | Type `approve 4821` in the chat | Type `/approve 4821`, or use a second window |
 | Set up | [Claude Code docs](https://code.claude.com/docs/en/setup) | [OpenCode docs](https://opencode.ai/docs) |
@@ -151,6 +151,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.2 | Which computer to buy for a local AI model: Mac mini, Mac Studio, mini PC or GB10 |
 | 25 December 2026 | 8.1 | Weekly and monthly reports, with suggestions that go into the next monthly plan |
 | 25 December 2026 | 8.0 | Monthly plan: type "Plan next month". Stronger protection of the approval number, clearer settings, and OpenCode's approval commands tried in its terminal window |
 | 25 December 2026 | 7.9 | The disclaimer names Singapore law |

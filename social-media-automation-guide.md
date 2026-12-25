@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.1)
+Last updated: 25 December 2026 (version 8.2)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -163,7 +163,7 @@ The AI model comes on top: see the next table. A heavy week may need a higher pl
 |---|---|---|---|---|
 | **Our pick** | Claude Code | **Claude Pro is the minimum plan.** Sonnet 5.6 or newer to set up and change the scripts, Haiku 5.5 or newer for the weekly job | USD 20 a month, or USD 17 a month if you pay for a year | You want the least trouble |
 | **Cheapest online** | OpenCode | **DeepSeek Flash** (V4.1), through DeepSeek's API | You pay for each use, for 1 million tokens: USD 0.15 to 0.30 in, USD 0.60 to 1.20 out. We expect a few dollars a month or less, but have not measured it | You want the lowest cost |
-| **On your own computer** | OpenCode | **Muse Glimmer 1.5** (Meta, 30B, 18 December 2026), or **Qwen4-35B-A3B** (3 December 2026) | USD 0 for the model, but it needs a strong computer | The brand's texts must not leave the computer |
+| **On your own computer** | OpenCode | **Muse Glimmer 1.5** (Meta, 30B, 18 December 2026), or **Qwen4-35B-A3B** (3 December 2026) | USD 0 for the model, but it needs a strong computer: our pick is a Mac mini M5 Pro with 48 GB, about USD 2,299 | The brand's texts must not leave the computer |
 
 - **Claude Pro has a usage limit** that all your Claude work shares. Haiku uses less of it than Sonnet. If the weekly job stops at the limit, use Claude Max (from USD 100 a month) or run the job at a quiet time.
 - **Choose the model in Claude Code:** type `/model sonnet` before you set up or change scripts. The weekly job uses Haiku by itself (Step 11). `sonnet` and `haiku` always mean the newest version, so you do not have to change them later.

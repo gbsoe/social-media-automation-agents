@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 8.0)
+Last updated: 25 December 2026 (version 8.2)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -231,7 +231,7 @@ Busy hours are Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except C
 | Maker and date | Meta, 18 December 2026 | Alibaba, 3 December 2026 |
 | Licence | Apache 2.0, business use allowed | Apache 2.0, business use allowed |
 | Download | About 19 GB | About 37 GB |
-| Mac | 32 GB memory. 24 GB is tight, 16 GB is not enough | 64 GB for the normal version. Smaller versions start at about 24 GB |
+| Mac | 32 GB memory. 24 GB is tight, 16 GB is not enough | 48 GB for the 4-bit version, 64 GB is comfortable. 24 GB is not enough |
 | PC graphics card | 24 GB is tight, 32 GB is comfortable | 48 GB for the normal version. 24 GB only with a smaller version, or slower |
 | Start it with OpenCode | `ollama launch opencode --model muse-glimmer-1.5` | `ollama launch opencode --model qwen4` |
 
@@ -241,6 +241,21 @@ Busy hours are Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except C
 
 - One tester ran both as an agent in OpenCode on a very fast graphics card. The results were almost equal, and Glimmer needed half the time. That is one person's test, not proof.
 - These models do not run usefully on the mini PC or the Mac minis M1 and M2 from Part 1 of the main guide. A Mac mini M4 works for Glimmer only if it has at least 24 GB, better 32 GB.
+
+**Which computer for these two models?**
+
+| Computer | Price seen | Qwen4-35B-A3B | Muse Glimmer 1.5 | Pick it when |
+|---|---|---|---|---|
+| **Mac mini M5 Pro, 48 GB (our pick)** | USD 2,299 | 70 to 100 | 15 to 23 | You want both models, little noise and an easy setup |
+| Mac Studio M5 Max, 64 GB | USD 3,799 | 90 to 130 | 31 to 67 | You use the agent all day, or run several brands |
+| Mini PC with Ryzen AI Max+ 395, 64 GB, such as GMKtec EVO-X2 | About USD 2,200 | 41 to 109 | Not found. Slow, we expect | You want Linux or Windows, and mostly Qwen4 |
+| GB10 box, 128 GB, such as ASUS Ascent GX10 or NVIDIA DGX Spark | USD 5,999 to 6,950 | 54 to 105 | 40 to 52, in one window | You want Glimmer at a steady speed, bigger models, or many people at once. If you already have one, use it |
+| Mac mini M6, 32 GB | From USD 899 with 16 GB. 32 GB costs more | Does not fit well | About 9 | Not our pick: too slow for an agent |
+
+- The speeds are tokens (pieces of words) a second. They come from different testers and settings, some with a helper model that makes it faster, so compare them only roughly. The author's own figure for Glimmer on a GB10 is 40 to 51, in one window. The other numbers are from published tests.
+- An agent reads a lot before it writes, so it feels slower than these numbers.
+- Qwen4 uses only a part of the model for each word, so it is fast on all of these. Glimmer uses the whole model each time, so it needs fast memory. On Meta's own test Glimmer is better at agent work.
+- Prices are for the US, before tax, seen in October to December 2026. Look again before you buy.
 - Buying a stronger computer only for this rarely pays: DeepSeek Flash costs far less. Do it when the texts must stay in the house.
 - Newer models come out almost every month. Before you download one, look for the newest Qwen and Muse Glimmer on https://ollama.com/library
 
@@ -343,4 +358,5 @@ Read on 25 December 2026, most as copies saved on 24 December.
 - DeepSeek with OpenCode: https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/
 - Muse Glimmer 1.5, memory and commands: https://flaviocopes.com/muse-glimmer-1-5/ (an article)
 - Muse Glimmer 1.5 against Qwen 4, one person's test: https://akitaonrails.com/en/2026/12/19/muse-glimmer-1-5-the-new-king-of-local-open-weight-models/
+- Speeds and prices of the computers: https://llmcheck.net/blog/muse-glimmer-1-5-mac/, https://llmcheck.net/models/qwen4-35b-a3b-on-m5-pro/, https://www.olares.com/benchmarks/models/muse-glimmer-1.5-30b, https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/, https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html, https://adigitalboom.com/guides/mac-mini-vs-mac-studio/, https://physicalailab.io/en/nvidia-dgx-spark-price-specs-buy/, https://computingforgeeks.com/ryzen-ai-max-395-mini-pc-comparison/
 - Qwen4-35B-A3B: https://vdf.ai/blog/qwen-4/ and https://enjoy.dev/blog/qwen4-35b-a3b/ (articles)
