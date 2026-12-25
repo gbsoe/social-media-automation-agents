@@ -6,7 +6,9 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.7)
+> **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
+
+**Last updated:** 25 December 2026 (version 7.8)
 
 ## Choose your agent
 
@@ -140,12 +142,15 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 ## Disclaimer
 
-You use this project at your own risk, and you alone are responsible for what you do with it. Do not use it for fraud, spam, copyright violations or anything else that is illegal. As far as the law allows, the author is not liable for any use or misuse by others. Read the full [disclaimer](DISCLAIMER.md) before you start.
+**You use this project at your own risk, and you alone are responsible for what you do with it.** Fraud, spam, copyright violations and every other illegal use are strictly against its purpose. It comes without any warranty, and it is not legal or other professional advice. To the fullest extent that the law allows, the author is not liable for any use or misuse, by you or by anyone else.
+
+The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 ## Updates
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.8 | Full disclaimer and limitation of liability. The setup asks you to accept it first |
 | 25 December 2026 | 7.7 | Account safety, a monthly update list, and rights for photos and music. A disclaimer |
 | 25 December 2026 | 7.6 | A table with the official API page of each service, on this page |
 | 25 December 2026 | 7.5 | A two-minute daily check by hand, with short prompts for Claude Code and OpenCode, and a warning that reports made through Chrome can be incomplete |
