@@ -1,6 +1,6 @@
 # Video and sound: the detail behind Step 8
 
-Last updated: 25 December 2026 (version 8.0)
+Last updated: 25 December 2026 (version 8.6)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -62,7 +62,7 @@ The person types `make the clips` (any words will do). Then Claude:
 
 1. Reads the scene ideas that the weekly job wrote in `content/<date>/clip.md`.
 2. Opens Flow in the "Claude work" Chrome profile, looks at the credits left, and stops if there are not enough. It never buys credits and never changes the plan.
-3. Makes each clip: vertical 9:16 for Reels, TikTok and Shorts, or wide 16:9 for long YouTube videos. 720p, 5 to 8 seconds.
+3. Makes each clip: vertical 9:16 for Reels, TikTok and Shorts, or wide 16:9 for long YouTube videos. 720p, 5 to 8 seconds. Through the Gemini API, a clip can be 3 to 15 seconds long.
 4. Downloads it to `content/from-chrome/`, checks its length, size and sound with `ffprobe`, and looks at frames from the start, middle and end.
 5. Throws away a clip that shows a product, a brand, a real person, broken text or a wrong hand, and tries once more. Two tries for each scene, no more.
 6. Puts the clip into the video, runs `check_calendar.mjs`, writes the credits used in `reports/ai-spend.tsv`, and says "The clips are ready. Type: show next week".

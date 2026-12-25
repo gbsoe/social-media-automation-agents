@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.5)
+**Last updated:** 25 December 2026 (version 8.6)
 
 ## Choose your agent
 
@@ -151,6 +151,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.6 | Small corrections, so that the guide matches the scripts: AI labels, picture sizes, numbers in the reports |
 | 25 December 2026 | 8.5 | New title and address: social-media-automation-agents. The old link still works |
 | 25 December 2026 | 8.4 | Computer for a local AI model: GB10 with 128 GB or Mac Studio with 96 GB. Stronger locks with a sandbox, and times and names that match the scripts |
 | 25 December 2026 | 8.3 | Local AI model: llama.cpp on Linux and Windows, oMLX on a Mac, Ollama as the easiest. A second computer table in the main guide |

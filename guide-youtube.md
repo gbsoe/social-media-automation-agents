@@ -1,6 +1,6 @@
 # YouTube: the detail behind Step 9
 
-Last updated: 25 December 2026 (version 8.0)
+Last updated: 25 December 2026 (version 8.6)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -45,7 +45,7 @@ Claude explains each screen in the chat. The owner clicks, signs in and accepts 
 
 5. Create an OAuth client of the type "Desktop app". Paste its ID and secret into `.env` as `YT_CLIENT_ID` and `YT_CLIENT_SECRET`.
 6. In the chat, say "YouTube is ready". Claude starts `tools/youtube_login.mjs`. A Google page opens, and the owner signs in, picks the channel and says yes. The script saves `YT_REFRESH_TOKEN` in `.env` and never shows it.
-7. Claude reads the channel's name and compares it with `YOUTUBE_CHANNEL` in `config.md`.
+7. Claude reads the channel's id, which starts with `UC`, and compares it with `YOUTUBE_CHANNEL` in `config.md`.
 
 Permissions to ask for: `youtube` (upload and publish) and, for the numbers, `yt-analytics.readonly`. If reading the numbers is refused, add `youtube.readonly`. Nothing else.
 

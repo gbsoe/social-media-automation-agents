@@ -1,6 +1,6 @@
 # Google Analytics and Google Ads
 
-Last updated: 25 December 2026 (version 8.0)
+Last updated: 25 December 2026 (version 8.6)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -94,7 +94,7 @@ Check the field names in Google's list before writing the code: we could not ope
 
 This works because every link in a post has tags (Step 13). A post without tags shows up as "direct" or "referral".
 
-**When it runs:** every Monday 08:00, before the weekly report. Add it to the scheduled jobs in Step 11. Then type in the chat: "What did social media bring this week?"
+**When it runs:** every Monday 08:00, before the weekly report. For the monthly report, also on the 8th at 08:00: `node tools/read_analytics.mjs --month`. Add it to the scheduled jobs in Step 11. Then type in the chat: "What did social media bring this week?"
 
 **Read it carefully:**
 

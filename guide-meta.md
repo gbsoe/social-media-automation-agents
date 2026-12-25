@@ -1,6 +1,6 @@
 # Facebook, Instagram and Threads: the detail behind Step 9
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 8.6)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -67,7 +67,7 @@ For files that need a public address, the brand chooses one place. Suggested: th
 
 | | Facebook Page | Instagram | Threads |
 |---|---|---|---|
-| Picture type | JPEG, PNG, GIF, BMP, TIFF, 10 MB (PNG best under 1 MB) | JPEG only, 8 MB | JPEG or PNG, 8 MB |
+| Picture type | JPEG, PNG, GIF, BMP, TIFF, 4 MB (PNG best under 1 MB) | JPEG only, 8 MB | JPEG or PNG, 8 MB |
 | Picture shape | Any | From 4:5 to 1.91:1, 320 to 1440 px wide | Up to 10:1, 320 to 1440 px wide |
 | Carousel | Several photos in one post | 2 to 10 items, all cropped to the shape of the first | 2 to 20 items |
 | Video | Reel, 9:16, 3 to 90 seconds, 24 to 60 fps | Reel, 3 seconds to 15 minutes, 300 MB, 23 to 60 fps | Up to 5 minutes, 1 GB, 23 to 60 fps |
@@ -75,7 +75,7 @@ For files that need a public address, the brand chooses one place. Suggested: th
 | Posts in 24 hours | 30 Reels | 100 (one section says 50) | 250 |
 | Schedule inside the API | Yes | No | No |
 | Description for blind users | `alt_text_custom` (photos) | `alt_text` (photos, not Reels) | `alt_text` (photos and videos) |
-| AI label | `is_ai_generated` (Reels) | `is_ai_generated` | None found |
+| AI label | `is_ai_generated` (Reels). None found for pictures, so write AI in the text | `is_ai_generated` | `is_made_with_ai`, on the post and not on the single pictures of a carousel. The copies of Meta's page that we could read did not show it, so the script posts without it if Threads refuses it. Write AI in the text in any case |
 
 Safe sizes for all three: pictures 1080 x 1350 JPEG, videos 1080 x 1920 MP4 of 8 to 12 seconds. These two commands make them:
 
@@ -202,8 +202,8 @@ Add these only if `config.md` says `RESULTS: api` or `COMMENTS: read`. For the b
 | Permission | Lets the script read | Setting |
 |---|---|---|
 | `read_insights` | Numbers of the Facebook Page | `RESULTS` |
-| `instagram_manage_insights` | Numbers of Instagram posts. Some are missing under 100 followers | `RESULTS` |
-| `threads_manage_insights` | Numbers of Threads posts | `RESULTS` |
+| `instagram_manage_insights` | Numbers of Instagram posts. Some are missing under 100 followers. Reels have no `profile_visits` | `RESULTS` |
+| `threads_manage_insights` | Numbers of Threads posts. Shares and reposts are two numbers | `RESULTS` |
 | `pages_read_user_content` | Comments on Page posts | `COMMENTS` |
 | `instagram_manage_comments` | Comments on Instagram. It could also hide and delete them, so the script must only read | `COMMENTS` |
 | `threads_read_replies` | Replies on Threads | `COMMENTS` |

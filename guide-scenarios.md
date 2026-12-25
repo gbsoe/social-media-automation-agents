@@ -1,6 +1,6 @@
 # Scenarios: what you type, what Claude does, what comes out
 
-Last updated: 25 December 2026 (version 8.1)
+Last updated: 25 December 2026 (version 8.6)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -252,7 +252,7 @@ These are examples. Claude's own words will differ. The commands in `this style`
 **Claude:** March went better than February: 12% more people reached on Instagram, with 58 of 60 planned posts live. *(Tables for each platform.)*
 
 - **You wanted to sell the blue cups:** 41 visits and 6 orders came from those posts.
-- **You wanted more followers:** 85 more on Instagram, 20 on Facebook.
+- **You wanted more followers:** this report doesn't count them. Please look in the apps and tell me the numbers.
 - **Missing:** the TikTok numbers. Please read them out from the app. They are not zero.
 
 **Claude:** Three suggestions for next month: one more tip each week, no carousel on Sundays, and a test with posts at 19:00 on Fridays. The last two rest on only a few posts, so they are hints.

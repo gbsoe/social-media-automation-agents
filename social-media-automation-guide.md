@@ -1,6 +1,6 @@
 # Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.5)
+Last updated: 25 December 2026 (version 8.6)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -341,6 +341,8 @@ Secrets (tokens, API keys, webhook addresses) go into a file called `.env`. Make
 
 If the computer is not ready yet, follow [guide-install.md](guide-install.md) with the person first. Then run the checks in its section 6: Node.js (22.19 or newer), FFmpeg, Git, Google Chrome, time zone and sleep.
 
+Claude Code must be 2.1.295 or newer (`claude update`). On Linux, and in WSL2, install the sandbox tools: `sudo apt-get install bubblewrap socat`. Open Claude Code in this folder once and say yes to trusting it. With the ready scripts, `node tools/check_setup.mjs` names everything that is still missing. If Ubuntu stops the sandbox: https://code.claude.com/docs/en/sandbox-troubleshooting
+
 Sign in to Claude Code with `/login`: Chrome does not work with an API key.
 
 Video tool: HyperFrames (open source, makes MP4 videos from web pages on this computer).
@@ -350,6 +352,8 @@ npm install --save-exact hyperframes
 npx hyperframes telemetry disable
 npx skills add heygen-com/hyperframes -s hyperframes -s hyperframes-cli -s hyperframes-registry -s media-use -a claude-code -y --copy
 ```
+
+Then once, in a normal terminal window: `npx hyperframes browser ensure`. It gets the browser that makes the videos.
 
 The `--save-exact` line keeps one version in this folder. HyperFrames changes almost every week, and without that line the weekly job would quietly use a new version each time. Update it by hand, then check one still frame of each template.
 
@@ -684,7 +688,7 @@ Not this month: glass products.
 
 If something important is missing, Claude asks at most three short questions. With only "Plan next month", it makes a plan from what it already knows. From the 20th on, the daily check sends one reminder if next month has no agreed plan.
 
-1. **Claude saves the wishes** at the top of the plan, in the person's own words.
+1. **Claude saves the wishes** at the top of the plan, in the person's own words, under the heading `What the person asked for`.
 2. **Claude reads** `DATES`, `OFFERS`, the product list, the last weekly reports, and the last monthly report with its suggestions. It says which suggestions it used.
 3. **Claude writes** `reports/PLAN-2027-03.md`: first the goal of the month and one theme for each week, then one line for each post.
 
@@ -935,7 +939,7 @@ A message arrives every Thursday, good or bad. **No message by Thursday noon mea
 - `check_calendar.mjs` finds a mistake
 - a row has a platform or status the script does not know (never skip it silently)
 
-On Monday it always sends one short line, even when all is well, so that silence is never mistaken for good news.
+While posting is stopped, it says so once every day, so that nobody forgets it. On Monday it always sends one short line, even when all is well, so that silence is never mistaken for good news.
 Also write `tools/alert.mjs`. If the alert itself cannot be sent, write that in `reports/NEEDS-PERSON.md`.
 
 **D. Backup.** Write `tools/backup.mjs` (plain code, no AI). Every Friday it makes one zip file of the folder in `BACKUP_FOLDER` and keeps the last four.
@@ -1092,7 +1096,7 @@ The weekly and monthly reports hold:
 - reach or views, and profile visits
 - saves and shares, and for YouTube how much of the video people watched
 - link clicks and website visits from social
-- orders using the discount code from Step 1
+- orders from social media, if Google Analytics is on
 
 In a country with few orders (under about 100 a month), a few weeks cannot prove a sales increase. Judge reach and website visits first. Compare a country with its own past, not with another country. Review after four weeks, then decide about the next country.
 
