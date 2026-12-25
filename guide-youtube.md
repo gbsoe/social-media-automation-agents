@@ -1,6 +1,8 @@
 # YouTube: the detail behind Step 9
 
-Part of the [social media automation guide](social-media-automation-guide.md), version 7, 25 December 2026.
+Last updated: 25 December 2026 (version 7.1)
+
+Part of the [social media automation guide](social-media-automation-guide.md).
 
 Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 

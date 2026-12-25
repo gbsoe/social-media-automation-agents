@@ -1,6 +1,8 @@
 # Video and sound: the detail behind Step 8
 
-Part of the [social media automation guide](social-media-automation-guide.md), version 7, 25 December 2026.
+Last updated: 25 December 2026 (version 7.1)
+
+Part of the [social media automation guide](social-media-automation-guide.md).
 
 Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
@@ -69,7 +71,7 @@ This job makes files. It never posts anything, and the profile it works in is no
 
 - Make a new Chrome profile called "Claude work". Install the Claude in Chrome extension there, and only there, and sign it in with the same Claude account as Claude Code.
 - Sign in there to the Google account for Flow, and to ElevenLabs if it is used. Use a Google account that does **not** own the YouTube channel.
-- Do not sign in there to Facebook, Instagram, Threads, TikTok or the shop's admin page.
+- Do not sign in there to Facebook, Instagram, Threads, TikTok, Reddit or the shop's admin page.
 - Set the download folder of that profile to `content/from-chrome/`, and turn off "Ask where to save each file".
 - In Claude Code type `/chrome` once and turn on "Enabled by default".
 - In Flow, turn off the visible watermark in the profile settings if the switch is there. In some countries (India, South Korea and Vietnam) it stays on, except on the highest plan. An invisible mark (SynthID) is always inside, and that is fine.
@@ -123,6 +125,7 @@ Always put the words on the screen too.
 |---|---|---|
 | Instagram, Facebook Reels | `is_ai_generated=true` | We turn it on too, to be safe |
 | TikTok | AI-generated label in TikTok Studio | We turn it on too, to be safe |
+| Reddit | No setting found. Say it in the text | Say it in the text |
 | Threads | No setting found. Write "Opening scene made with AI" | Write "Voice made with AI" |
 | YouTube | `containsSyntheticMedia=true` | Not on YouTube's list, unless it sounds like a real person. If AI music is the main point of the video, turn it on |
 

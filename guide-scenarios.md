@@ -1,6 +1,8 @@
 # Scenarios: what you type, what Claude does, what comes out
 
-Part of the [social media automation guide](social-media-automation-guide.md), version 7, 25 December 2026.
+Last updated: 25 December 2026 (version 7.1)
+
+Part of the [social media automation guide](social-media-automation-guide.md).
 
 Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
@@ -15,6 +17,7 @@ These are examples. Claude's own words will differ. The commands in `this style`
 | | [12. A YouTube video](#12-a-youtube-video-from-an-idea) | [10. Computer was off](#10-the-computer-was-off-for-two-days) | |
 | | [13. What worked](#13-what-worked-this-week) | [11. Angry comment](#11-an-angry-comment) | |
 | | [14. TikTok sitting](#14-the-tiktok-sitting) | [17. Stop everything](#17-stop-everything) | |
+| | [18. Reddit post](#18-a-reddit-post) | | |
 
 ## 1. First day of setup
 
@@ -192,3 +195,19 @@ These are examples. Claude's own words will differ. The commands in `this style`
 - TikTok videos that are already scheduled must be deleted in TikTok Studio. YouTube videos that are uploaded but not public yet stay private.
 
 **To go on:** type `start posting`, read what would go out next, and type `start` with the number. Posts whose time has passed are not sent late.
+
+## 18. A Reddit post
+
+**You:** Write a Reddit post for r/example about choosing a gift for a colleague.
+**Claude:** That community allows brands if they say who they are, and forbids links. So I wrote a short list of four tips, with "I work at My Brand" in the last line, and no link. Type `show next week` to see it.
+**You:** `show next week`, then `approve 2275`
+**You, on Wednesday:** Give me the Reddit post.
+**Claude:** Reddit is open in your Chrome with the title filled in. The text is copied: click into the text field, paste it, read it once more, and click Post.
+**You:** Reddit is posted: *(link)*
+**Claude:** Thank you, it is marked as live. If someone answers, paste it here and I will draft a reply.
+
+*If Reddit removes the post:*
+**You:** It disappeared after five minutes.
+**Claude:** Then a filter or a moderator removed it. Please do not post it again. Here is a short, polite message to the moderators that you can send. *(Draft.)*
+
+**Good to know:** you click Post because Reddit's rules are strict about robots, and because Claude in Chrome is reported to refuse Reddit.

@@ -6,7 +6,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7)
+**Last updated:** 25 December 2026 (version 7.1)
 
 ## Choose your agent
 
@@ -23,18 +23,20 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included: your agent writes and tests them on your computer, one step at a time, by following the guide.
+Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included yet: they are being written. Until then, your agent writes and tests them on your computer by following the guide.
 
 ## The guide
 
 | File | What is in it |
 |---|---|
 | [social-media-automation-guide.md](social-media-automation-guide.md) | The main guide. Start here |
+| [guide-install.md](guide-install.md) | Setting up the computer: Ubuntu, Mac mini or Windows |
 | [guide-opencode.md](guide-opencode.md) | What changes with OpenCode |
 | [guide-scenarios.md](guide-scenarios.md) | What to do when something happens |
 | [guide-video-and-sound.md](guide-video-and-sound.md) | AI video, voice and music |
 | [guide-meta.md](guide-meta.md) | Facebook, Instagram and Threads |
 | [guide-youtube.md](guide-youtube.md) | YouTube |
+| [guide-reddit.md](guide-reddit.md) | Reddit |
 
 ## How it works
 
@@ -52,6 +54,7 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 | Threads | Automatic, after approval. Off until you turn it on |
 | YouTube Shorts and longer videos | Automatic, after approval. Off until you turn it on |
 | TikTok | Prepared by the agent, scheduled by a person in TikTok Studio, once a week |
+| Reddit | Prepared by the agent. It opens in your Chrome, and a person clicks Post. Off until you turn it on |
 
 ## What you need
 
@@ -60,14 +63,14 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 - An Instagram professional account linked to a Facebook Page
 - A website with a product list. Shopify shops usually have one at `/products.json`
 - One person who approves posts, and one backup
-- Optional: a TikTok account, a YouTube channel, a Google account for Flow (AI video), ElevenLabs (voice), a Google Gemini API key (music)
+- Optional: a TikTok account, a YouTube channel, a Reddit account, a Google account for Flow (AI video), ElevenLabs (voice), a Google Gemini API key (music)
 
 ### The computer
 
 | | Minimum | Good (our pick) | Most worth paying for |
 |---|---|---|---|
 | Intel | N100, or Core i5 8th gen | N150, or Core i5 12th gen | Core i7 13th gen |
-| AMD | | | Ryzen 7 |
+| AMD | Ryzen 3, 3000 series | Ryzen 5, 5000 series | Ryzen 7, 7000 series |
 | Mac mini | M1 | M2 | M4 |
 | Memory | 8 GB | 16 GB | 16 to 32 GB |
 | Storage | 50 GB free | 256 GB | 512 GB |
@@ -76,9 +79,15 @@ These are estimates. No graphics card is needed.
 
 System: Ubuntu Desktop is our pick for a computer that does only this job. A Mac mini is the easiest. Windows is fine if you already have it.
 
+| System | Minimum | For a new install |
+|---|---|---|
+| Ubuntu Desktop | 22.04 LTS | 26.04 LTS |
+| macOS | 15 (Sequoia) | The newest that your Mac offers |
+| Windows | 10, version 1809 | 11 |
+
 ## Start
 
-1. Install Claude Code or OpenCode, using the links above. A full install guide for Ubuntu, Mac mini and Windows will be added soon.
+1. Set up the computer with [guide-install.md](guide-install.md).
 2. Make a folder for one brand in one country, for example `social-mybrand-sg`, and put all the guide files in it.
 3. Open your agent in that folder and type the line for it.
 
@@ -106,13 +115,14 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 - Platform rules and APIs change. Check the official pages linked in the guide before you write code.
 - Finance, gold, alcohol and health products have special advertising rules. Ask someone who knows the local law first.
-- This project is not connected to Anthropic, OpenCode, Meta, TikTok, Google, YouTube, ElevenLabs or Shopify.
+- This project is not connected to Anthropic, OpenCode, Meta, TikTok, Google, YouTube, Reddit, ElevenLabs or Shopify.
 
 ## Updates
 
 | Date | Version | What changed |
 |---|---|---|
-| 25 December 2026 | 7 | First version on GitHub: Claude Code and OpenCode, YouTube, AI video and sound, scenarios |
+| 25 December 2026 | 7.1 | Install guide for Ubuntu, Mac mini and Windows, system versions, Reddit |
+| 25 December 2026 | 7 | First version on GitHub: Claude Code and OpenCode, YouTube, AI video and sound, scenarios. License: CC BY 4.0 |
 
 ## Credits
 
@@ -120,7 +130,11 @@ Made and maintained by George B Sumantri.
 
 GitHub: [@gbsoe](https://github.com/gbsoe). LinkedIn: [georgebsumantri](https://www.linkedin.com/in/georgebsumantri).
 
-Copyright 2026 George B Sumantri.
+## License
+
+Copyright 2026 George B Sumantri. This guide is under [CC BY 4.0](LICENSE): you may use, share and change it, also for business, if you give credit.
+
+Credit it like this: "Social media automation using Claude Code and OpenCode" by George B Sumantri ([@gbsoe](https://github.com/gbsoe)), https://github.com/gbsoe/social-media-automation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Say if you changed something.
 
 ## Open source projects used
 

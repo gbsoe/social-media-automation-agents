@@ -1,6 +1,8 @@
 # Using OpenCode instead of Claude Code
 
-Part of the [social media automation guide](social-media-automation-guide.md), version 7, 25 December 2026.
+Last updated: 25 December 2026 (version 7.1)
+
+Part of the [social media automation guide](social-media-automation-guide.md).
 
 Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
@@ -28,13 +30,13 @@ Nothing essential is missing in OpenCode. Two things are weaker until you have t
 
 ## 2. Install and start (for people)
 
-1. **Install.** On Mac or Linux, open a terminal and paste:
+1. **Install** the programs with [guide-install.md](guide-install.md). For OpenCode itself, on Mac or Linux:
 
    ```
    curl -fsSL https://opencode.ai/v2/install | bash
    ```
 
-   On Windows, download the desktop app or the zip file from https://opencode.ai/docs. If you use Windows, choose the zip file: the chat commands in section 5 need the terminal version.
+   On Windows, download the zip file from https://opencode.ai/docs, not the desktop app: the chat commands in section 5 need the terminal version.
 2. **Make the folder**, for example `social-mybrand-sg`. Put the main guide and the `guide-` files in it.
 3. **Save the locks** from section 3 in that folder as `opencode.json`, before you start. They keep the agent away from your keys and your approvals.
 4. **Open a terminal in the folder** and type `opencode`.
@@ -63,6 +65,7 @@ This takes the place of `.claude/settings.json` in Step 4. The rules are read fr
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "node tools/fetch_products.mjs", "effect": "allow" },
     { "action": "shell", "resource": "node tools/check_calendar.mjs", "effect": "allow" },
+    { "action": "shell", "resource": "node tools/reddit_open.mjs *", "effect": "allow" },
     { "action": "shell", "resource": "npx hyperframes render *", "effect": "allow" },
 
     { "action": "grep", "resource": "*", "effect": "ask" },
@@ -180,7 +183,7 @@ The Claude in Chrome extension works with Claude Code only. OpenCode can use Goo
 | Windows | `start chrome --remote-debugging-port=9222 --user-data-dir="%USERPROFILE%\social-work-chrome"` |
 | Linux | `google-chrome --remote-debugging-port=9222 --user-data-dir="$HOME/social-work-chrome"` |
 
-- This is a separate Chrome with its own sign-ins, not your everyday one. Sign in there once to Flow, and to ElevenLabs if you use it. Never to Facebook, Instagram, Threads, TikTok, YouTube, email or a bank.
+- This is a separate Chrome with its own sign-ins, not your everyday one. Sign in there once to Flow, and to ElevenLabs if you use it. Never to Facebook, Instagram, Threads, TikTok, YouTube, Reddit, email or a bank.
 - While it is open, other programs on the computer could control it too. Close it when the clips are done.
 - Google may refuse a sign-in in such a window. We have not tested that. If it does, use `AI_VIDEO_VIA: api`.
 - There is also a way to connect to your everyday Chrome (`--autoConnect`, Chrome 144 or newer). We do not use it, because the agent could then reach every account that you are signed in to.
