@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.13)
+**Last updated:** 25 December 2026 (version 8.14)
 
 ## Want it set up for you?
 
@@ -21,10 +21,18 @@ It works for any brand and any country. Everything that differs is a setting in 
 | **Total for the first year** | **USD 35,000**, paid upfront |
 
 1. **[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)**. This opens a public GitHub issue, so write no private details, passwords or keys there.
-2. We agree in writing on what is included, for one brand, and we both sign.
+2. We fill in the **[service agreement](SERVICE-AGREEMENT.md)** and both sign it. Read it first.
 3. **[Pay USD 35,000 with PayPal](https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE)**. Pay only after we have both signed the agreement.
 
-Work starts after the payment. Paid work has its own agreement and is not part of the free project.
+**What the price covers**
+
+- One brand in one country.
+- The setup, with training and a two-week test. The 12 months start after the setup is accepted.
+- Every month: one call, one update, repairs, answers and small changes, up to 10 hours in total.
+
+Not included: advertising, AI plans and other subscriptions, the computer, filming and photos. The agreement has the full list, the refund rules and the limits.
+
+Work starts within 10 working days after the payment. Paid work follows that agreement and is not part of the free project.
 
 Prefer to do it yourself? The guide and the scripts are free. Start below.
 
@@ -172,6 +180,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.14 | The service agreement for the paid setup, and what the price covers |
 | 25 December 2026 | 8.13 | A PayPal link for the paid setup: the first year is paid upfront |
 | 25 December 2026 | 8.12 | The retainer has a minimum contract of one year |
 | 25 December 2026 | 8.11 | The offer for paid setup is at the top |
