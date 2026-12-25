@@ -1,6 +1,6 @@
 # Google Analytics and Google Ads
 
-Last updated: 25 December 2026 (version 7.4)
+Last updated: 25 December 2026 (version 8.0)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -155,6 +155,8 @@ The menu names can change. If the agent cannot find a page, let it use the searc
 8. Open Google Ads, check the paused campaign, and switch it on yourself.
 
 **Know this:** "Standard" access can also switch ads on and change budgets. The limit is in our script and in the rules, not in Google. So keep the key file on the `deny` lists, and set a payment limit at your bank.
+
+**This script does not come with the ready scripts.** Your agent writes it with you, and only if you want ads through the API.
 
 **`tools/ads_draft.mjs`** creates, in this order: the budget, the campaign (`status: PAUSED`), the ad groups, the keywords or audience, and the ad texts. Google asks for each campaign whether it holds political advertising for the EU, so the script answers that too. The version on 25 December 2026 is v26. It first runs with Google's "validate only" switch, which checks everything and changes nothing. Then it shows you a list:
 

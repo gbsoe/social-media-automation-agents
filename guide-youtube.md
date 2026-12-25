@@ -1,6 +1,6 @@
 # YouTube: the detail behind Step 9
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 8.0)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -47,7 +47,7 @@ Claude explains each screen in the chat. The owner clicks, signs in and accepts 
 6. In the chat, say "YouTube is ready". Claude starts `tools/youtube_login.mjs`. A Google page opens, and the owner signs in, picks the channel and says yes. The script saves `YT_REFRESH_TOKEN` in `.env` and never shows it.
 7. Claude reads the channel's name and compares it with `YOUTUBE_CHANNEL` in `config.md`.
 
-Permissions to ask for: `youtube` (upload and publish) and, for the numbers, `yt-analytics.readonly`. Nothing else.
+Permissions to ask for: `youtube` (upload and publish) and, for the numbers, `yt-analytics.readonly`. If reading the numbers is refused, add `youtube.readonly`. Nothing else.
 
 The sign-in ends if the owner removes the app's access, or if it is not used for six months. Then do step 6 again.
 

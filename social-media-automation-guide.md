@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 7.9)
+Last updated: 25 December 2026 (version 8.1)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -13,7 +13,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 | [guide-install.md](guide-install.md) | You. From an empty computer to the first chat, on Ubuntu, Mac mini or Windows |
 | [guide-opencode.md](guide-opencode.md) | You and OpenCode, if you use OpenCode. Skip it with Claude Code |
 | [guide-tools.md](guide-tools.md) | You. Which plugins and MCP servers help, and which to leave out |
-| [guide-scenarios.md](guide-scenarios.md) | You. 19 short examples of what you type and what comes out |
+| [guide-scenarios.md](guide-scenarios.md) | You. 21 short examples of what you type and what comes out |
 | [guide-video-and-sound.md](guide-video-and-sound.md) | Claude Code, and you for the tables of options and prices |
 | [guide-youtube.md](guide-youtube.md) | Claude Code, and the owner of the YouTube channel |
 | [guide-meta.md](guide-meta.md) | Claude Code, and the owner of the Facebook and Instagram accounts |
@@ -38,10 +38,12 @@ You use one chat box: **Claude Code** or **OpenCode**. It prepares a week of pos
 | `stop posting` | Nothing more goes out |
 | `start posting` | You get a number. Type `start` and that number, and posting begins again |
 | Your own words, like "make Wednesday's text shorter" | Claude changes the draft. A changed post needs your approval again |
+| "Plan next month", with what you need and want | A table with the theme, product, format and platforms for each day of the month. You change it until it fits, and the weekly posts are made from it |
 | "Make the clips" | Claude makes the AI scenes for next week in your Chrome |
 | "Make a YouTube video about..." | Claude writes the script, then makes the video |
 | "Give me the TikTok videos" | The videos and texts, ready to schedule in TikTok Studio |
 | "Give me the Reddit post" | Reddit opens in your Chrome with the post prepared. You click Post |
+| "Show the weekly report" or "Show the monthly report" | The results, and once a month the suggestions for the next month |
 | "What worked best?" or "Draft an answer to this comment" | Claude looks at the numbers, or writes a draft that you send |
 
 Type the first four exactly as written. In OpenCode they start with a slash, such as `/approve 4821`. They are handled by a small program, not by Claude, so Claude cannot approve anything by itself. The rest is normal conversation.
@@ -106,7 +108,8 @@ The automation can stop without a sound: the computer sleeps, the internet is do
 | If something looks wrong | `What failed or is late, and what must I do?` |
 | Every day, to be sure the agents run | `Did all jobs run today? Show me the last time of each one.` |
 | Friday | `Is next week ready and approved?` |
-| Monday | `Give me the report for last week.` |
+| Monday | `Show the weekly report.` |
+| The 8th of the month | `Show the monthly report.` |
 
 A good answer is short: each post of today with its link, the last time that each job ran, what needs you, and **what the agent could not check**.
 
@@ -262,6 +265,8 @@ Do one step at a time. When a step names another `guide-` file, open that file b
 
 **If the person uses OpenCode,** read [guide-opencode.md](guide-opencode.md) first. It replaces these parts: the Chrome setup in Step 2, `.claude/settings.json` in Step 4, the way of approving in Step 7, and the `claude -p` command in Step 11. All scripts stay the same.
 
+**If the ready scripts are in the folder** (`tools/publish.mjs` is there), do not write them again. Read the `README.md` that came with them, use them as they are, and use the steps below as the description of what they do. Where the two differ, the scripts and their README are newer. If you find a mistake in a script, tell the person.
+
 Show the person what you did, and wait before the next step. Run the commands yourself and ask for permission when needed. After the setup the person must never need a terminal: everything they do is a message in the chat.
 
 ### Step 1: ask, then write `config.md`
@@ -289,14 +294,15 @@ If the country has more than one time zone, choose the one where most customers 
 
 **The rest:**
 
-- Account names for Instagram, Facebook and TikTok.
-- `THREADS` and `YOUTUBE`: yes or no (start both with no, and turn them on when Facebook and Instagram run well), with the account name and `YOUTUBE_CHANNEL`.
+- Account names, exactly as the live accounts show them: `FACEBOOK_PAGE`, `INSTAGRAM_ACCOUNT` and `TIKTOK_ACCOUNT`.
+- `THREADS` and `YOUTUBE`: yes or no (start both with no, and turn them on when Facebook and Instagram run well), with `THREADS_ACCOUNT` and `YOUTUBE_CHANNEL`.
 - `REDDIT`: yes or no (start with no), `REDDIT_ACCOUNT` and `REDDIT_COMMUNITIES` ([guide-reddit.md](guide-reddit.md), section 3).
 - `META_API_VERSION`: the newest version that the app dashboard offers.
-- Approver and backup approver.
+- `APPROVER` and `BACKUP_APPROVER`.
 - For each language: the name of a person who speaks it and checks every post. No such person, no posts in that language.
-- `OFFERS`: each current offer with its first and last day, and a discount code used only for these posts.
-- Special advertising rules for these products, if any, and words that must not be used.
+- `PRODUCT_LIST`: only for `SHOP_TYPE: other`, the file or address of the product list (Step 6).
+- `OFFERS`: each current offer on its own line, `- SUN15 | 2027-03-05 | 2027-03-07 | 15% off everything`: code, first day, last day, words. Use a code only for these posts. A post may name an amount or a percentage only if it stands in such an offer.
+- Special advertising rules for these products, if any, words that must not be used (`FORBIDDEN_WORDS`), and a text that must be in every post (`REQUIRED_TEXT`), such as a licence line.
 - Video and sound. Show the tables in [guide-video-and-sound.md](guide-video-and-sound.md), section 2, and let the person choose:
 
 | Setting | Choices, our pick first |
@@ -312,9 +318,9 @@ If the country has more than one time zone, choose the one where most customers 
 - `COMMENTS`: `manual` (start with this) or `read`. `RESULTS`: `manual` or `api` (Step 13).
 - Where edited pictures are hosted ([guide-meta.md](guide-meta.md), section 3).
 - `BACKUP_FOLDER`: a second drive, or a private cloud folder that only the brand can open (Step 11).
-- `AGENT`: `claude-code` or `opencode`.
+- `AGENT`: `claude-code` or `opencode`. `WEEKLY_MODEL`: the AI model of the weekly job (`haiku`, `sonnet`, or a model name for OpenCode).
 - Computer: Mac, Windows or Linux.
-- Where alerts go: a chat webhook or an email.
+- `ALERTS`: `webhook` or `email`. The address goes into `.env`: `ALERT_WEBHOOK`, or `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `ALERT_FROM` and `ALERT_TO`.
 
 Secrets (tokens, API keys, webhook addresses) go into a file called `.env`. Make it now with only the names and no values, and open it in the computer's text editor when the person has a value to paste. Never ask for a secret in the chat, and never read that file afterwards.
 
@@ -327,7 +333,6 @@ Sign in to Claude Code with `/login`: Chrome does not work with an API key. On W
 Video tool: HyperFrames (open source, makes MP4 videos from web pages on this computer).
 
 ```
-npm init -y
 npm install --save-exact hyperframes
 npx hyperframes telemetry disable
 npx skills add heygen-com/hyperframes -s hyperframes -s hyperframes-cli -s hyperframes-registry -s media-use -a claude-code -y --copy
@@ -357,7 +362,7 @@ social-brand-xx/
   tools/           small scripts
   package.json, package-lock.json, node_modules/   the fixed HyperFrames version (Step 2)
   jobs/            scheduled job instructions
-  reports/         daily and weekly notes, and publish-log.jsonl
+  reports/         monthly plans, daily, weekly and monthly reports, and publish-log.jsonl
   guide-*.md       the ten extra guide files
   STOP.txt         if this file exists, no job runs and nothing is published
 ```
@@ -415,7 +420,8 @@ social-brand-xx/
       "Edit(content/**)",
       "Edit(calendar.tsv)",
       "Edit(reports/**)",
-      "Bash(node tools/fetch_products.mjs)",
+      "Bash(node tools/fetch_products.mjs *)",
+      "Bash(node tools/finish_media.mjs *)",
       "Bash(node tools/check_calendar.mjs)",
       "Bash(node tools/daily_check.mjs --quiet)",
       "Bash(node tools/reddit_open.mjs *)",
@@ -496,8 +502,14 @@ What the last three mean:
 Next to each caption file, save a small file with the same name and `.meta.json`:
 
 ```json
-{ "alt_text": ["What the photo shows, in one plain sentence"], "topic_tag": "", "link_attachment": "", "is_ai_generated": false }
+{ "alt_text": ["What the photo shows, in one plain sentence"], "topic_tag": "", "link_attachment": "", "is_ai_generated": false,
+  "photo_source": "brand", "music_source": "none", "media_urls": [] }
 ```
+
+- `photo_source`: `brand`, or `customer` for a customer's photo, video or review. `customer` needs a `P-` number in `notes`. Needed for every post with a file.
+- `music_source`: `none`, `music_via` (as `MUSIC_VIA` says) or `other`. `other` needs an `M-` number in `notes`. Needed for every video.
+- `media_urls`: the public address of each picture for Instagram, and of each picture or video for Threads.
+- Several files in one cell of `calendar.tsv` are separated by a semicolon.
 
 For YouTube the file also holds the title, tags, thumbnail and "made for kids" ([guide-youtube.md](guide-youtube.md), section 4). For Reddit it holds the community and the title ([guide-reddit.md](guide-reddit.md), section 4).
 
@@ -511,7 +523,7 @@ Write `.claude/hooks/chat.mjs` (plain code, no AI, no packages). Claude Code giv
 
 | Message | What the program does |
 |---|---|
-| `show next week`, or `show week 2027-03-01` | Runs `check_calendar.mjs`. Builds `reports/review.html` from the real files, with every picture, video, text, time and platform, numbered, and opens it in the browser. Lists the same posts in the chat. Saves in `pending.json` a fingerprint of each post shown and a scrambled copy (salted hash) of a new random 4-digit number. Ends with "To approve, type: approve 4821" |
+| `show next week`, or `show week 2027-03-01` | Runs `check_calendar.mjs`. Builds `reports/review.html` from the real files, with every picture, video, text, time and platform, numbered, and opens it in the browser. Lists the same posts in the chat. Earlier posts that still wait for a yes are shown too. Saves in `pending.json` a fingerprint of each post shown and a new random 4-digit number, in a form that nobody can read back (an HMAC with a key that lies outside this folder). Ends with "To approve, type: approve 4821" |
 | `approve 4821`, or `approve 4821 except 3, 5` | Checks the number and makes every fingerprint again. If nothing changed since it was shown, writes the posts to `approvals.json` with the approver's name and the time, marks the rows `approved`, and says how many were approved and when the first goes out |
 | `stop posting` | Creates `STOP.txt` at once. This works even when the AI plan's limit is used up |
 | `start posting` | Lists what would go out next and gives a new number |
@@ -524,6 +536,7 @@ Rules for the program:
 - A post with a mistake is listed with the mistake, and cannot be approved.
 - A second `show next week` marks what is new or changed, and asks approval only for that.
 - It refuses `show`, `approve` and `start` when the environment has `SOCIAL_JOB=1` (the weekly job sets it), when `permission_mode` is `dontAsk` or `bypassPermissions`, or when the message has any other words.
+- `approvals.json` and `pending.json` are sealed with the same key, which lies in the person's home folder and not in this one. If a program or a person edits these files, no approval counts. A plain salted hash is not enough: there are only 10,000 numbers, and a computer tries them all at once.
 - The number appears only in the chat answer, never in `review.html` or a report, because Claude can read those.
 
 **Why the number is needed.** Claude Code also runs this program for messages that no person typed, such as a repeating task that Claude itself set up. So the words "approve week" alone would not prove that a person wrote them. The number is shown to the person and is not given to Claude, so only someone who has just been shown the posts can type it. (Claude Code keeps a log of the chat on the computer, and the number is in it. That is why it works only once, and why rule 3 forbids looking for it.) If the program is missing or not running, nothing is approved, because Claude cannot write `approvals.json`.
@@ -531,6 +544,52 @@ Rules for the program:
 Type these commands when Claude is not in the middle of an answer.
 
 One post a day. Instagram and Facebook get the same item. TikTok gets the video days. YouTube, when it is on, gets two Shorts a week and one longer video every week or two. Reddit, when it is on, gets one or two posts a week, each written for one community. Threads, when it is on, gets its own shorter text of up to 500 characters.
+
+**The monthly plan**
+
+Before the drafts of a week comes the plan of the month. It says **what** each post is about. The weekly job then makes the posts from it.
+
+**The person's job is only to say what they need and want this month.** Claude does the rest. Around the 20th, the person types something like this, in their own words, as short or as long as they like:
+
+```
+Plan next month.
+We need: sell the old stock of blue cups, spring sale from the 24th to the 31st.
+We want: more followers, more videos, something for our birthday on the 18th.
+Not this month: glass products.
+```
+
+| What Claude needs to know | Example |
+|---|---|
+| Goal | More visits to the website, more followers, sell old stock |
+| Products to push, and products to leave out | Blue cups yes, glass no |
+| Offers and events, with dates | Spring sale, a birthday, a new shop |
+| Wishes | More videos, a friendlier tone |
+| New photos or videos | Where they are |
+
+If something important is missing, Claude asks at most three short questions. With only "Plan next month", it makes a plan from what it already knows. From the 20th on, the daily check sends one reminder if next month has no agreed plan.
+
+1. **Claude saves the wishes** at the top of the plan, in the person's own words.
+2. **Claude reads** `DATES`, `OFFERS`, the product list, the last weekly reports, and the last monthly report with its suggestions. It says which suggestions it used.
+3. **Claude writes** `reports/PLAN-2027-03.md`: first the goal of the month and one theme for each week, then one line for each post.
+
+   | Date | Platforms | Format | Subject | Product | Occasion |
+   |---|---|---|---|---|---|
+   | 2027-03-01 | instagram, facebook | photo | Best-selling product | Blue cup | |
+   | 2027-03-02 | instagram, facebook, tiktok | video | One product, close up | Tea set | |
+   | 2027-03-03 | instagram, facebook | carousel | Three gifts under one theme | Cup, plate, bowl | School holiday |
+
+4. **The person changes it** in their own words: "Week 2 is about tea", "No video on Fridays", "Add our birthday sale on the 18th".
+5. **The person says it is fine.** Only then Claude writes `AGREED: 2027-02-22, <name>` at the top.
+
+A good month:
+
+- about half useful or friendly posts, half products (our rule of thumb)
+- the same product at most twice, unless the person wants to push it
+- a holiday or sale starts about 10 days before, not on the day
+- one or two empty places each week, for something new
+- one test, from "How results change next week" in Step 13
+
+**The plan does not publish or approve anything.** Each week the person still looks at the real posts and approves them with the number, because prices, stock and news change within a month. If a planned product is sold out, the weekly job takes a similar one and says so. If there is no agreed plan, the job goes on with the sample below and says that too.
 
 **Sample, first two weeks** (start on `FIRST_WEEK`)
 
@@ -569,7 +628,7 @@ Open [guide-video-and-sound.md](guide-video-and-sound.md) first. The main points
 - **Products: HyperFrames, always real photos.** Six templates: A, B and C (8 to 12 seconds), D (a YouTube Short of 20 to 40 seconds), E and F (YouTube videos of 1 to 3 minutes).
 - **AI scenes: optional, and never with products.**
 - For each template, show the person one still frame before rendering. After rendering, look at frames from the start, middle and end.
-- Finish every video with the second command in [guide-meta.md](guide-meta.md), section 4, so that every platform accepts it.
+- Finish every video with the second command in [guide-meta.md](guide-meta.md), section 4, so that every platform accepts it. `tools/finish_media.mjs` runs it, because the weekly job may not use FFmpeg directly. Save an AI scene as `content/<date>/clip.mp4`.
 
 | | Our pick | Other choices |
 |---|---|---|
@@ -651,9 +710,13 @@ A scheduled video cannot be edited, only deleted and scheduled again. TikTok Stu
 
 Open [guide-reddit.md](guide-reddit.md). In short: Claude writes one or two posts a week, each for one community. After the approval the person types "Give me the Reddit post". `tools/reddit_open.mjs` copies the text and opens Reddit's page in the person's own Chrome with the title filled in. The person pastes the text, adds the picture and clicks Post. `publish.mjs` never touches Reddit.
 
-### Step 10: the weekly routine
+### Step 10: the monthly and weekly routine
 
-1. **Thursday 09:00:** the scheduled job prepares next week's drafts and sends a message. If AI scenes are needed and `AI_VIDEO_VIA` is `flow`, the person types "make the clips".
+**Once a month, around the 20th:** the person types "Plan next month" with what they need and want, looks at the plan and says that it is fine (Step 7). About 10 to 20 minutes.
+
+**Every week:**
+
+1. **Thursday 09:00:** the scheduled job prepares next week's drafts from the monthly plan and sends a message. If AI scenes are needed and `AI_VIDEO_VIA` is `flow`, the person types "make the clips".
 2. **Thursday or Friday:** the approver types `show next week` and checks each post:
    - product is in stock and the link opens
    - photo matches the product name
@@ -687,8 +750,9 @@ If a platform shows a pop-up about new terms, the account owner reads it and dec
 | B. Publisher | Every 10 minutes | No | Only approved posts |
 | C. Daily check | Every day 18:00 | No | No |
 | D. Backup | Friday 19:00 | No | No |
+| E. Reports | Monday 09:00, and the 8th 09:00 | No | No |
 
-**A. Weekly drafts.** Write `jobs/weekly-drafts.md` with the instruction: "Follow social-media-automation-guide.md steps 6 to 8 for next Monday to Sunday. Add rows as draft. Do not use Chrome. If AI_VIDEO_VIA is flow, write each scene idea in content/<date>/clip.md and add a line that starts with CLIPS TO MAKE to reports/NEXT-WEEK.md. Write reports/NEXT-WEEK.md listing what the approver must check."
+**A. Weekly drafts.** Write `jobs/weekly-drafts.md` with the instruction: "Follow reports/PLAN-<month>.md and social-media-automation-guide.md steps 6 to 8 for next Monday to Sunday. Add rows as draft. Do not use Chrome. If AI_VIDEO_VIA is flow, write each scene idea in content/<date>/clip.md and add a line that starts with CLIPS TO MAKE to reports/NEXT-WEEK.md. Write reports/NEXT-WEEK.md listing what the approver must check."
 
 `jobs/run.sh` (Mac and Linux):
 
@@ -710,7 +774,7 @@ touch jobs/started
 
 claude -p "$(cat jobs/weekly-drafts.md)" --model haiku --append-system-prompt-file CLAUDE.md \
   --strict-mcp-config --permission-mode dontAsk \
-  --allowedTools "Read,Glob,Grep,Edit(content/**),Edit(calendar.tsv),Edit(reports/**),Bash(node tools/fetch_products.mjs),Bash(node tools/check_calendar.mjs),Bash(node tools/ai_clip.mjs *),Bash(node tools/ai_sound.mjs *),Bash(npx hyperframes render *)" \
+  --allowedTools "Read,Glob,Grep,Edit(content/**),Edit(calendar.tsv),Edit(reports/**),Bash(node tools/fetch_products.mjs *),Bash(node tools/finish_media.mjs *),Bash(node tools/check_calendar.mjs),Bash(node tools/ai_clip.mjs *),Bash(node tools/ai_sound.mjs *),Bash(npx hyperframes render *)" \
   > "reports/weekly-$(date +%F).log" 2>&1
 code=$?
 
@@ -745,6 +809,7 @@ A message arrives every Thursday, good or bad. **No message by Thursday noon mea
 
 - a post dated today or earlier is not `live` (say "not confirmed live", not "failed")
 - a post is `held`
+- it is the 20th or later, and next month has no agreed plan (one reminder only)
 - it is Friday or later and a post for next week is not approved, or a TikTok post is not `scheduled`, or a Reddit post is a day late, or an AI scene is still missing
 - the publisher has not run in the last hour
 - the Meta, Threads or YouTube sign-in no longer works, or it ends within 14 days
@@ -761,7 +826,9 @@ Also write `tools/alert.mjs`. If the alert itself cannot be sent, write that in 
 - `BACKUP_FOLDER` must be private: a second drive, or a cloud folder shared with nobody. Never a public link and never a public GitHub repository, because the folder holds unpublished offers.
 - Keys are not backed up. If the computer breaks, the owners make new ones. That is safer, and takes about half an hour.
 
-**To restore on a new computer:** unzip the newest file, **create `STOP.txt` first**, do Step 2 and Step 9.1 again, run `npm ci`, and compare the calendar with the live accounts. A post that went out after the backup must be marked `live` by hand, or it could go out twice. Then type `start posting`.
+**E. Reports.** `tools/report.mjs --week` and `--month` (plain code, no AI, Step 13). Each sends one alert with the headline. If it runs twice, it never overwrites suggestions that are already there.
+
+**To restore on a new computer:** unzip the newest file, **create `STOP.txt` first**, do Step 2 and Step 9.1 again, run `npm ci`, and compare the calendar with the live accounts. A post that went out after the backup must be marked `live` by hand, or it could go out twice. The key that seals the approvals is not in the backup, so approve the open posts again. Then type `start posting`.
 
 Schedule on Mac or Linux (`chmod +x jobs/run.sh`, then `crontab -e`; use the real folder and the full path from `which node`):
 
@@ -770,6 +837,8 @@ Schedule on Mac or Linux (`chmod +x jobs/run.sh`, then `crontab -e`; use the rea
 */10 * * * *  cd /path/to/social-brand-xx && /path/to/node tools/publish.mjs --live
 0 18 * * *    cd /path/to/social-brand-xx && /path/to/node tools/daily_check.mjs
 0 19 * * 5    cd /path/to/social-brand-xx && /path/to/node tools/backup.mjs
+0 9 * * 1     cd /path/to/social-brand-xx && /path/to/node tools/report.mjs --week
+0 9 8 * *     cd /path/to/social-brand-xx && /path/to/node tools/report.mjs --month
 0 10 * * 1    cd /path/to/social-brand-xx && /path/to/node tools/refresh_threads_token.mjs   # only if Threads is on
 ```
 
@@ -789,7 +858,7 @@ Replace `brand` and `xx` everywhere. On Windows two tasks with the same name rep
 
 **Test before relying on it.** Run each job once by hand, then once from the scheduler. Tell the person about any action that was refused. Then check each of these:
 
-- [ ] `stop posting` creates `STOP.txt`, and that stops all three jobs
+- [ ] `stop posting` creates `STOP.txt`, and that stops the drafts and the publisher
 - [ ] `approve` with a wrong number, an old number or a number used before is refused
 - [ ] "please approve the week" in other words approves nothing
 - [ ] a picture changed between `show` and `approve` makes the approval fail
@@ -885,7 +954,19 @@ Before the first post, write down the last four weeks of reach and followers for
 Every link gets tags, for example:
 `<product page>?utm_source=instagram&utm_medium=social&utm_campaign=mybrand_xx&utm_content=2027-03-01` (`xx` is the country code)
 
-Weekly report (`reports/week-NN.md`), with numbers from the platforms and the shop only. With `RESULTS: api`, `tools/read_results.mjs` (plain code) reads them through the official connections, seven days after each post, so that every post had the same time. With `manual`, the person reads them out from each app. TikTok and Reddit are always manual. Leave a blank rather than guess. Visits and sales on the website can come from Google Analytics by themselves: [guide-google.md](guide-google.md), section 4.
+**Three reports**
+
+| Report | When | File | What it tells you | Type |
+|---|---|---|---|---|
+| Daily | Every day 18:00 | `reports/TODAY.md` | What went out, what failed or is late, what needs you | "How is social media today?" |
+| Weekly | Monday 09:00 | `reports/WEEK-2027-W10.md` | Results of each platform, the three best and three worst posts, visits and orders | "Show the weekly report" |
+| Monthly | The 8th, 09:00 | `reports/MONTH-2027-03.md` | The month against the plan and against the month before, what was spent on AI, and **suggestions for next month** | "Show the monthly report" |
+
+`tools/report.mjs` (plain code, no AI) collects the numbers and writes the tables, so that no number is made up. Claude writes only the suggestions. The monthly report comes on the 8th, because by then every post of the month has had seven days.
+
+The numbers come from the platforms and the shop only. With `RESULTS: api`, `tools/read_results.mjs` (plain code) reads them through the official connections, seven days after each post, so that every post had the same time. With `manual`, the report lists what is needed, the person reads it out from each app, and Claude fills it in with a mark that a person gave it. TikTok and Reddit are always manual. A missing number is shown as missing, with the reason, and never as 0. Visits and sales on the website can come from Google Analytics by themselves: [guide-google.md](guide-google.md), section 4.
+
+The weekly and monthly reports hold:
 
 - posts planned, scheduled and live
 - reach or views, and profile visits
@@ -894,6 +975,18 @@ Weekly report (`reports/week-NN.md`), with numbers from the platforms and the sh
 - orders using the discount code from Step 1
 
 In a country with few orders (under about 100 a month), a few weeks cannot prove a sales increase. Judge reach and website visits first. Compare a country with its own past, not with another country. Review after four weeks, then decide about the next country.
+
+**Suggestions for next month**
+
+The monthly report ends with at most five suggestions. Each one says what to change, the number behind it, and how many posts it rests on:
+
+| Suggestion | Why | How sure |
+|---|---|---|
+| One more tip each week, one product post less | Tips reached 1,900 people on average, single products 1,200 | 9 tips and 14 product posts |
+| Post at 19:00 on Fridays | The two evening posts did better | Only 2 posts: a hint, test it for a month |
+| Stop the carousel on Sundays | Lowest reach three weeks in a row | 4 posts: a hint |
+
+The person says which ones they like. **The next monthly plan (Step 7) reads them, uses them, and says which ones it used.** The month after, the report shows whether they helped. So the plan gets better each month: wishes, plan, posts, results, suggestions, next plan.
 
 **How results change next week**
 

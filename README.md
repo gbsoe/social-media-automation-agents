@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 7.9)
+**Last updated:** 25 December 2026 (version 8.1)
 
 ## Choose your agent
 
@@ -28,7 +28,7 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included yet: they are being written. Until then, your agent writes and tests them on your computer by following the guide.
+Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included yet: they are written, and mistakes found in an independent check are being fixed. Until then, your agent writes and tests them on your computer by following the guide.
 
 ## The guide
 
@@ -48,10 +48,11 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 
 ## How it works
 
-1. **Prepare:** every week, the agent reads the products on the brand's website and drafts the posts, pictures, short videos and captions.
-2. **Approve:** one person looks at the week and approves it with a 4-digit number. If a post changes after that, it does not go out.
-3. **Publish:** a script with no AI in it posts at the set time through the official APIs, then checks that the post is live.
-4. **Watch:** a daily check warns about anything late, missing or unclear.
+1. **Plan:** once a month, you say what you need and want. The agent makes the plan, with a theme, product and platform for each day.
+2. **Prepare:** every week, the agent reads the products on the brand's website and drafts the posts, pictures, short videos and captions.
+3. **Approve:** one person looks at the week and approves it with a 4-digit number. If a post changes after that, it does not go out.
+4. **Publish:** a script with no AI in it posts at the set time through the official APIs, then checks that the post is live.
+5. **Report:** daily, weekly and monthly. The monthly report ends with suggestions, and the next plan uses them.
 
 ## Platforms
 
@@ -150,6 +151,8 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.1 | Weekly and monthly reports, with suggestions that go into the next monthly plan |
+| 25 December 2026 | 8.0 | Monthly plan: type "Plan next month". Stronger protection of the approval number, clearer settings, and OpenCode's approval commands tried in its terminal window |
 | 25 December 2026 | 7.9 | The disclaimer names Singapore law |
 | 25 December 2026 | 7.8 | Full disclaimer and limitation of liability. The setup asks you to accept it first |
 | 25 December 2026 | 7.7 | Account safety, a monthly update list, and rights for photos and music. A disclaimer |

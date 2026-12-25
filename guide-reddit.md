@@ -1,6 +1,6 @@
 # Reddit: the detail behind Step 9
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 8.0)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -84,7 +84,7 @@ Status: `draft` > `approved` > `live`. A row becomes `live` only when the person
 
 ## 5. Posting
 
-**In the chat:** you type "Give me the Reddit post". Claude runs `tools/reddit_open.mjs`. This small script (plain code, no AI):
+**In the chat:** you type "Give me the Reddit post". Claude runs `tools/reddit_open.mjs`. (On Linux, install `wl-clipboard` or `xclip` first, so that the text can be copied.) This small script (plain code, no AI):
 
 1. checks the approval and the fingerprint, and looks for `STOP.txt`
 2. copies the text to the clipboard

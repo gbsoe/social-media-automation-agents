@@ -1,6 +1,6 @@
 # Video and sound: the detail behind Step 8
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 8.0)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -51,6 +51,8 @@ AI never draws, changes or animates a product. Customers must see what they will
 | ElevenLabs sound effects | `elevenlabs` | 200 credits each, so about 150 a month on Starter if you use it for nothing else | One exact sound, such as a door or a bell | Business use needs Starter or higher |
 
 Do not take popular songs from TikTok's or Instagram's own music lists. TikTok says that a business cannot use its general music library for commercial posts.
+
+ElevenLabs is ending two models: `music_v1` on 31 January 2027, and the older sound effects model on 1 March 2027. Use the newest names on its models page.
 
 **Start with this set:** Flow, ElevenLabs Starter, Lyria, and the sound inside the clip. That is about USD 7 a month.
 

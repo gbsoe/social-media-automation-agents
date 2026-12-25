@@ -1,6 +1,6 @@
 # Scenarios: what you type, what Claude does, what comes out
 
-Last updated: 25 December 2026 (version 7.5)
+Last updated: 25 December 2026 (version 8.1)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -10,12 +10,12 @@ These are examples. Claude's own words will differ. The commands in `this style`
 
 | Getting started | Every week | When something goes wrong | Growing |
 |---|---|---|---|
-| [1. First day](#1-first-day-of-setup) | [2. A normal week](#2-a-normal-week) | [4. Sold out after approval](#4-a-product-sells-out-after-approval) | [15. Second country](#15-a-second-country) |
-| | [3. Change one post](#3-change-one-post) | [7. Wrong post is live](#7-a-wrong-post-is-already-live) | [16. Special advertising rules](#16-a-brand-with-special-advertising-rules) |
+| [1. First day](#1-first-day-of-setup) | [20. Plan a month](#20-plan-a-whole-month) | [4. Sold out after approval](#4-a-product-sells-out-after-approval) | [15. Second country](#15-a-second-country) |
+| | [2. A normal week](#2-a-normal-week), [3. Change one post](#3-change-one-post) | [7. Wrong post is live](#7-a-wrong-post-is-already-live) | [16. Special advertising rules](#16-a-brand-with-special-advertising-rules) |
 | | [5. Sudden promotion](#5-a-sudden-promotion) | [8. A website blocks Chrome](#8-a-website-blocks-chrome) | |
 | | [6. Public holiday](#6-a-public-holiday) | [9. Key has ended](#9-a-key-has-ended) | |
 | | [12. A YouTube video](#12-a-youtube-video-from-an-idea) | [10. Computer was off](#10-the-computer-was-off-for-two-days) | |
-| | [13. What worked](#13-what-worked-this-week) | [11. Angry comment](#11-an-angry-comment) | |
+| | [13. What worked](#13-what-worked-this-week), [21. Monthly report](#21-the-monthly-report) | [11. Angry comment](#11-an-angry-comment) | |
 | | [14. TikTok sitting](#14-the-tiktok-sitting) | [17. Stop everything](#17-stop-everything) | |
 | | [18. Reddit post](#18-a-reddit-post) | [19. Daily check](#19-the-daily-check) | |
 
@@ -230,3 +230,33 @@ These are examples. Claude's own words will differ. The commands in `this style`
 **Claude:** I have four of six platforms. The page stopped loading after the fourth line, so Threads and Reddit are missing. They are not zero. Shall I try once more?
 
 **Good to know:** do this once a day, by hand, in Claude Code or OpenCode. If the chat itself does not answer, the computer or the agent has a problem, and that is exactly what this check is for.
+
+## 20. Plan a whole month
+
+**20 February, alert:** No agreed plan for March yet. Type: Plan next month
+**You:** Plan next month. We need to sell the blue cups. We want more videos, and something for our birthday on the 18th. No glass products.
+**Claude:** Here is March: 31 days, four themes. Two dates matter: the school holiday from the 13th, and your spring sale from the 24th. The blue cups come back in every week, and there are two videos a week instead of one. Tips did well in February, so there is one each week. *(A table with one line for each day.)*
+**You:** Week 2 should be about tea. And no video on Fridays.
+**Claude:** Changed. The video of Friday the 12th is now on Thursday. The birthday post needs a photo of the shop. Can you give me one?
+**You:** Yes, tomorrow. The plan is fine.
+**Claude:** Written down as agreed today. The first posts from it come on Thursday, for the week of 1 March.
+
+**What comes out:** one table for the month, in about 10 to 20 minutes. You only said what you need and want. Nothing is published from it. Each week you still see the finished posts and approve them with the number.
+
+**Good to know:** you can change the plan at any time, for example "Swap the 9th and the 10th". Posts that are already drafted or approved stay as they are, unless you ask Claude to change them too.
+
+## 21. The monthly report
+
+**8 April, alert:** The report for March is ready. Type: Show the monthly report
+**You:** Show the monthly report.
+**Claude:** March went better than February: 12% more people reached on Instagram, with 58 of 60 planned posts live. *(Tables for each platform.)*
+
+- **You wanted to sell the blue cups:** 41 visits and 6 orders came from those posts.
+- **You wanted more followers:** 85 more on Instagram, 20 on Facebook.
+- **Missing:** the TikTok numbers. Please read them out from the app. They are not zero.
+
+**Claude:** Three suggestions for next month: one more tip each week, no carousel on Sundays, and a test with posts at 19:00 on Fridays. The last two rest on only a few posts, so they are hints.
+**You:** Take the first and the third.
+**Claude:** Noted. They go into the plan for May, which we make around the 20th.
+
+**What comes out:** one page for the month, and a next plan that uses what you learned.

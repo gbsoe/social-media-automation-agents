@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 7.5)
+Last updated: 25 December 2026 (version 8.0)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -8,7 +8,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
 Use one of the two in each folder, never both at the same time. The scripts in `tools/` are plain Node.js, so they are the same with either one. This file tells you what changes. Everything else in the main guide stays as it is: where it says "Claude", read "your agent".
 
-Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 December 2026). **We have not run this path yet**, so do every test in section 9.
+Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 December 2026). The slash commands for approving were tried in the real OpenCode 2.6.7 terminal window. **The rest of this path has not been run yet**, so do every test in section 9.
 
 ## 1. Which one should you pick?
 
@@ -18,7 +18,7 @@ Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 
 | What it is | Anthropic's agent | An open source agent (MIT licence) |
 | AI models | Claude | Many: Claude, ChatGPT, GitHub Copilot, OpenCode Go, a model on your own computer, and others |
 | What you pay | Claude Pro or higher, from USD 20 a month | The tool is free. You pay for the model: DeepSeek Flash is the cheapest online, a model on your own computer costs nothing for each use |
-| Approving in the chat | You type `approve 4821` as a normal message. The part that holds back the message was tested | You type `/approve 4821`, with a small add-on. Not tested. Until it is, approve in a second window (section 5) |
+| Approving in the chat | You type `approve 4821` as a normal message. The part that holds back the message was tested | You type `/approve 4821`, with a small add-on. Tried in the terminal window of 2.6.7. A second window works too (section 5) |
 | Work in Chrome | Official Chrome extension. It stops at a login page or a human check | Through a separate tool, in a work window that you open first. Only our rule makes it stop, not the program |
 | Weekly job without a person | `claude -p` with a list of allowed tools | `opencode run` with a "weekly" agent that may do only a few things |
 | A step that is not allowed, in the weekly job | Refused | Refused, but the job goes on and can look finished. `run.sh` checks the result for this reason |
@@ -26,7 +26,7 @@ Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 
 | Skills in `.claude/skills` | Yes | Yes |
 | Locks | `.claude/settings.json` | `opencode.json` (section 3) |
 
-Nothing essential is missing in OpenCode. Two things are weaker until you have tested them: approving in the chat, and stopping by itself on a website.
+Nothing essential is missing in OpenCode. One thing is weaker: stopping by itself on a website.
 
 ## 2. Install and start (for people)
 
@@ -63,7 +63,8 @@ This takes the place of `.claude/settings.json` in Step 4. The rules are read fr
     { "action": "edit", "resource": "calendar.tsv", "effect": "allow" },
 
     { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "node tools/fetch_products.mjs", "effect": "allow" },
+    { "action": "shell", "resource": "node tools/fetch_products.mjs *", "effect": "allow" },
+    { "action": "shell", "resource": "node tools/finish_media.mjs *", "effect": "allow" },
     { "action": "shell", "resource": "node tools/check_calendar.mjs", "effect": "allow" },
     { "action": "shell", "resource": "node tools/daily_check.mjs --quiet", "effect": "allow" },
     { "action": "shell", "resource": "node tools/reddit_open.mjs *", "effect": "allow" },
@@ -125,17 +126,20 @@ HyperFrames' skills are installed in `.claude/skills`, and OpenCode reads that f
 
 | You type | Instead of | What happens |
 |---|---|---|
-| `/show-week` | `show next week` | The posts open on a page. A pop-up shows the 4-digit number |
+| `/show-week` | `show next week` | The posts open on a page. A pop-up shows the list, in pages, and the 4-digit number on the last one |
+| `/show-week-of 2027-03-01` | `show week 2027-03-01` | The same for another week |
 | `/approve 4821` or `/approve 4821 except 3` | `approve 4821` | Those posts are approved |
 | `/stop-posting` | `stop posting` | Nothing more goes out |
-| `/start-posting`, then `/start-posting 5150` | `start posting`, `start 5150` | Posting begins again |
+| `/start-posting`, then `/start 5150` | `start posting`, `start 5150` | Posting begins again |
+
+**Never type the number without the slash command.** A normal message goes to the AI, which would then know the number.
 
 Everything else is normal conversation, as in the main guide.
 
-**A. For the agent: build the add-on**
+**A. For the agent: build the add-on** (skip this if `.opencode/plugins/social-approval/` came with the scripts)
 
 1. Write `.claude/hooks/chat.mjs` as in Step 7, with all its rules. Let it also take one command as its argument (`node .claude/hooks/chat.mjs "approve 4821"`) and print the answer. In this form it must refuse when `SOCIAL_JOB=1` is set, and when it is not started by the add-on or from a real terminal.
-2. Make a terminal add-on as described on https://opencode.ai/docs/build/plugins/cli. Register the four commands with `slash: { name, arguments: true }`. Each one starts `chat.mjs` with the typed text, and shows the answer with `context.ui.dialog.alert`.
+2. Make a terminal add-on as described on https://opencode.ai/docs/build/plugins/cli. Register the commands with `mode: "global"`, because OpenCode does not list them otherwise. The ones that take a number or a date need `slash: { name, arguments: true }`. The pop-up does not scroll, so cut long answers into pages. Each one starts `chat.mjs` with the typed text, and shows the answer with `context.ui.dialog.alert`.
 3. Never put the answer into the chat, a log or a report: the AI would then know the number. Do not use a normal OpenCode "command" file for this either, because those send text to the AI.
 4. The add-on works in the terminal window. We found no page that says it works in the desktop app or in the browser version.
 
@@ -265,7 +269,8 @@ permissions:
   - { action: edit, resource: "content/*", effect: allow }
   - { action: edit, resource: "reports/*", effect: allow }
   - { action: edit, resource: "calendar.tsv", effect: allow }
-  - { action: shell, resource: "node tools/fetch_products.mjs", effect: allow }
+  - { action: shell, resource: "node tools/fetch_products.mjs *", effect: allow }
+  - { action: shell, resource: "node tools/finish_media.mjs *", effect: allow }
   - { action: shell, resource: "node tools/check_calendar.mjs", effect: allow }
   - { action: shell, resource: "node tools/ai_clip.mjs *", effect: allow }
   - { action: shell, resource: "node tools/ai_sound.mjs *", effect: allow }
