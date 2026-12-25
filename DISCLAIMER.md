@@ -1,6 +1,6 @@
 # Disclaimer and limitation of liability
 
-**Version 2. Last updated: 25 December 2026**
+**Version 3. Last updated: 25 December 2026**
 
 **Read this before you use this project. It limits the liability of the author and puts the responsibility on you.**
 
@@ -149,6 +149,10 @@ The Author has no duty to watch how the Project is used, to warn users, to answe
 15.5. **Who is protected.** The protection in this document also applies to every contributor to the Project.
 
 15.6. **After you stop.** Sections 3 to 15 stay in force after you stop using the Project.
+
+15.7. **Law and court.** This document, and every dispute about it or about the Project, is governed by the law of Singapore, without its rules on conflict of laws. Only the courts of Singapore decide such disputes. If you are a consumer, you keep every protection and every court that the mandatory law of your country gives you. This section does not change the licenses in section 2.3.
+
+15.8. **Other people.** Except for the Author and the contributors, nobody who is not a party to this document may enforce it, under the Contracts (Rights of Third Parties) Act 2001 of Singapore or a similar law.
 
 ---
 

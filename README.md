@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 7.8)
+**Last updated:** 25 December 2026 (version 7.9)
 
 ## Choose your agent
 
@@ -150,6 +150,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.9 | The disclaimer names Singapore law |
 | 25 December 2026 | 7.8 | Full disclaimer and limitation of liability. The setup asks you to accept it first |
 | 25 December 2026 | 7.7 | Account safety, a monthly update list, and rights for photos and music. A disclaimer |
 | 25 December 2026 | 7.6 | A table with the official API page of each service, on this page |
