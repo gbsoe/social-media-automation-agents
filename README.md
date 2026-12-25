@@ -6,7 +6,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.6)
+**Last updated:** 25 December 2026 (version 7.7)
 
 ## Choose your agent
 
@@ -42,6 +42,7 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 | [guide-youtube.md](guide-youtube.md) | YouTube |
 | [guide-reddit.md](guide-reddit.md) | Reddit |
 | [guide-google.md](guide-google.md) | Google Analytics, Google Ads, and what to do when you are signed out |
+| [guide-care.md](guide-care.md) | Account safety, the monthly update, photo and music rights |
 
 ## How it works
 
@@ -137,10 +138,15 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 - Finance, gold, alcohol and health products have special advertising rules. Ask someone who knows the local law first.
 - This project is not connected to Anthropic, OpenCode, Meta, TikTok, Google, YouTube, Reddit, ElevenLabs or Shopify.
 
+## Disclaimer
+
+You use this project at your own risk, and you alone are responsible for what you do with it. Do not use it for fraud, spam, copyright violations or anything else that is illegal. As far as the law allows, the author is not liable for any use or misuse by others. Read the full [disclaimer](DISCLAIMER.md) before you start.
+
 ## Updates
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.7 | Account safety, a monthly update list, and rights for photos and music. A disclaimer |
 | 25 December 2026 | 7.6 | A table with the official API page of each service, on this page |
 | 25 December 2026 | 7.5 | A two-minute daily check by hand, with short prompts for Claude Code and OpenCode, and a warning that reports made through Chrome can be incomplete |
 | 25 December 2026 | 7.4 | Google Analytics and Google Ads, step by step through the API or Chrome. Which folders to make on the computer. Signing in again when an account signs you out |
