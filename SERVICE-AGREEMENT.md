@@ -2,7 +2,7 @@
 
 > This is the standard agreement for both paid packages, [Automation setup and Full Creative](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.7, 25 December 2026
+> Version 1.8, 25 December 2026
 
 ## 1. Key terms
 
@@ -90,7 +90,7 @@ The Client can switch this off at any time by email.
 - The Provider makes 12 finished pieces: 8 pictures or carousels of up to 5 slides, and 4 short videos of up to 30 seconds. Each has a caption, in the language in section 1.
 - Each piece comes in the sizes that the platforms in section 1 need. Another size of the same piece is not a new piece.
 - The finished pieces go into the calendar. On the other days, the AI agent prepares the daily posts, so that there is about one post a day in total.
-- The monthly call and report are the same ones as in the monthly service.
+- The Provider sends the client report described below. The monthly call is the same one as in the monthly service.
 
 **Planned dates, in working days before the month starts:**
 
@@ -112,6 +112,16 @@ Both may agree on other dates by email. The dates for the first month are agreed
 **If the Client is late** with photos, answers or approvals, the dates move by the same number of working days. The Service Year does not get longer because of this. A piece that could not be made or used in its month for this reason can still be made or used in the 2 months after it, also if the Service Year ends in between. After that it is gone, without a refund.
 
 **If the Provider delivers fewer than 12 pieces** in a month for another reason, it makes the missing ones in the next month, at no extra cost.
+
+**Client report.** Within 10 working days after the end of each month, the Provider sends the Client a report as a PDF, in English and in plain words. It shows:
+
+- what was published, and which finished pieces were delivered;
+- the results on each platform, such as reach or views, likes, comments and shares, compared with the month before;
+- the three best and the three weakest posts;
+- visits and orders on the website, if the Client has connected Google Analytics;
+- what the Provider suggests for the next plan.
+
+The numbers come from the platforms. For TikTok and Reddit, the Client reads them out. A number that is missing is shown as missing, never as zero. Both talk about the report in the monthly call. The Client also gets the automatic weekly report of the Automation. A report shows results and does not promise them (section 10).
 
 **AI and real products.**
 
@@ -290,7 +300,7 @@ The project’s public disclaimer is for the free project. For the paid work, th
 - **Independent parties:** the Provider is an independent contractor, not an employee, partner or agent of the Client.
 - **Other people:** nobody except the Provider and the Client may enforce this agreement, also not under the Contracts (Rights of Third Parties) Act 2001 of Singapore.
 - **If one part is not valid,** the rest still applies.
-- **After the end:** sections 7, 8 and 11 to 14 stay in force, and so does the rule on late pieces in section 2.
+- **After the end:** sections 7, 8 and 11 to 14 stay in force, and so do the rules on late pieces and on the last client report in section 2.
 
 ## 15. Signatures
 

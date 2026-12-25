@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.23)
+**Last updated:** 25 December 2026 (version 8.24)
 
 ## Want it set up for you?
 
@@ -48,6 +48,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 - **Brand kit:** colors, fonts, tone of voice and 5 post templates, made during the setup with your own logo.
 - **Every month:** a content plan and 12 finished pieces with captions, in one language: 8 pictures or carousels (up to 5 slides) and 4 short videos (up to 30 seconds).
 - **On the other days:** the daily posts that the automation prepares, now with your brand kit.
+- **A client report every month:** a PDF in plain English with the results on each platform, the three best and three weakest posts, website visits and orders if you connect Google Analytics, and what we suggest next. An automatic weekly report comes with it.
 - **One round of changes** for each piece. Nothing goes out without your approval.
 - **AI helps make the content,** and a person checks each piece. Your products are always shown in your own real photos, so you need good ones.
 
@@ -223,6 +224,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.24 | Full Creative includes a monthly client report |
 | 25 December 2026 | 8.23 | A second paid package, Full Creative, with its own official payment link. One service agreement for both packages |
 | 25 December 2026 | 8.22 | A free skill that only makes the monthly plan, also on Agensi |
 | 25 December 2026 | 8.21 | The only official payment link, and a warning about false links |
