@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 8.4)
+Last updated: 25 December 2026 (version 8.7)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -266,7 +266,7 @@ Busy hours are Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except C
 | **Linux** | **llama.cpp** | On a GB10 it was the faster one for a single user (Qwen4: 64 against 38 tokens a second with vLLM) |
 | **Windows** | **llama.cpp** | It installs with one command, and the setup is the same as on Linux |
 | **Mac** (M1 or newer) | **oMLX** | In one test with Qwen4 on a Mac Studio it changed a long file in 63 seconds. Ollama needed 76, llama.cpp 116. It also keeps what it has read, so the next answer starts sooner |
-| Any of them, the easiest | Ollama | Two steps and no settings. A little slower. Start here if you are not sure |
+| Any of them, the easiest | Ollama | Two steps and no settings. A little slower. In one test, an early version failed at saving files. Start here only to try a model |
 
 All four are free. The tests are from December 2026, by a few people, and none was on your computer.
 
@@ -282,10 +282,10 @@ All four are free. The tests are from December 2026, by a few people, and none w
 2. Start the model, and leave this window open. The first time it downloads about 19 GB:
 
    ```
-   llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --alias glimmer --jinja -c 65536 -np 1 --port 8080
+   llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --alias glimmer --spec-type draft-dflash2 --spec-draft-n-max 15 -c 131072 -np 1 -fa on --jinja --port 8080
    ```
 
-   Add `--spec-type draft-dflash2` for more speed. It loads a small helper model of 1.6 to 3 GB.
+   The part from `--spec-type` to `15` loads a small helper for the same model (1.6 to 3 GB). On a GB10 it made Glimmer more than twice as fast: 28 instead of 12 tokens a second in one test.
 3. Tell OpenCode where it is. Open `opencode.json` in a text editor and add this part yourself, because the agent may not change that file:
 
    ```json
@@ -298,7 +298,12 @@ All four are free. The tests are from December 2026, by a few people, and none w
        "models": {
          "glimmer": {
            "capabilities": { "tools": true },
-           "limit": { "context": 65536, "output": 8192 }
+           "limit": { "context": 131072, "output": 32768 },
+           "settings": { "reasoningEffort": "low" },
+           "variants": [
+             { "id": "low", "settings": { "reasoningEffort": "low" } },
+             { "id": "medium", "settings": { "reasoningEffort": "medium" } }
+           ]
          }
        }
      }
@@ -307,10 +312,18 @@ All four are free. The tests are from December 2026, by a few people, and none w
 
 4. Start `opencode`, type `/models` and choose glimmer. For the weekly job, write `WEEKLY_MODEL: local/glimmer` in `config.md`.
 
-- **With 96 or 128 GB** you can use 131072 in place of 65536, in both places. **Not enough memory?** Use 32768. Without `-c` it reserves memory for a very long text, about 47 GB.
+- **How hard it thinks: low for the agent's daily work, medium for coding.** Without this setting, Glimmer always thinks at its highest level, which is slow.
+
+  | Work | Level | What you do |
+  |---|---|---|
+  | Weekly drafts, daily check, reports, texts | low | Nothing. The settings above make it the standard, also for the weekly job |
+  | Writing or changing scripts | medium | Type `/variants` in the chat (newer versions also call it `/reasoning`) and choose medium. Or start with `opencode run --model local/glimmer#medium "..."` |
+
+  Go back to low when the coding is done. We tried both levels in OpenCode 2.6.7 with a pretend model: low is used by itself, and `#medium` works. We have not tried the menu in the chat.
+- **131072 is 128K of context,** which means how much text the model keeps in mind at once. **Not enough memory?** Use 65536 or 32768, in both places. Without `-c` it reserves memory for a very long text, about 47 GB.
 - **"Unknown model architecture"** means that your llama.cpp is too old. Update it.
 - **Is it using the graphics card?** The first lines in the window name the card. If they say 0 layers, it runs on the processor and is very slow.
-- **Two models, one address:** llama.cpp can also work as a router. Write both models in a file `models.ini`, start `llama-server --models-preset models.ini --port 8080`, and OpenCode picks one by its name. Each change loads the model again, which takes time. If memory is short, add `--models-max 1`.
+- **Load only one model.** Two models share the memory and the speed. To try the other one, stop the first, then start the second.
 - Keep `127.0.0.1`. Then nobody else on the network can use the model.
 
 **Mac: oMLX**
@@ -319,7 +332,62 @@ All four are free. The tests are from December 2026, by a few people, and none w
 2. Open its admin page (`http://127.0.0.1:8000/admin`) and download the model.
 3. On the same page, connect OpenCode under the integrations. By hand it is the same as step 3 above, with port 8000 and the model's name as oMLX shows it.
 
-It saves its memory on the disk, so set a limit for that. With 32 GB of memory, some people report crashes with a 35B model, so use 48 GB for Qwen4.
+With 32 GB of memory, some people report crashes with a 35B model, so use 48 GB for Qwen4.
+
+**Our settings for the two picks**
+
+One model, one window, 128K of context.
+
+**GB10, 128 GB (llama.cpp)**
+
+1. Build it once. The type of the graphics part, `121a`, matters:
+
+   ```bash
+   sudo apt install -y git clang cmake libcurl4-openssl-dev libssl-dev
+   git clone https://github.com/ggml-org/llama.cpp ~/llama.cpp && cd ~/llama.cpp
+   cmake -B build -DGGML_NATIVE=ON -DGGML_CUDA=ON -DGGML_CURL=ON -DCMAKE_CUDA_ARCHITECTURES=121a-real
+   cmake --build build --config Release --target llama-server -j
+   ```
+
+2. Start the model:
+
+   ```bash
+   ~/llama.cpp/build/bin/llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --alias glimmer \
+     --spec-type draft-dflash2 --spec-draft-n-max 15 \
+     -c 131072 -np 1 -ngl 999 -fa on --no-mmap --jinja --port 8080
+   ```
+
+| Setting | What it does |
+|---|---|
+| `-c 131072` | 128K of context |
+| `-np 1` | One window. With more, they share the context |
+| `--spec-type draft-dflash2 --spec-draft-n-max 15` | The helper that makes Glimmer more than twice as fast |
+| `-ngl 999` | The whole model on the graphics part |
+| `-fa on` | Less memory and more speed with long texts |
+| `--no-mmap` | Loads the model fully into memory. Needed on a GB10, because all parts share one memory |
+
+3. Let it start by itself after a power cut. Ask the agent: "Make a systemd user service for this llama-server command, and turn on linger." Read the file before you say yes.
+
+**Mac Studio, 96 GB (oMLX)**
+
+On the admin page, `http://127.0.0.1:8000/admin`. The names can differ a little between versions:
+
+| Setting | Value | Why |
+|---|---|---|
+| Model | Muse Glimmer 1.5, 4-bit | About 20 GB |
+| Draft model (DFlash-2) | On, with Meta's "assistant" model | Without it, Glimmer is much slower |
+| Context | 131072 | 128K |
+| Longest answer | 32768 | With 8192, long files were cut off in one test |
+| Prefix cache | **On** | It was off in one test, and then every answer reads the whole chat again |
+| Cache in memory | 8 GB to start | Tested with this value |
+| Cache on the disk | On, with a limit such as 100 GB (our estimate) | Without a limit it can take half of the free disk |
+| Requests at the same time | 1 | One window |
+| Thinking level | low, and medium for coding | Set it in `opencode.json`, as in step 3 above |
+| Unload when not in use | Off | Otherwise the first answer waits for the model to load |
+
+Leave the Mac's own memory limit for graphics as it is. One model with 128K fits, and changing that limit is not supported by Apple.
+
+**Check that it works:** ask for a text of about 500 words and look at the speed. For Glimmer we expect about 28 to 52 tokens a second on the GB10 and about 57 on the Mac Studio. If it is only about 12 on the GB10, the helper is not running.
 
 **The easiest way, on all three: Ollama**
 
@@ -351,7 +419,7 @@ We have not run any of these four ourselves. The commands are from the makers' p
 | Mini PC with Ryzen AI Max+ 395, 64 GB, such as GMKtec EVO-X2 | About USD 2,200 | 41 to 109 | Not found. Slow, we expect | Linux or Windows for less money, mostly with Qwen4 |
 | Mac mini M6, 32 GB | From USD 899 with 16 GB. 32 GB costs more | Does not fit well | About 9 | Not our pick: too slow for an agent |
 
-**Why 96 or 128 GB?** Both models also run with less. With more memory the agent can keep a longer text in mind, you can load both models at once, and next year's bigger models may still fit.
+**Why 96 or 128 GB?** Both models also run with less. With more memory the agent can keep a longer text in mind, other programs still have room, and next year's bigger models may still fit. Load only one model at a time.
 
 - The speeds are tokens (pieces of words) a second. They come from different testers and settings, some with a helper model that makes it faster, so compare them only roughly. The author's own figure for Glimmer on a GB10 is 40 to 51, in one window. The other numbers are from published tests. Glimmer on the M5 Ultra is one person's test, on a Mac Studio whose memory size may differ.
 - An agent reads a lot before it writes, so it feels slower than these numbers.
@@ -473,5 +541,7 @@ Read on 25 December 2026, most as copies saved on 24 December.
 - DeepSeek with OpenCode: https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/
 - Muse Glimmer 1.5, memory and commands: https://flaviocopes.com/muse-glimmer-1-5/ (an article)
 - Muse Glimmer 1.5 against Qwen 4, one person's test: https://akitaonrails.com/en/2026/12/19/muse-glimmer-1-5-the-new-king-of-local-open-weight-models/
+- Settings for the GB10: https://github.com/NVIDIA/dgx-spark-playbooks/blob/main/nvidia/llama-cpp/README.md, https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html, https://dev.classmethod.jp/en/articles/dgx-spark-muse-glimmer-1-5-first-touch/, https://vlaicu.io/posts/dgx-llamacpp-playbook/
+- Settings for the Mac: https://thuva4.com/blog/local-llms-for-day-to-day-work-2-muse-glimmer-1-5/, https://vdf.ai/blog/omlx/, https://localaimath.com/local-llm-bench/mac-gpu-memory-limit
 - Speeds and prices of the computers: https://llmcheck.net/blog/muse-glimmer-1-5-mac/, https://llmcheck.net/models/qwen4-35b-a3b-on-m5-pro/, https://www.olares.com/benchmarks/models/muse-glimmer-1.5-30b, https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/, https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html, https://adigitalboom.com/guides/mac-mini-vs-mac-studio/, https://libre-software.net/ai/qwen4-35b-a3b-mac-studio-m5-ultra/, https://llmcheck.net/benchmarks, https://physicalailab.io/en/nvidia-dgx-spark-price-specs-buy/, https://computingforgeeks.com/ryzen-ai-max-395-mini-pc-comparison/
 - Qwen4-35B-A3B: https://vdf.ai/blog/qwen-4/ and https://enjoy.dev/blog/qwen4-35b-a3b/ (articles)
