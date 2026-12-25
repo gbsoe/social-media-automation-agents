@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.12)
+**Last updated:** 25 December 2026 (version 8.13)
 
 ## Want it set up for you?
 
@@ -17,11 +17,14 @@ It works for any brand and any country. Everything that differs is a setting in 
 | Service | Price |
 |---|---|
 | **Setup** | **USD 5,000**, paid once |
-| **Monthly retainer** | **USD 2,500** a month, minimum contract one year |
+| **Retainer** | **USD 2,500** a month, minimum contract one year |
+| **Total for the first year** | **USD 35,000**, paid upfront |
 
-**[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)**
+1. **[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)**. This opens a public GitHub issue, so write no private details, passwords or keys there.
+2. We agree in writing on what is included, for one brand, and we both sign.
+3. **[Pay USD 35,000 with PayPal](https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE)**. Pay only after we have both signed the agreement.
 
-This opens a public GitHub issue, so write no private details, passwords or keys there. We agree in writing on what is included before any work starts. Paid work has its own agreement and is not part of the free project.
+Work starts after the payment. Paid work has its own agreement and is not part of the free project.
 
 Prefer to do it yourself? The guide and the scripts are free. Start below.
 
@@ -169,6 +172,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.13 | A PayPal link for the paid setup: the first year is paid upfront |
 | 25 December 2026 | 8.12 | The retainer has a minimum contract of one year |
 | 25 December 2026 | 8.11 | The offer for paid setup is at the top |
 | 25 December 2026 | 8.10 | Paid help with the setup, for brands and agencies |

@@ -1,12 +1,12 @@
 # Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.12)
+Last updated: 25 December 2026 (version 8.13)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
 Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
-> **Want it set up for you?** I do this for brands and agencies: USD 5,000 for the setup and USD 2,500 a month, with a minimum contract of one year. [How to ask](https://github.com/gbsoe/social-media-automation-agents#want-it-set-up-for-you)
+> **Want it set up for you?** I do this for brands and agencies: USD 5,000 for the setup and USD 2,500 a month, with a minimum contract of one year. The first year, USD 35,000, is paid upfront. [How to ask and pay](https://github.com/gbsoe/social-media-automation-agents#want-it-set-up-for-you)
 
 | Part | For whom |
 |---|---|
