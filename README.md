@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.2)
+**Last updated:** 25 December 2026 (version 8.3)
 
 ## Choose your agent
 
@@ -99,7 +99,7 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 | Memory | 8 GB | 16 GB | 16 to 32 GB |
 | Storage | 50 GB free | 256 GB | 512 GB |
 
-These are estimates. No graphics card is needed.
+These are estimates, for an AI that works online. No graphics card is needed. A local AI model needs a much stronger computer: [see the table](guide-opencode.md#a-model-on-your-own-computer).
 
 System: Ubuntu Desktop is our pick for a computer that does only this job. A Mac mini is the easiest. Windows is fine if you already have it.
 
@@ -151,6 +151,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.3 | Local AI model: llama.cpp on Linux and Windows, oMLX on a Mac, Ollama as the easiest. A second computer table in the main guide |
 | 25 December 2026 | 8.2 | Which computer to buy for a local AI model: Mac mini, Mac Studio, mini PC or GB10 |
 | 25 December 2026 | 8.1 | Weekly and monthly reports, with suggestions that go into the next monthly plan |
 | 25 December 2026 | 8.0 | Monthly plan: type "Plan next month". Stronger protection of the approval number, clearer settings, and OpenCode's approval commands tried in its terminal window |

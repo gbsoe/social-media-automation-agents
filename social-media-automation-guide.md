@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.2)
+Last updated: 25 December 2026 (version 8.3)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -168,7 +168,7 @@ The AI model comes on top: see the next table. A heavy week may need a higher pl
 - **Claude Pro has a usage limit** that all your Claude work shares. Haiku uses less of it than Sonnet. If the weekly job stops at the limit, use Claude Max (from USD 100 a month) or run the job at a quiet time.
 - **Choose the model in Claude Code:** type `/model sonnet` before you set up or change scripts. The weekly job uses Haiku by itself (Step 11). `sonnet` and `haiku` always mean the newest version, so you do not have to change them later.
 - **DeepSeek:** its privacy policy says that data is stored in China and can be used for training. The policy does not say clearly whether that covers the API. So send no customer data and nothing secret.
-- **Your own computer:** the mini PC and the Mac minis in the table below are too small for these two models. Details: [guide-opencode.md](guide-opencode.md), section 7.
+- **Your own computer:** the computers in the first table below are too small for these two models. The second table shows which ones fit. Details: [guide-opencode.md](guide-opencode.md), section 7.
 - **A cheaper model makes more mistakes.** After you change the model, check the first two weeks more carefully. Nothing goes out without your approval in any case.
 
 Prices and versions seen on 25 December 2026, before tax. They change often, so look again before you choose.
@@ -197,6 +197,19 @@ The work is light: the thinking happens at the AI company, and this computer onl
 | Fits | 1 brand, photos and short videos | 1 or 2 brands, all platforms | Several brands, and many long YouTube videos |
 
 These are our estimates, not test results. A faster processor only makes the videos ready sooner. The posts look the same and go out at the same time.
+
+**Only if the AI model runs on your own computer too**
+
+The table above is for an AI that works online (Claude or DeepSeek). For a local model such as Muse Glimmer 1.5 or Qwen4-35B-A3B you need a much stronger computer:
+
+| | Computer | Price seen | Runs the model with |
+|---|---|---|---|
+| **Our pick** | Mac mini M5 Pro, 48 GB | USD 2,299 | oMLX |
+| Faster | Mac Studio M5 Max, 64 GB | USD 3,799 | oMLX |
+| Linux or Windows, mostly for Qwen4 | Mini PC with Ryzen AI Max+ 395, 64 GB | About USD 2,200 | llama.cpp |
+| Steady speed with Glimmer, or bigger models | GB10 box, 128 GB | USD 5,999 to 6,950 | llama.cpp |
+
+Speeds, setup and an easier way with Ollama: [guide-opencode.md](guide-opencode.md), section 7.
 
 **Which system?**
 

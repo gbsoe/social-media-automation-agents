@@ -1,6 +1,6 @@
 # Tools, plugins and MCP servers
 
-Last updated: 25 December 2026 (version 7.4)
+Last updated: 25 December 2026 (version 8.3)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -19,7 +19,7 @@ An MCP server connects the agent to another program or website. A plugin adds ne
 | Node.js, FFmpeg, Google Chrome | Scripts, videos, websites | Yes | Yes |
 | HyperFrames and its skills | Product videos | Yes (Step 2) | Yes, it reads the same skills folder |
 | Working in Chrome | Google Flow, ElevenLabs, the brand's website | The "Claude in Chrome" extension | The Chrome DevTools MCP ([guide-opencode.md](guide-opencode.md), section 6) |
-| Ollama | Only for an AI model on your own computer | No | Yes, if you choose this |
+| llama.cpp (Linux, Windows), oMLX (Mac) or Ollama (all) | Only for an AI model on your own computer | No | Yes, one of them, if you choose this ([guide-opencode.md](guide-opencode.md), section 7) |
 
 How to install them: [guide-install.md](guide-install.md).
 

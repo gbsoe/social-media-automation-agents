@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 8.2)
+Last updated: 25 December 2026 (version 8.3)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -201,7 +201,7 @@ Tell the agent never to open Chrome in the weekly job. The weekly agent below ca
 | Choice | What you need | Good to know |
 |---|---|---|
 | **DeepSeek Flash (cheapest online)** | A DeepSeek API key with some credit | See below |
-| **A model on your own computer** | Ollama and a strong computer | See below |
+| **A model on your own computer** | A strong computer, and llama.cpp (Linux, Windows) or oMLX (Mac) | See below |
 | Your Claude plan | Claude Code installed and signed in on the same computer. Then `/connect` and "Claude Agent" | The official way. Do not use add-ons that copy Claude's sign-in into OpenCode: Anthropic is reported not to allow that |
 | ChatGPT Plus or Pro | `/connect` and "Sign in with ChatGPT" | Counts against that plan |
 | GitHub Copilot | `/connect` and GitHub Copilot | Counts against that plan |
@@ -233,11 +233,84 @@ Busy hours are Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except C
 | Download | About 19 GB | About 37 GB |
 | Mac | 32 GB memory. 24 GB is tight, 16 GB is not enough | 48 GB for the 4-bit version, 64 GB is comfortable. 24 GB is not enough |
 | PC graphics card | 24 GB is tight, 32 GB is comfortable | 48 GB for the normal version. 24 GB only with a smaller version, or slower |
-| Start it with OpenCode | `ollama launch opencode --model muse-glimmer-1.5` | `ollama launch opencode --model qwen4` |
+
+**Which program runs the model?**
+
+| System | Our pick | Why |
+|---|---|---|
+| **Linux** | **llama.cpp** | On a GB10 it was the faster one for a single user (Qwen4: 64 against 38 tokens a second with vLLM) |
+| **Windows** | **llama.cpp** | It installs with one command, and the setup is the same as on Linux |
+| **Mac** (M1 or newer) | **oMLX** | In one test with Qwen4 on a Mac Studio it changed a long file in 63 seconds. Ollama needed 76, llama.cpp 116. It also keeps what it has read, so the next answer starts sooner |
+| Any of them, the easiest | Ollama | Two steps and no settings. A little slower. Start here if you are not sure |
+
+All four are free. The tests are from December 2026, by a few people, and none was on your computer.
+
+**Linux and Windows: llama.cpp**
+
+1. Install it. On Windows, in PowerShell:
+
+   ```
+   winget install llama.cpp
+   ```
+
+   On Linux, download the file for your graphics card from https://github.com/ggml-org/llama.cpp/releases (for NVIDIA the name has `cuda` in it), or let the agent build it for you. The GB10 has an ARM processor, so build it there. On Windows with an NVIDIA card, the `win-cuda` file from the same page and its `cudart` file, in one folder, can be faster than winget's version.
+2. Start the model, and leave this window open. The first time it downloads about 19 GB:
+
+   ```
+   llama-server -hf ggml-org/Muse-Glimmer-1.5-30B-GGUF:Q4_K_M --alias glimmer --jinja -c 65536 -np 1 --port 8080
+   ```
+
+   Add `--spec-type draft-dflash2` for more speed. It loads a small helper model of 1.6 to 3 GB.
+3. Tell OpenCode where it is. Add this part to `opencode.json`:
+
+   ```json
+   "model": "local/glimmer",
+   "providers": {
+     "local": {
+       "name": "My computer",
+       "package": "@opencode/ai/providers/openai-compatible",
+       "settings": { "baseURL": "http://127.0.0.1:8080/v1" },
+       "models": {
+         "glimmer": {
+           "capabilities": { "tools": true },
+           "limit": { "context": 65536, "output": 8192 }
+         }
+       }
+     }
+   }
+   ```
+
+4. Start `opencode`, type `/models` and choose glimmer. For the weekly job, write `WEEKLY_MODEL: local/glimmer` in `config.md`.
+
+- **Not enough memory?** Use 32768 in place of 65536, in both places. Without `-c` it reserves memory for a very long text, about 47 GB.
+- **"Unknown model architecture"** means that your llama.cpp is too old. Update it.
+- **Is it using the graphics card?** The first lines in the window name the card. If they say 0 layers, it runs on the processor and is very slow.
+- **Two models, one address:** llama.cpp can also work as a router. Write both models in a file `models.ini`, start `llama-server --models-preset models.ini --port 8080`, and OpenCode picks one by its name. Each change loads the model again, which takes time. If memory is short, add `--models-max 1`.
+- Keep `127.0.0.1`. Then nobody else on the network can use the model.
+
+**Mac: oMLX**
+
+1. Download the `.dmg` from https://github.com/jundot/omlx/releases and drag it to Applications. It needs macOS 15 or newer. Use the newest version: versions before 0.8.6 have a serious security hole.
+2. Open its admin page (`http://127.0.0.1:8000/admin`) and download the model.
+3. On the same page, connect OpenCode under the integrations. By hand it is the same as step 3 above, with port 8000 and the model's name as oMLX shows it.
+
+It saves its memory on the disk, so set a limit for that. With 32 GB of memory, some people report crashes with a 35B model, so use 48 GB for Qwen4.
+
+**The easiest way, on all three: Ollama**
 
 1. Install Ollama from https://ollama.com and update it to the newest version.
-2. Open the terminal in the brand's folder and run the line from the table. The first time, it downloads the model.
+2. Open the terminal in the brand's folder. The first time, this downloads the model:
+
+   | Model | Type |
+   |---|---|
+   | Muse Glimmer 1.5 | `ollama launch opencode --model muse-glimmer-1.5` |
+   | Qwen4-35B-A3B | `ollama launch opencode --model qwen4` |
+
 3. OpenCode finds models in Ollama by itself. Choose the model with `/models`.
+
+We have not run any of these four ourselves. The commands are from the makers' pages and from published tests.
+
+**Good to know**
 
 - One tester ran both as an agent in OpenCode on a very fast graphics card. The results were almost equal, and Glimmer needed half the time. That is one person's test, not proof.
 - These models do not run usefully on the mini PC or the Mac minis M1 and M2 from Part 1 of the main guide. A Mac mini M4 works for Glimmer only if it has at least 24 GB, better 32 GB.
