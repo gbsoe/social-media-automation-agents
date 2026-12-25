@@ -13,20 +13,32 @@ It works for any brand and any country. Everything that differs is a setting in 
 | What it is | Anthropic's coding agent | An open source coding agent |
 | AI models | Claude | Many providers. You connect the one you want |
 | Cost | A Claude plan that includes Claude Code | The tool is open source. You pay for the model you use |
-| Steps in the guide | Written for it first | Being added |
+| Steps | [Main guide](social-media-automation-guide.md) | [OpenCode guide](guide-opencode.md), newer and less tested |
+| Approving | Type `approve 4821` in the chat | Type `/approve 4821`, or use a second window |
 | Set up | [Claude Code docs](https://code.claude.com/docs/en/setup) | [OpenCode docs](https://opencode.ai/docs) |
 
 Pick one for each folder. The posting scripts are plain Node.js, so they stay the same with either one.
 
 ## Status
 
-The guide is being finished and will be added here soon. It has not been tested with a real brand yet. The scripts are not included: your agent writes and tests them on your computer, one step at a time, by following the guide.
+Version 7 of the guide, 25 December 2026. Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included: your agent writes and tests them on your computer, one step at a time, by following the guide.
+
+## The guide
+
+| File | What is in it |
+|---|---|
+| [social-media-automation-guide.md](social-media-automation-guide.md) | The main guide. Start here |
+| [guide-opencode.md](guide-opencode.md) | What changes with OpenCode |
+| [guide-scenarios.md](guide-scenarios.md) | What to do when something happens |
+| [guide-video-and-sound.md](guide-video-and-sound.md) | AI video, voice and music |
+| [guide-meta.md](guide-meta.md) | Facebook, Instagram and Threads |
+| [guide-youtube.md](guide-youtube.md) | YouTube |
 
 ## How it works
 
 1. **Prepare:** every week, the agent reads the products on the brand's website and drafts the posts, pictures, short videos and captions.
-2. **Approve:** one person checks the week and approves each post. If anything changes after that, the post does not go out.
-3. **Publish:** a script with no AI in it posts at the set time through Meta's official API, then checks that the post is live.
+2. **Approve:** one person looks at the week and approves it with a 4-digit number. If a post changes after that, it does not go out.
+3. **Publish:** a script with no AI in it posts at the set time through the official APIs, then checks that the post is live.
 4. **Watch:** a daily check warns about anything late, missing or unclear.
 
 ## Platforms
@@ -36,68 +48,49 @@ The guide is being finished and will be added here soon. It has not been tested 
 | Facebook Page | Automatic, after approval |
 | Instagram | Automatic, after approval |
 | Threads | Automatic, after approval. Off until you turn it on |
-| TikTok | Prepared by the agent, scheduled by a person |
+| YouTube Shorts and longer videos | Automatic, after approval. Off until you turn it on |
+| TikTok | Prepared by the agent, scheduled by a person in TikTok Studio, once a week |
 
 ## What you need
 
 - Claude Code with a Claude plan that includes it, or OpenCode with a model you connect
-- A computer that stays on, with Node.js 22.19 or newer, ffmpeg and Google Chrome
-- An Instagram professional account linked to a Facebook Page, and a TikTok account
+- A computer that stays on (see below)
+- An Instagram professional account linked to a Facebook Page
 - A website with a product list. Shopify shops usually have one at `/products.json`
 - One person who approves posts, and one backup
-- Optional: a Google Gemini API key, for AI clips that show no products
+- Optional: a TikTok account, a YouTube channel, a Google account for Flow (AI video), ElevenLabs (voice), a Google Gemini API key (music)
 
-## Start with Claude Code
+### The computer
 
-1. Install Claude Code, using the link above.
-2. Make an empty folder for one brand in one country, for example `social-mybrand-sg`.
-3. Put `social-media-automation-guide.md` in it, once it is added here.
-4. Open Claude Code in that folder and type:
+| | Minimum | Good (our pick) | Most worth paying for |
+|---|---|---|---|
+| Intel | N100, or Core i5 8th gen | N150, or Core i5 12th gen | Core i7 13th gen |
+| AMD | | | Ryzen 7 |
+| Mac mini | M1 | M2 | M4 |
+| Memory | 8 GB | 16 GB | 16 to 32 GB |
+| Storage | 50 GB free | 256 GB | 512 GB |
 
-```
-Read social-media-automation-guide.md and start with step 1.
-```
+These are estimates. No graphics card is needed.
 
-## Start with OpenCode
+System: Ubuntu Desktop is our pick for a computer that does only this job. A Mac mini is the easiest. Windows is fine if you already have it.
 
-1. Install it. On Mac or Linux:
+## Start
 
-```
-curl -fsSL https://opencode.ai/v2/install | bash
-```
+1. Install Claude Code or OpenCode, using the links above. A full install guide for Ubuntu, Mac mini and Windows will be added soon.
+2. Make a folder for one brand in one country, for example `social-mybrand-sg`, and put all the guide files in it.
+3. Open your agent in that folder and type the line for it.
 
-On Windows, download the desktop app or the zip file from the [OpenCode docs](https://opencode.ai/docs).
-
-2. Make the same kind of folder, for example `social-mybrand-sg`, and put `social-media-automation-guide.md` in it, once it is added here.
-3. Before you start, save this in the folder as `opencode.json`. It keeps the agent away from your keys and your approvals:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "permissions": [
-    { "action": "read", "resource": "*.env", "effect": "deny" },
-    { "action": "read", "resource": "*.env.*", "effect": "deny" },
-    { "action": "edit", "resource": "*.env", "effect": "deny" },
-    { "action": "edit", "resource": "*approvals.json", "effect": "deny" },
-    { "action": "shell", "resource": "*publish.mjs*", "effect": "deny" },
-    { "action": "shell", "resource": "*approve*", "effect": "deny" }
-  ]
-}
-```
-
-4. Open a terminal in that folder, type `opencode`, then `/connect`, and choose your AI model provider.
-5. Type:
+**Claude Code** (type `claude` to open it):
 
 ```
 Read social-media-automation-guide.md and start with step 1.
 ```
 
-What is different from Claude Code:
+**OpenCode** (first save the `opencode.json` file from section 3 of [guide-opencode.md](guide-opencode.md), then type `opencode`, and `/connect` to choose a model):
 
-- **Rules file:** OpenCode reads `AGENTS.md` first, and uses `CLAUDE.md` when there is no `AGENTS.md`. One `CLAUDE.md` works for both.
-- **Locks:** the `.claude/settings.json` file in the guide does not work in OpenCode. The `opencode.json` above takes its place. Test each line: ask the agent to do it, and check that it is refused.
-- **Approval:** the typed approval in the chat is built for Claude Code. With OpenCode, a person approves in their own terminal until the guide has tested steps for it.
-- **Weekly job:** use `opencode run "..."`. Do not add `--auto`: it approves everything that is not blocked.
+```
+Read social-media-automation-guide.md and guide-opencode.md, and start with step 1. I use OpenCode.
+```
 
 ## Safety rules built into the guide
 
@@ -111,7 +104,7 @@ What is different from Claude Code:
 
 - Platform rules and APIs change. Check the official pages linked in the guide before you write code.
 - Finance, gold, alcohol and health products have special advertising rules. Ask someone who knows the local law first.
-- This project is not connected to Anthropic, OpenCode, Meta, TikTok, Google or Shopify.
+- This project is not connected to Anthropic, OpenCode, Meta, TikTok, Google, YouTube, ElevenLabs or Shopify.
 
 ## Credits
 
@@ -123,4 +116,4 @@ Copyright 2026 George B Sumantri.
 
 ## Open source projects used
 
-HyperFrames, FFmpeg, Node.js and skills. Links and licences are at the end of the guide.
+HyperFrames, FFmpeg, Node.js, skills, OpenCode and Chrome DevTools MCP. Links and licences are at the end of the guide.
