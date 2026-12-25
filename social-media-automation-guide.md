@@ -1,6 +1,6 @@
 # Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.6)
+Last updated: 25 December 2026 (version 8.8)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -278,7 +278,7 @@ Do one step at a time. When a step names another `guide-` file, open that file b
 
 **If the person uses OpenCode,** read [guide-opencode.md](guide-opencode.md) first. It replaces these parts: the Chrome setup in Step 2, `.claude/settings.json` in Step 4, the way of approving in Step 7, and the `claude -p` command in Step 11. All scripts stay the same.
 
-**If the ready scripts are in the folder** (`tools/publish.mjs` is there), do not write them again. Read the `README.md` that came with them, use them as they are, and use the steps below as the description of what they do. Where the two differ, the scripts and their README are newer. If you find a mistake in a script, tell the person.
+**If the ready scripts are in the folder** (`tools/publish.mjs` is there), do not write them again. They are on GitHub in the folder [code](https://github.com/gbsoe/social-media-automation-agents/tree/main/code). Read the `README.md` that came with them, use them as they are, and use the steps below as the description of what they do. Where the two differ, the scripts and their README are newer. If you find a mistake in a script, tell the person.
 
 Show the person what you did, and wait before the next step. Run the commands yourself and ask for permission when needed. After the setup the person must never need a terminal: everything they do is a message in the chat.
 
@@ -444,6 +444,7 @@ social-brand-xx/
   },
   "sandbox": {
     "enabled": true,
+    "failIfUnavailable": true,
     "autoAllowBashIfSandboxed": false,
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
@@ -567,7 +568,8 @@ Test the `deny` lines: ask Claude to do it, and confirm it is refused.
 | Windows without WSL2 | No |
 | OpenCode, everywhere | No |
 
-- It needs Claude Code 2.1.295 or newer. `node tools/check_setup.mjs` says whether it works. Run it after every update, because Claude Code goes on without a sandbox if it cannot start one.
+- It needs Claude Code 2.1.295 or newer. `node tools/check_setup.mjs` says whether it works. Run it after every update.
+- With `failIfUnavailable`, Claude Code refuses to start here when its sandbox does not work. If it refuses, install the sandbox tools first. On Windows without WSL2 there is no sandbox: if Claude Code does not start there, take out that one line, and know that the approvals are less protected.
 - Auto mode and the mode without questions are off in this folder.
 
 **What this can and cannot do.** A 4-digit number cannot stop a program that has full control of your user account, and the maker of Claude Code says that its sandbox is not a complete security border. Where there is no sandbox, only the question "may I run this command?" protects the approvals. So never allow a command that you do not understand, and never run this folder in a mode that skips questions.
@@ -1183,7 +1185,9 @@ Prices seen on 24 December 2026, in the US and before local tax and shipping: [B
 
 ## Credits
 
-Made by George B Sumantri. GitHub: [@gbsoe](https://github.com/gbsoe). LinkedIn: https://www.linkedin.com/in/georgebsumantri
+Made by George B Sumantri. GitHub: [@gbsoe](https://github.com/gbsoe).
+
+This guide is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). **Credit is required.** If you share or publish this work, or a changed version of it, without naming George B Sumantri ([@gbsoe](https://github.com/gbsoe)), your license ends and you infringe the copyright. The author reserves the right to take legal action.
 
 Open source projects this guide uses:
 

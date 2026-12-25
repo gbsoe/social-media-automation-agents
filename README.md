@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.7)
+**Last updated:** 25 December 2026 (version 8.8)
 
 ## Choose your agent
 
@@ -28,12 +28,15 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included yet: they are written, the mistakes found in an independent check are fixed, and a second check comes next. Until then, your agent writes and tests them on your computer by following the guide.
+The scripts are included now. Two independent checks were made, and what they found is corrected, apart from the limits that the scripts' README names. The newest corrections have not had an independent check yet. **Nothing has been tested with a real brand or a real account,** so begin with a test account and the two-week test in Step 12.
+
+The scripts need the folders `.claude` and `.opencode` inside `code`. If you do not see these two folders there, the last files are not uploaded yet: wait for them.
 
 ## The guide
 
 | File | What is in it |
 |---|---|
+| [code/](code/README.md) | The ready scripts, version 0.9.2. How to install them is in their README |
 | [social-media-automation-guide.md](social-media-automation-guide.md) | The main guide. Start here |
 | [guide-install.md](guide-install.md) | Setting up the computer: Ubuntu, Mac mini or Windows |
 | [guide-opencode.md](guide-opencode.md) | What changes with OpenCode |
@@ -112,7 +115,7 @@ System: Ubuntu Desktop is our pick for a computer that does only this job. A Mac
 ## Start
 
 1. Set up the computer with [guide-install.md](guide-install.md).
-2. Make a folder for one brand in one country, for example `social-mybrand-sg`, and put all the guide files in it.
+2. Make a folder for one brand in one country, for example `social-mybrand-sg`. Put all the guide files in it, and everything from the folder `code`, also the names that start with a dot. The easiest way: tell your agent "Copy the guide files and the content of `code` from https://github.com/gbsoe/social-media-automation-agents into this folder".
 3. Open the terminal in that folder and start your agent. From then on, that window is your chat box.
 
 **Claude Code:** type `claude`, then `/model sonnet`, and then:
@@ -151,6 +154,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.8 | The scripts are here, in the folder `code` (version 0.9.2, after two checks). Claude Code does not start without its sandbox. Notice about credit |
 | 25 December 2026 | 8.7 | Settings for a local AI model on a GB10 and a Mac Studio: one model, 128K of context, low thinking for daily work and medium for coding |
 | 25 December 2026 | 8.6 | Small corrections, so that the guide matches the scripts: AI labels, picture sizes, numbers in the reports |
 | 25 December 2026 | 8.5 | New title and address: social-media-automation-agents. The old link still works |
@@ -174,13 +178,15 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 Made and maintained by George B Sumantri.
 
-GitHub: [@gbsoe](https://github.com/gbsoe). LinkedIn: [georgebsumantri](https://www.linkedin.com/in/georgebsumantri).
+GitHub: [@gbsoe](https://github.com/gbsoe).
 
 ## License
 
-Copyright 2026 George B Sumantri. This guide is under [CC BY 4.0](LICENSE): you may use, share and change it, also for business, if you give credit.
+Copyright 2026 George B Sumantri. This guide is under [CC BY 4.0](LICENSE): you may use, share and change it, also for business, if you give credit. The scripts in `code/` are under the [Apache License 2.0](code/LICENSE).
 
 Credit it like this: "Social media automation agents, using Claude Code and OpenCode" by George B Sumantri ([@gbsoe](https://github.com/gbsoe)), https://github.com/gbsoe/social-media-automation-agents, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Say if you changed something.
+
+> **Credit is required.** If you share or publish this work, or a changed version of it, without naming George B Sumantri ([@gbsoe](https://github.com/gbsoe)), your license ends and you infringe the copyright. The author reserves the right to take legal action. The scripts in `code/` have their own rule: keep the `LICENSE` and `NOTICE` files with them.
 
 ## Open source projects used
 
