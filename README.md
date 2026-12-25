@@ -8,33 +8,50 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.22)
+**Last updated:** 25 December 2026 (version 8.23)
 
 ## Want it set up for you?
 
-**I set this up for brands and agencies.**
+**I do this for brands and agencies, in two packages.**
 
-| Service | Price |
-|---|---|
-| **Setup** | **USD 5,000**, paid once |
-| **Retainer** | **USD 2,500** a month, minimum contract one year |
-| **Total for the first year** | **USD 35,000**, paid upfront, **non-refundable** |
+| | Automation setup | Full Creative |
+|---|---|---|
+| **For whom** | You make your own content with the AI agent | We make your main content each month |
+| **Setup, once** | **USD 5,000** | **USD 6,500**, with a brand kit |
+| **Each month**, minimum contract one year | **USD 2,500** | **USD 4,500** |
+| **Total for the first year**, paid upfront, **non-refundable** | **USD 35,000** | **USD 60,500** |
+| **Official payment link** | [Pay USD 35,000](https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE) | [Pay USD 60,500](https://www.paypal.com/ncp/payment/5FP52FAK6QFBG) |
 
-1. **[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)**. This opens a public GitHub issue, so write no private details, passwords or keys there.
-2. We fill in the **[service agreement](SERVICE-AGREEMENT.md)** and both sign it. Read it first.
-3. **[Pay USD 35,000 with PayPal](https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE)**. Pay only after we have both signed the agreement. **The payment is final: no refunds, in any case,** unless the law itself requires one.
+**The prices are fixed.** There are no installments, samples or trial months.
 
-> **Check the link before you pay.** The only official payment link is `https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE`. Copies of this project, emails or messages can hold a false link. I never send another link or a bank account by email or message, and I am not responsible for money paid anywhere else.
+1. **[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)** and say which package. This opens a public GitHub issue, so write no private details, passwords or keys there.
+2. We fill in the **[service agreement](SERVICE-AGREEMENT.md)** and both sign it. It is the same agreement for both packages. Read it first.
+3. **Pay with the PayPal link of your package**, only after we have both signed the agreement. **The payment is final: no refunds, in any case,** unless the law itself requires one.
 
-**What the price covers**
+> **Check the link before you pay.** There are only two official payment links:
+>
+> - Automation setup: `https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE`
+> - Full Creative: `https://www.paypal.com/ncp/payment/5FP52FAK6QFBG`
+>
+> Copies of this project, emails or messages can hold a false link. I never send another link or a bank account by email or message, and I am not responsible for money paid anywhere else.
+
+**What both packages cover**
 
 - One brand in one country.
 - **Remote:** the setup, training and support are done remotely, by call and screen sharing. Visits are not included.
 - The setup, with training and a two-week test. The 12 months start after the setup is accepted.
 - **Updates to the agents**, whenever there is a new version during the 12 months.
-- Every month: one call, a check of the tools and keys, repairs, answers and small changes. All monthly work together is up to 10 hours.
+- Every month: one call, a check of the tools and keys, repairs, answers and small changes. This work together is up to 10 hours.
 
-Not included: advertising, AI plans and other subscriptions, the computer, filming and photos. The agreement has the full list, the no-refund rule and the limits.
+**What Full Creative adds**
+
+- **Brand kit:** colors, fonts, tone of voice and 5 post templates, made during the setup with your own logo.
+- **Every month:** a content plan and 12 finished pieces with captions, in one language: 8 pictures or carousels (up to 5 slides) and 4 short videos (up to 30 seconds).
+- **On the other days:** the daily posts that the automation prepares, now with your brand kit.
+- **One round of changes** for each piece. Nothing goes out without your approval.
+- **AI helps make the content,** and a person checks each piece. Your products are always shown in your own real photos, so you need good ones.
+
+Not included in either package: advertising and its budget, filming, photo shoots, influencers, a new logo, answering comments, your AI plan and other subscriptions, and the computer. The agreement has the full list, the no-refund rule and the limits.
 
 **No politics.** I never work for political parties, candidates or campaigns, in any country.
 
@@ -206,6 +223,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.23 | A second paid package, Full Creative, with its own official payment link. One service agreement for both packages |
 | 25 December 2026 | 8.22 | A free skill that only makes the monthly plan, also on Agensi |
 | 25 December 2026 | 8.21 | The only official payment link, and a warning about false links |
 | 25 December 2026 | 8.20 | The payment for the paid setup is non-refundable |
