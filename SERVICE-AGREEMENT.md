@@ -2,7 +2,7 @@
 
 > This is the standard agreement for the [paid setup](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.4, 25 December 2026
+> Version 1.5, 25 December 2026
 
 ## 1. Key terms
 
@@ -128,9 +128,9 @@ If the test is not finished 8 weeks after the Start Date because the Client’s 
 | Monthly service, 12 months at 2,500 | 30,000 |
 | **Total, paid in full before the work starts** | **35,000** |
 
-- **When:** after both have signed. There are no instalments. If the payment has not arrived 14 days after the last signature, this agreement ends and nobody owes anything.
+- **When:** after both have signed. There are no instalments, and the payment is final and non-refundable (section 7). If the payment has not arrived 14 days after the last signature, this agreement ends and nobody owes anything.
 - **How:** with the Provider’s PayPal link. If PayPal does not accept the amount, by bank transfer, to an account that the Provider confirms on a call.
-- **Payment before signing:** this does not start the agreement. The Provider returns it, less the fee that PayPal keeps.
+- **Payment before signing:** this does not start the work. The Provider keeps the payment for this agreement until both have signed. If they do not agree, the law decides what happens with it.
 - **Fees and taxes:** the Provider pays its own income tax and the PayPal fee for receiving the money. The Client pays its own bank and currency costs, and any sales tax that the law adds to the price. If the Client must withhold tax, it pays the difference, so that the Provider receives the full price.
 - **Payment questions:** the Client writes to the Provider first and gives 14 days to solve the matter before it opens a dispute with PayPal, a bank or a card company. This does not take away any right that the Client has by law or under PayPal’s own rules, or make it miss a deadline.
 
@@ -140,20 +140,20 @@ This agreement runs until the end of the Service Year. The monthly service has a
 
 It does not renew by itself. The parties talk about the next year at least 30 days before the end. A renewal is for 12 months, needs a written yes from both, and costs USD 30,000, paid in full before the new year starts.
 
-## 7. Ending early and refunds
+## 7. Ending early, and no refunds
 
-| What happens | Refund to the Client |
+**All payments are final and non-refundable, in every case.** The Provider never pays money back, unless the law itself requires it. The price is for a full year, and the Provider keeps its time free for the Client during that year.
+
+| What happens | What applies |
 | --- | --- |
-| The Client cancels before the Start Date | Everything, less the fee that PayPal keeps |
-| The Client stops after the Start Date for its own reasons | None. The price is for a full year, and the Provider stays available to deliver it |
-| The setup does not pass the test within 90 days after the Start Date, for a reason on the Provider’s side, and the Client ends the agreement | Everything |
-| The Provider seriously breaks this agreement and does not repair it within 30 days after a written notice, or cannot work for more than 30 days in a row, and the Client ends the agreement | The unused part of the Service Year. Everything, if the setup was not accepted yet |
-| No automatic platform in section 1 can be used for 60 days in a row, without the fault of either party, and one of them ends the agreement | The unused part of the Service Year |
-| The Client seriously breaks this agreement, does not repair it within 14 days after a written notice, and the Provider ends the agreement | None, as far as the law allows |
+| The Client cancels, stops, changes its mind or does not use the service, before or after the Start Date | No refund |
+| The Client is not happy with its followers, reach, sales or other business results | No refund. They are not promised (section 10) |
+| A platform or an AI service changes, blocks or closes something, also an account | No refund. The Provider adapts the Automation as section 10 says |
+| The Client seriously breaks this agreement and does not repair it within 14 days after a written notice | The Provider may end the agreement. No refund |
+| The setup does not pass the test, or the Provider is late or cannot work for a time | No refund. The Provider finishes the work, and the Service Year gets longer by the days that the Client lost |
+| The Provider breaks this agreement | No refund. The Provider repairs it within 30 days after a written notice, and the Service Year gets longer by the days that the Client lost |
 
-The unused part is USD 30,000 divided by 365, for each day of the Service Year that is left. If the Service Year has not started, it is USD 30,000. The Provider pays a refund within 14 days, the same way the Client paid.
-
-Whoever ends the agreement does so in writing and gives the reason.
+The extra days cost the Client nothing. The Client may end the agreement early at any time, without a refund. Whoever ends it does so in writing.
 
 ## 8. Content and approval
 
@@ -201,7 +201,7 @@ The project’s public disclaimer is for the free project. For the paid work, th
 ## 13. Liability
 
 1. Nothing in this agreement limits liability for death or injury caused by negligence, for fraud, or for anything else that the law does not allow to be limited.
-2. The Provider’s total liability for all claims under or about this agreement is limited to the amount that the Client paid for the year in which the cause of the claim happened. For the setup and the first Service Year together this is USD 35,000. A refund under section 7 counts toward this limit.
+2. The Provider’s total liability for all claims under or about this agreement is limited to the amount that the Client paid for the year in which the cause of the claim happened. For the setup and the first Service Year together this is USD 35,000. Money that the Provider must pay back by law counts toward this limit.
 3. The Provider is not liable for lost profit, sales, followers, reputation, data or accounts, or for indirect loss.
 4. Neither party is liable for a delay caused by something that it could not reasonably prevent, such as a disaster, war, or a general failure of power, internet or a platform. This does not apply to payments.
 
