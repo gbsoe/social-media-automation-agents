@@ -2,7 +2,7 @@
 
 > This is the standard agreement for the [paid setup](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1, 25 December 2026
+> Version 1.1, 25 December 2026
 
 ## 1. Key terms
 
@@ -42,6 +42,7 @@ The Provider sets up the Automation for the brand, trains the Client’s team an
 
 - One call a month, up to 1 hour: last month’s report, suggestions and the next plan.
 - One update a month, with the Client: tools, keys that end soon, platform rules and tests.
+- Updates to the agents: when a new version of the project comes out, the Provider installs it with the Client.
 - Repair of faults in the Automation.
 - Answers and small changes.
 

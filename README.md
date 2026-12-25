@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.14)
+**Last updated:** 25 December 2026 (version 8.15)
 
 ## Want it set up for you?
 
@@ -28,7 +28,8 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 - One brand in one country.
 - The setup, with training and a two-week test. The 12 months start after the setup is accepted.
-- Every month: one call, one update, repairs, answers and small changes, up to 10 hours in total.
+- **Updates to the agents**, whenever there is a new version during the 12 months.
+- Every month: one call, a check of the tools and keys, repairs, answers and small changes. All monthly work together is up to 10 hours.
 
 Not included: advertising, AI plans and other subscriptions, the computer, filming and photos. The agreement has the full list, the refund rules and the limits.
 
@@ -180,6 +181,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.15 | The paid service includes updates to the agents |
 | 25 December 2026 | 8.14 | The service agreement for the paid setup, and what the price covers |
 | 25 December 2026 | 8.13 | A PayPal link for the paid setup: the first year is paid upfront |
 | 25 December 2026 | 8.12 | The retainer has a minimum contract of one year |
