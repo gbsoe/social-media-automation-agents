@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.24)
+**Last updated:** 25 December 2026 (version 8.25)
 
 ## Want it set up for you?
 
@@ -224,6 +224,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.25 | The service agreement says what may be shown as proof in a payment dispute |
 | 25 December 2026 | 8.24 | Full Creative includes a monthly client report |
 | 25 December 2026 | 8.23 | A second paid package, Full Creative, with its own official payment link. One service agreement for both packages |
 | 25 December 2026 | 8.22 | A free skill that only makes the monthly plan, also on Agensi |

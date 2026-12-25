@@ -2,7 +2,7 @@
 
 > This is the standard agreement for both paid packages, [Automation setup and Full Creative](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.8, 25 December 2026
+> Version 1.9, 25 December 2026
 
 ## 1. Key terms
 
@@ -207,6 +207,7 @@ The Client pays only for the package in section 1. The prices are fixed.
 - **Payment before signing:** this does not start the work. The Provider keeps the payment for this agreement until both have signed. If they do not agree, the law decides what happens with it.
 - **Fees and taxes:** the Provider pays its own income tax and the PayPal fee for receiving the money. The Client pays its own bank and currency costs, and any sales tax that the law adds to the price. If the Client must withhold tax, it pays the difference, so that the Provider receives the full price.
 - **Payment questions:** the Client writes to the Provider first and gives 14 days to solve the matter before it opens a dispute with PayPal, a bank or a card company. This does not take away any right that the Client has by law or under PayPal’s own rules, or make it miss a deadline.
+- **Proof in a payment dispute:** if the Client disputes the payment, or asks its bank or card company to reverse it (a chargeback), the Provider may show PayPal, the bank or the card company this signed agreement, the payment page, and the emails, approvals, reports and other records of the work. They may be used as proof of what the Client ordered, received and accepted, and that it agreed to the no-refund rule in section 7. The Provider shows only what is needed.
 
 ## 6. Term and renewal
 
@@ -257,7 +258,7 @@ The Client knows how far the Automation is tested on the day of signing: \[versi
 
 ## 11. Confidentiality and personal data
 
-- Each party keeps the other’s non-public information secret and uses it only for this agreement, during the agreement and for 2 years after it. This does not cover information that is public, was already known, or must be given by law.
+- Each party keeps the other’s non-public information secret and uses it only for this agreement, during the agreement and for 2 years after it. This does not cover information that is public, was already known, must be given by law, or is shown as proof in a payment dispute as section 5 says.
 - The Provider names the Client as a customer only with its written yes.
 - The Client puts no customer names, order data or private messages in the Automation.
 - If the Provider still sees personal data during the work, it uses it only on the Client’s instructions, protects it, and deletes its own copies within 30 days after the agreement ends. It tells the Client about a data breach without undue delay, at the latest 48 hours after it learns of it.
