@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 7.2)
+Last updated: 25 December 2026 (version 7.5)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -65,6 +65,7 @@ This takes the place of `.claude/settings.json` in Step 4. The rules are read fr
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "node tools/fetch_products.mjs", "effect": "allow" },
     { "action": "shell", "resource": "node tools/check_calendar.mjs", "effect": "allow" },
+    { "action": "shell", "resource": "node tools/daily_check.mjs --quiet", "effect": "allow" },
     { "action": "shell", "resource": "node tools/reddit_open.mjs *", "effect": "allow" },
     { "action": "shell", "resource": "npx hyperframes render *", "effect": "allow" },
 

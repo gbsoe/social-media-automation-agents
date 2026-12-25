@@ -6,7 +6,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.4)
+**Last updated:** 25 December 2026 (version 7.5)
 
 ## Choose your agent
 
@@ -126,6 +126,7 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.5 | A two-minute daily check by hand, with short prompts for Claude Code and OpenCode, and a warning that reports made through Chrome can be incomplete |
 | 25 December 2026 | 7.4 | Google Analytics and Google Ads, step by step through the API or Chrome. Which folders to make on the computer. Signing in again when an account signs you out |
 | 25 December 2026 | 7.3 | Tools, plugins and MCP servers for Claude Code and OpenCode |
 | 25 December 2026 | 7.2 | AI models and costs: Claude Pro with Sonnet and Haiku, DeepSeek Flash, local models. How to start in the terminal |

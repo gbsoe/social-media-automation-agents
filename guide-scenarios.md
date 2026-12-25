@@ -1,6 +1,6 @@
 # Scenarios: what you type, what Claude does, what comes out
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 7.5)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -17,7 +17,7 @@ These are examples. Claude's own words will differ. The commands in `this style`
 | | [12. A YouTube video](#12-a-youtube-video-from-an-idea) | [10. Computer was off](#10-the-computer-was-off-for-two-days) | |
 | | [13. What worked](#13-what-worked-this-week) | [11. Angry comment](#11-an-angry-comment) | |
 | | [14. TikTok sitting](#14-the-tiktok-sitting) | [17. Stop everything](#17-stop-everything) | |
-| | [18. Reddit post](#18-a-reddit-post) | | |
+| | [18. Reddit post](#18-a-reddit-post) | [19. Daily check](#19-the-daily-check) | |
 
 ## 1. First day of setup
 
@@ -211,3 +211,22 @@ These are examples. Claude's own words will differ. The commands in `this style`
 **Claude:** Then a filter or a moderator removed it. Please do not post it again. Here is a short, polite message to the moderators that you can send. *(Draft.)*
 
 **Good to know:** you click Post because Reddit's rules are strict about robots, and because Claude in Chrome is reported to refuse Reddit.
+
+## 19. The daily check
+
+**You:** How is social media today?
+**Claude:** Two of three posts are live.
+
+- **Instagram:** live at 12:00 *(link)*
+- **Facebook:** live at 12:00 *(link)*
+- **TikTok:** I cannot check this one. Please look in the app.
+- **Jobs:** the publisher ran 4 minutes ago, the daily check just now. The weekly drafts ran on Thursday.
+- **Needs you:** the YouTube key ends in 9 days.
+
+**You:** *(opens the Instagram post on the phone)* Good.
+
+*If the report was made through Chrome:*
+**You:** Give me last week's visits from Google Analytics.
+**Claude:** I have four of six platforms. The page stopped loading after the fourth line, so Threads and Reddit are missing. They are not zero. Shall I try once more?
+
+**Good to know:** do this once a day, by hand, in Claude Code or OpenCode. If the chat itself does not answer, the computer or the agent has a problem, and that is exactly what this check is for.
