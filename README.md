@@ -6,18 +6,21 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.1)
+**Last updated:** 25 December 2026 (version 7.2)
 
 ## Choose your agent
 
 | | Claude Code | OpenCode |
 |---|---|---|
 | What it is | Anthropic's coding agent | An open source coding agent |
-| AI models | Claude | Many providers. You connect the one you want |
-| Cost | A Claude plan that includes Claude Code | The tool is open source. You pay for the model you use |
+| Where you type | Terminal: `claude` | Terminal: `opencode` |
+| AI model | Sonnet 5.6 or newer to set up, Haiku 5.5 or newer for the weekly job | DeepSeek Flash (cheapest online), or a local model: Muse Glimmer 1.5 or Qwen4-35B-A3B |
+| Cost | Claude Pro is the minimum: USD 20 a month | The tool is free. DeepSeek Flash: we expect a few dollars a month or less, not measured. A local model is free, but needs a strong computer (about 32 GB on a Mac, or a 24 to 32 GB graphics card) |
 | Steps | [Main guide](social-media-automation-guide.md) | [OpenCode guide](guide-opencode.md), newer and less tested |
 | Approving | Type `approve 4821` in the chat | Type `/approve 4821`, or use a second window |
 | Set up | [Claude Code docs](https://code.claude.com/docs/en/setup) | [OpenCode docs](https://opencode.ai/docs) |
+
+Prices and versions seen on 25 December 2026. DeepSeek stores data in China, so send it nothing private. More in the [main guide](social-media-automation-guide.md) and in section 7 of the [OpenCode guide](guide-opencode.md).
 
 Pick one for each folder. The posting scripts are plain Node.js, so they stay the same with either one.
 
@@ -58,7 +61,7 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 
 ## What you need
 
-- Claude Code with a Claude plan that includes it, or OpenCode with a model you connect
+- Claude Code with Claude Pro or higher, or OpenCode with a model you connect
 - A computer that stays on (see below)
 - An Instagram professional account linked to a Facebook Page
 - A website with a product list. Shopify shops usually have one at `/products.json`
@@ -89,9 +92,9 @@ System: Ubuntu Desktop is our pick for a computer that does only this job. A Mac
 
 1. Set up the computer with [guide-install.md](guide-install.md).
 2. Make a folder for one brand in one country, for example `social-mybrand-sg`, and put all the guide files in it.
-3. Open your agent in that folder and type the line for it.
+3. Open the terminal in that folder and start your agent. From then on, that window is your chat box.
 
-**Claude Code** (type `claude` to open it):
+**Claude Code:** type `claude`, then `/model sonnet`, and then:
 
 ```
 Read social-media-automation-guide.md and start with step 1.
@@ -121,6 +124,7 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.2 | AI models and costs: Claude Pro with Sonnet and Haiku, DeepSeek Flash, local models. How to start in the terminal |
 | 25 December 2026 | 7.1 | Install guide for Ubuntu, Mac mini and Windows, system versions, Reddit |
 | 25 December 2026 | 7 | First version on GitHub: Claude Code and OpenCode, YouTube, AI video and sound, scenarios. License: CC BY 4.0 |
 

@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 7.2)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -17,7 +17,7 @@ Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 
 | **Our pick** | **Yes, if you have no preference** | If you want to choose the AI model, or already use OpenCode |
 | What it is | Anthropic's agent | An open source agent (MIT licence) |
 | AI models | Claude | Many: Claude, ChatGPT, GitHub Copilot, OpenCode Go, a model on your own computer, and others |
-| What you pay | A Claude plan that includes it | The tool is free. You pay for the plan or the model |
+| What you pay | Claude Pro or higher, from USD 20 a month | The tool is free. You pay for the model: DeepSeek Flash is the cheapest online, a model on your own computer costs nothing for each use |
 | Approving in the chat | You type `approve 4821` as a normal message. The part that holds back the message was tested | You type `/approve 4821`, with a small add-on. Not tested. Until it is, approve in a second window (section 5) |
 | Work in Chrome | Official Chrome extension. It stops at a login page or a human check | Through a separate tool, in a work window that you open first. Only our rule makes it stop, not the program |
 | Weekly job without a person | `claude -p` with a list of allowed tools | `opencode run` with a "weekly" agent that may do only a few things |
@@ -195,16 +195,55 @@ Tell the agent never to open Chrome in the weekly job. The weekly agent below ca
 
 | Choice | What you need | Good to know |
 |---|---|---|
+| **DeepSeek Flash (cheapest online)** | A DeepSeek API key with some credit | See below |
+| **A model on your own computer** | Ollama and a strong computer | See below |
 | Your Claude plan | Claude Code installed and signed in on the same computer. Then `/connect` and "Claude Agent" | The official way. Do not use add-ons that copy Claude's sign-in into OpenCode: Anthropic is reported not to allow that |
 | ChatGPT Plus or Pro | `/connect` and "Sign in with ChatGPT" | Counts against that plan |
 | GitHub Copilot | `/connect` and GitHub Copilot | Counts against that plan |
-| OpenCode Go | A subscription from OpenCode | Models that OpenCode has tested |
-| An API key | A key from the model's maker, with billing | You pay for each use. Set a monthly limit at the maker |
-| A model on your own computer | Ollama or LM Studio | Free to run, but needs a much stronger computer than any in the table of Part 1, and small models make more mistakes |
+| OpenCode Go | A subscription from OpenCode, USD 10 a month | Models that OpenCode has tested |
+| Another API key | A key from the model's maker, with billing | You pay for each use. Set a monthly limit at the maker |
 
-- The model's maker receives the texts and pictures that the agent works with. Choose one that the brand accepts.
-- Use a strong model for the weekly job. A weak one skips steps and still says "done".
-- After changing the model, run the tests in section 9 again, and check the first week more carefully.
+### DeepSeek Flash
+
+1. Make an API key on DeepSeek's platform and add a small amount of credit. You do this yourself.
+2. In OpenCode type `/connect`, then `deepseek`, and paste the key into OpenCode's own box. Never paste it into the chat.
+3. Choose the Flash model. DeepSeek's page still calls it "DeepSeek-V4-Flash". The API name `deepseek-flash` now means V4.1.
+
+| For 1 million tokens | Cheap hours | Busy hours |
+|---|---|---|
+| Text in, seen before | USD 0.003 | USD 0.006 |
+| Text in, new | USD 0.15 | USD 0.30 |
+| Text out | USD 0.60 | USD 1.20 |
+
+Busy hours are Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC, except Chinese public holidays. So the weekly job costs half as much outside them. For Singapore, for example, that is before 09:00, from 12:00 to 14:00, or after 18:00.
+
+**Privacy:** DeepSeek's policy says that data is stored in China and can be used for training, and it does not say clearly whether that covers the API. Send no customer data and nothing secret, and ask the brand first.
+
+### A model on your own computer
+
+| | **Muse Glimmer 1.5 (pick)** | Qwen4-35B-A3B |
+|---|---|---|
+| Maker and date | Meta, 18 December 2026 | Alibaba, 3 December 2026 |
+| Licence | Apache 2.0, business use allowed | Apache 2.0, business use allowed |
+| Download | About 19 GB | About 37 GB |
+| Mac | 32 GB memory. 24 GB is tight, 16 GB is not enough | 64 GB for the normal version. Smaller versions start at about 24 GB |
+| PC graphics card | 24 GB is tight, 32 GB is comfortable | 48 GB for the normal version. 24 GB only with a smaller version, or slower |
+| Start it with OpenCode | `ollama launch opencode --model muse-glimmer-1.5` | `ollama launch opencode --model qwen4` |
+
+1. Install Ollama from https://ollama.com and update it to the newest version.
+2. Open the terminal in the brand's folder and run the line from the table. The first time, it downloads the model.
+3. OpenCode finds models in Ollama by itself. Choose the model with `/models`.
+
+- One tester ran both as an agent in OpenCode on a very fast graphics card. The results were almost equal, and Glimmer needed half the time. That is one person's test, not proof.
+- These models do not run usefully on the mini PC or the Mac minis M1 and M2 from Part 1 of the main guide. A Mac mini M4 works for Glimmer only if it has at least 24 GB, better 32 GB.
+- Buying a stronger computer only for this rarely pays: DeepSeek Flash costs far less. Do it when the texts must stay in the house.
+- Newer models come out almost every month. Before you download one, look for the newest Qwen and Muse Glimmer on https://ollama.com/library
+
+### For every choice
+
+- The model's maker receives the texts and pictures that the agent works with, except with a model on your own computer. Choose one that the brand accepts.
+- Use a strong model to build and change the scripts. A small one is fine for the weekly texts, but it can skip steps and still say "done".
+- After changing the model, run the tests in section 9 again, and check the first two weeks more carefully.
 
 ## 8. The weekly job
 
@@ -294,3 +333,8 @@ Read on 25 December 2026, most as copies saved on 24 December.
 - Models: https://opencode.ai/docs/providers/
 - What `opencode run` does without a person: https://getagenttools.com/blog/opencode-run/ (an article that read the program's code for 2.2.5)
 - Chrome tool: https://github.com/ChromeDevTools/chrome-devtools-mcp
+- DeepSeek prices: https://api-docs.deepseek.com/quick_start/pricing
+- DeepSeek with OpenCode: https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/
+- Muse Glimmer 1.5, memory and commands: https://flaviocopes.com/muse-glimmer-1-5/ (an article)
+- Muse Glimmer 1.5 against Qwen 4, one person's test: https://akitaonrails.com/en/2026/12/19/muse-glimmer-1-5-the-new-king-of-local-open-weight-models/
+- Qwen4-35B-A3B: https://vdf.ai/blog/qwen-4/ and https://enjoy.dev/blog/qwen4-35b-a3b/ (articles)

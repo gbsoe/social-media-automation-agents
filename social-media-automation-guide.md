@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 7.1)
+Last updated: 25 December 2026 (version 7.2)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -97,11 +97,27 @@ Four limits:
 | Music | USD 0 | About USD 1 | About USD 4 |
 | **Total** | **USD 0** | **About USD 7 to 17** | **About USD 46 to 70** |
 
-Your Claude plan comes on top: see https://claude.com/pricing. With OpenCode, it is the price of the model that you choose. A heavy week may need a higher plan, because all folders share its limit. The API and sound prices are from 24 December 2026, in US dollars and before tax.
+The AI model comes on top: see the next table. A heavy week may need a higher plan, because all folders share its limit. The API and sound prices are from 24 December 2026, in US dollars and before tax.
+
+**Which AI model, and what it costs**
+
+| | Agent | Model | Price | Pick it when |
+|---|---|---|---|---|
+| **Our pick** | Claude Code | **Claude Pro is the minimum plan.** Sonnet 5.6 or newer to set up and change the scripts, Haiku 5.5 or newer for the weekly job | USD 20 a month, or USD 17 a month if you pay for a year | You want the least trouble |
+| **Cheapest online** | OpenCode | **DeepSeek Flash** (V4.1), through DeepSeek's API | You pay for each use, for 1 million tokens: USD 0.15 to 0.30 in, USD 0.60 to 1.20 out. We expect a few dollars a month or less, but have not measured it | You want the lowest cost |
+| **On your own computer** | OpenCode | **Muse Glimmer 1.5** (Meta, 30B, 18 December 2026), or **Qwen4-35B-A3B** (3 December 2026) | USD 0 for the model, but it needs a strong computer | The brand's texts must not leave the computer |
+
+- **Claude Pro has a usage limit** that all your Claude work shares. Haiku uses less of it than Sonnet. If the weekly job stops at the limit, use Claude Max (from USD 100 a month) or run the job at a quiet time.
+- **Choose the model in Claude Code:** type `/model sonnet` before you set up or change scripts. The weekly job uses Haiku by itself (Step 11). `sonnet` and `haiku` always mean the newest version, so you do not have to change them later.
+- **DeepSeek:** its privacy policy says that data is stored in China and can be used for training. The policy does not say clearly whether that covers the API. So send no customer data and nothing secret.
+- **Your own computer:** the mini PC and the Mac minis in the table below are too small for these two models. Details: [guide-opencode.md](guide-opencode.md), section 7.
+- **A cheaper model makes more mistakes.** After you change the model, check the first two weeks more carefully. Nothing goes out without your approval in any case.
+
+Prices and versions seen on 25 December 2026, before tax. They change often, so look again before you choose.
 
 **What you need**
 
-- Claude Code with a Claude account that includes it (Pro, Max, Team or higher), and Google Chrome with the Claude in Chrome extension. **Or** OpenCode with an AI model that you connect, and Google Chrome.
+- Claude Code with Claude Pro or higher, and Google Chrome with the Claude in Chrome extension. **Or** OpenCode with an AI model that you connect, and Google Chrome.
 - A computer that stays on and awake (see below).
 - An Instagram professional account, connected to a Facebook Page, and a person with full control of both. TikTok, Threads, YouTube and Reddit are optional.
 - One person who approves posts, and one backup.
@@ -172,7 +188,7 @@ Nothing in this guide has run for a real brand yet. Do the two-week test in Step
 
 1. Install the programs: [guide-install.md](guide-install.md).
 2. Make an empty folder called `social-brand-xx`: a short brand name and the country's two letters, for example `social-mybrand-sg`. Put this file and the seven `guide-` files in it.
-3. Open Claude Code in that folder, say yes when it asks whether you trust the folder, and type: `Read social-media-automation-guide.md and start with step 1.`
+3. Open the **terminal** in that folder and type `claude`. Say yes when it asks whether you trust the folder. Then type: `/model sonnet`, and after that: `Read social-media-automation-guide.md and start with step 1.`
 
 From here on, Claude does the technical work and asks you before each step.
 
@@ -631,7 +647,7 @@ fi
 trap 'rmdir jobs/run.lock' EXIT
 touch jobs/started
 
-claude -p "$(cat jobs/weekly-drafts.md)" --append-system-prompt-file CLAUDE.md \
+claude -p "$(cat jobs/weekly-drafts.md)" --model haiku --append-system-prompt-file CLAUDE.md \
   --strict-mcp-config --permission-mode dontAsk \
   --allowedTools "Read,Glob,Grep,Edit(content/**),Edit(calendar.tsv),Edit(reports/**),Bash(node tools/fetch_products.mjs),Bash(node tools/check_calendar.mjs),Bash(node tools/ai_clip.mjs *),Bash(node tools/ai_sound.mjs *),Bash(npx hyperframes render *)" \
   > "reports/weekly-$(date +%F).log" 2>&1
@@ -650,6 +666,8 @@ else
   node tools/alert.mjs "Next week is ready. Type: show next week"
 fi
 ```
+
+`--model haiku` uses the newest Haiku, which is fast and uses less of the plan. If the drafts are too weak, change it to `sonnet`.
 
 Two of these flags matter for safety:
 
@@ -738,7 +756,7 @@ Replace `brand` and `xx` everywhere. On Windows two tasks with the same name rep
 - [ ] a post that names an offer after its last day is not published
 - [ ] the backup has no `.env` in it, and a restore on another computer works
 
-**Keep the account steady.** The weekly job uses the Claude plan's limit, which is shared with other work on the same account. If a run stops because of a limit or a sign-in, the alert says it failed, the log in `reports` gives the reason, and a person runs it again later. Do not switch to a free or weaker model to save money: slow and unfinished runs cost more time.
+**Keep the account steady.** The weekly job uses the Claude plan's limit, which is shared with other work on the same account. If a run stops because of a limit or a sign-in, the alert says it failed, the log in `reports` gives the reason, and a person runs it again later. If a cheaper model often leaves work unfinished, go one step up: from Haiku to Sonnet, for example.
 
 Reference: https://code.claude.com/docs/en/headless
 
