@@ -1,4 +1,4 @@
-# Social media automation with Claude Code
+# Social media automation using Claude Code and OpenCode
 
 A step-by-step guide to run a brand's social media with Claude Code: it prepares a week of posts, you approve them in one chat box, and a plain script publishes them on time.
 
@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 ## Status
 
-The guide is being finished and will be added here soon. It has not been tested with a real brand yet. The scripts are not included: Claude Code writes and tests them on your computer, one step at a time, by following the guide.
+The guide is being finished and will be added here soon. It is written for Claude Code first, and the steps for OpenCode are being added. It has not been tested with a real brand yet. The scripts are not included: Claude Code writes and tests them on your computer, one step at a time, by following the guide.
 
 ## How it works
 
