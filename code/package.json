@@ -1,0 +1,14 @@
+{
+  "name": "social-media-automation-agents",
+  "version": "0.9.2",
+  "private": true,
+  "description": "Scripts for the guide: Social media automation agents, using Claude Code and OpenCode",
+  "author": "George B Sumantri (https://github.com/gbsoe)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.19" },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node tools/check_calendar.mjs"
+  }
+}
