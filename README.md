@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.11)
+**Last updated:** 25 December 2026 (version 8.12)
 
 ## Want it set up for you?
 
@@ -17,7 +17,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 | Service | Price |
 |---|---|
 | **Setup** | **USD 5,000**, paid once |
-| **Monthly retainer** | **USD 2,500** a month |
+| **Monthly retainer** | **USD 2,500** a month, minimum contract one year |
 
 **[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)**
 
@@ -169,6 +169,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.12 | The retainer has a minimum contract of one year |
 | 25 December 2026 | 8.11 | The offer for paid setup is at the top |
 | 25 December 2026 | 8.10 | Paid help with the setup, for brands and agencies |
 | 25 December 2026 | 8.9 | The author has tested it with the real social media accounts of one project |
