@@ -6,7 +6,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.2)
+**Last updated:** 25 December 2026 (version 7.3)
 
 ## Choose your agent
 
@@ -35,6 +35,7 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 | [social-media-automation-guide.md](social-media-automation-guide.md) | The main guide. Start here |
 | [guide-install.md](guide-install.md) | Setting up the computer: Ubuntu, Mac mini or Windows |
 | [guide-opencode.md](guide-opencode.md) | What changes with OpenCode |
+| [guide-tools.md](guide-tools.md) | Useful plugins and MCP servers, and which to leave out |
 | [guide-scenarios.md](guide-scenarios.md) | What to do when something happens |
 | [guide-video-and-sound.md](guide-video-and-sound.md) | AI video, voice and music |
 | [guide-meta.md](guide-meta.md) | Facebook, Instagram and Threads |
@@ -124,6 +125,7 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.3 | Tools, plugins and MCP servers for Claude Code and OpenCode |
 | 25 December 2026 | 7.2 | AI models and costs: Claude Pro with Sonnet and Haiku, DeepSeek Flash, local models. How to start in the terminal |
 | 25 December 2026 | 7.1 | Install guide for Ubuntu, Mac mini and Windows, system versions, Reddit |
 | 25 December 2026 | 7 | First version on GitHub: Claude Code and OpenCode, YouTube, AI video and sound, scenarios. License: CC BY 4.0 |

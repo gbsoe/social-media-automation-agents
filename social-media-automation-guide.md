@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 7.2)
+Last updated: 25 December 2026 (version 7.3)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -12,6 +12,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 | Part 2: steps 1 to 14 | Claude Code or OpenCode. It builds everything and asks you before each step |
 | [guide-install.md](guide-install.md) | You. From an empty computer to the first chat, on Ubuntu, Mac mini or Windows |
 | [guide-opencode.md](guide-opencode.md) | You and OpenCode, if you use OpenCode. Skip it with Claude Code |
+| [guide-tools.md](guide-tools.md) | You. Which plugins and MCP servers help, and which to leave out |
 | [guide-scenarios.md](guide-scenarios.md) | You. 18 short examples of what you type and what comes out |
 | [guide-video-and-sound.md](guide-video-and-sound.md) | Claude Code, and you for the tables of options and prices |
 | [guide-youtube.md](guide-youtube.md) | Claude Code, and the owner of the YouTube channel |
@@ -187,7 +188,7 @@ Nothing in this guide has run for a real brand yet. Do the two-week test in Step
 **How to start with Claude Code**
 
 1. Install the programs: [guide-install.md](guide-install.md).
-2. Make an empty folder called `social-brand-xx`: a short brand name and the country's two letters, for example `social-mybrand-sg`. Put this file and the seven `guide-` files in it.
+2. Make an empty folder called `social-brand-xx`: a short brand name and the country's two letters, for example `social-mybrand-sg`. Put this file and the eight `guide-` files in it.
 3. Open the **terminal** in that folder and type `claude`. Say yes when it asks whether you trust the folder. Then type: `/model sonnet`, and after that: `Read social-media-automation-guide.md and start with step 1.`
 
 From here on, Claude does the technical work and asks you before each step.
@@ -300,7 +301,7 @@ social-brand-xx/
   package.json, package-lock.json, node_modules/   the fixed HyperFrames version (Step 2)
   jobs/            scheduled job instructions
   reports/         daily and weekly notes, and publish-log.jsonl
-  guide-*.md       the four extra guide files
+  guide-*.md       the eight extra guide files
   STOP.txt         if this file exists, no job runs and nothing is published
 ```
 
@@ -857,7 +858,7 @@ In a country with few orders (under about 100 a month), a few weeks cannot prove
 Start only when the first one has passed the two-week test and has run for four weeks without a wrong or double post.
 
 1. Make a new folder `social-brand-xx` with the new brand name and country code.
-2. Copy only these from the working folder: this guide and the seven `guide-` files, `opencode.json` and `.opencode/` if you use them, `CLAUDE.md`, `.claude/`, `tools/`, `templates/`, `jobs/`, `package.json` and `package-lock.json` (then run `npm ci`). Leave out `jobs/run.lock` and `jobs/started`.
+2. Copy only these from the working folder: this guide and the eight `guide-` files, `opencode.json` and `.opencode/` if you use them, `CLAUDE.md`, `.claude/`, `tools/`, `templates/`, `jobs/`, `package.json` and `package-lock.json` (then run `npm ci`). Leave out `jobs/run.lock` and `jobs/started`.
 3. **Do not copy** `.env`, `config.md`, `brand.md`, `calendar.tsv`, `approvals.json`, `pending.json`, `content/` or `reports/`. They belong to the first one.
 4. Do Step 1 again with the new answers, then Steps 5, 6 and 7. For a new country, change the texts in the video templates. For a new brand, also change the colours, fonts and logo.
 5. Do Step 9 with the new accounts. Use a separate system user and token for each country. A different company also needs its own Meta app. Each YouTube channel gets its own sign-in.
