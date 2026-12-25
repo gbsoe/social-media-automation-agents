@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.9)
+**Last updated:** 25 December 2026 (version 8.10)
 
 ## Choose your agent
 
@@ -31,6 +31,17 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 The scripts are included now. Two independent checks were made, and what they found is corrected, apart from the limits that the scripts' README names. **The author has tested it with the real social media accounts of one project.** The newest corrections (0.9.2) have not had an independent check yet, so begin with a test account and the two-week test in Step 12.
 
 The scripts need the folders `.claude` and `.opencode` inside `code`. If you do not see these two folders there, the last files are not uploaded yet: wait for them.
+
+## Need help with the setup?
+
+The guide and the scripts are free, and you can do everything yourself. If you want help, I can set it up for your brand or agency:
+
+| Service | Price |
+|---|---|
+| Setup | USD 5,000, paid once |
+| Monthly retainer | USD 2,500 a month |
+
+To ask, [open an issue](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help) with the title "Setup help". Issues are public, so write no private details, passwords or keys there. We agree on what is included in writing before any work starts. Paid work has its own agreement and is not part of the free project.
 
 ## The guide
 
@@ -154,6 +165,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.10 | Paid help with the setup, for brands and agencies |
 | 25 December 2026 | 8.9 | The author has tested it with the real social media accounts of one project |
 | 25 December 2026 | 8.8 | The scripts are here, in the folder `code` (version 0.9.2, after two checks). Claude Code does not start without its sandbox. Notice about credit |
 | 25 December 2026 | 8.7 | Settings for a local AI model on a GB10 and a Mac Studio: one model, 128K of context, low thinking for daily work and medium for coding |
