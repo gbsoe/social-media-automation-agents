@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.20)
+**Last updated:** 25 December 2026 (version 8.21)
 
 ## Want it set up for you?
 
@@ -23,6 +23,8 @@ It works for any brand and any country. Everything that differs is a setting in 
 1. **[Ask for a setup here](https://github.com/gbsoe/social-media-automation-agents/issues/new?title=Setup%20help)**. This opens a public GitHub issue, so write no private details, passwords or keys there.
 2. We fill in the **[service agreement](SERVICE-AGREEMENT.md)** and both sign it. Read it first.
 3. **[Pay USD 35,000 with PayPal](https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE)**. Pay only after we have both signed the agreement. **The payment is final: no refunds, in any case,** unless the law itself requires one.
+
+> **Check the link before you pay.** The only official payment link is `https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE`. Copies of this project, emails or messages can hold a false link. I never send another link or a bank account by email or message, and I am not responsible for money paid anywhere else.
 
 **What the price covers**
 
@@ -196,6 +198,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.21 | The only official payment link, and a warning about false links |
 | 25 December 2026 | 8.20 | The payment for the paid setup is non-refundable |
 | 25 December 2026 | 8.19 | No politics, in any country: in the offer, the disclaimer and the service agreement |
 | 25 December 2026 | 8.18 | The service agreement has a consent for posting through Chrome |

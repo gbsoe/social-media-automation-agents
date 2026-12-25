@@ -2,7 +2,7 @@
 
 > This is the standard agreement for the [paid setup](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.5, 25 December 2026
+> Version 1.6, 25 December 2026
 
 ## 1. Key terms
 
@@ -129,7 +129,10 @@ If the test is not finished 8 weeks after the Start Date because the Client’s 
 | **Total, paid in full before the work starts** | **35,000** |
 
 - **When:** after both have signed. There are no instalments, and the payment is final and non-refundable (section 7). If the payment has not arrived 14 days after the last signature, this agreement ends and nobody owes anything.
-- **How:** with the Provider’s PayPal link. If PayPal does not accept the amount, by bank transfer, to an account that the Provider confirms on a call.
+- **The only official payment link:** https://www.paypal.com/ncp/payment/H3PYU3CCBE7TE
+- **Check before paying:** the Client checks that the address in its browser is exactly this link, and that the page shows USD 35,000.
+- **Wrong link:** the Provider never sends another link or a bank account by email, chat or message. Money paid anywhere else does not count as payment under this agreement, and as far as the law allows, the Provider is not responsible for it. If the Client receives another link, it does not pay and asks the Provider on a call.
+- **If PayPal does not accept the amount:** both agree on another way in a signed change to this agreement, before any money is sent. A renewal has its own link, written in the signed renewal.
 - **Payment before signing:** this does not start the work. The Provider keeps the payment for this agreement until both have signed. If they do not agree, the law decides what happens with it.
 - **Fees and taxes:** the Provider pays its own income tax and the PayPal fee for receiving the money. The Client pays its own bank and currency costs, and any sales tax that the law adds to the price. If the Client must withhold tax, it pays the difference, so that the Provider receives the full price.
 - **Payment questions:** the Client writes to the Provider first and gives 14 days to solve the matter before it opens a dispute with PayPal, a bank or a card company. This does not take away any right that the Client has by law or under PayPal’s own rules, or make it miss a deadline.
