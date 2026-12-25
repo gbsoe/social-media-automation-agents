@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.17)
+**Last updated:** 25 December 2026 (version 8.18)
 
 ## Want it set up for you?
 
@@ -102,7 +102,7 @@ On TikTok and Reddit, the agent can control Chrome and post for you. You only ap
 
 - **Your account is at risk.** Both platforms are reported to restrict automated posting. They can limit, suspend or remove the account, and you may not get it back.
 - **It can stop at any time.** Chrome or the website can block the agent. Then a person finishes the post by hand.
-- **The risk is yours.** The [disclaimer](DISCLAIMER.md) applies.
+- **The risk is yours.** The [disclaimer](DISCLAIMER.md) applies. In a paid setup, you give this consent in the [service agreement](SERVICE-AGREEMENT.md).
 
 The author has tested this on real accounts, and so far it is still fine. That is no promise for your account.
 
@@ -194,6 +194,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.18 | The service agreement has a consent for posting through Chrome |
 | 25 December 2026 | 8.17 | TikTok and Reddit: posting through Chrome with your consent, and what can happen |
 | 25 December 2026 | 8.16 | The paid setup, training and support are remote |
 | 25 December 2026 | 8.15 | The paid service includes updates to the agents |

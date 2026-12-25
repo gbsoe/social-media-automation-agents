@@ -2,7 +2,7 @@
 
 > This is the standard agreement for the [paid setup](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.2, 25 December 2026
+> Version 1.3, 25 December 2026
 
 ## 1. Key terms
 
@@ -14,6 +14,7 @@ This agreement is between the Provider and the Client named here. It applies fro
 | Client | \[full company name, registration number, country, address\] |
 | Brand and country | \[one brand\] in \[one country\] |
 | Platforms | Facebook and Instagram, and \[Threads, YouTube, TikTok, Reddit, or none of these\] |
+| Posting through Chrome on TikTok and Reddit (section 2) | \[no\], or \[yes: TikTok, Reddit, or both\] |
 | AI agent and computer | \[Claude Code or OpenCode\], on \[computer and system\] |
 | Client’s approver and backup | \[name\] and \[name\] |
 | Price | USD 35,000, in one payment |
@@ -62,6 +63,19 @@ An AI agent prepares each week’s posts from the monthly plan, about one post a
 | TikTok | The Client schedules the prepared videos in TikTok Studio, once a week. The Client reads out the results by hand |
 | Reddit | The Client clicks Post on the prepared post. The Client reads out the results by hand |
 
+### Optional: posting through Chrome
+
+On TikTok and Reddit, the agent can publish approved posts through Chrome, so that the Client only approves the content. This is off unless section 1 says yes, and it starts only after the Provider confirms by email that it is ready. Every post still needs the Client’s approval.
+
+If section 1 says yes, the Client confirms that it owns the account or may decide for its owner, and agrees that:
+
+- both platforms are reported to restrict automated posting, and can limit, suspend or remove the account, possibly for good;
+- Chrome or the website can block the agent at any time. The Client then finishes the posts by hand, as the table above says;
+- as far as the law allows, the Provider is not liable for what a platform does to the account because of this choice;
+- posts through Chrome do not count in the test in section 4.
+
+The Client can switch this off at any time by email.
+
 ### Not included
 
 - Advertising, and the budget for it.
@@ -78,7 +92,7 @@ An AI agent prepares each week’s posts from the monthly plan, about one post a
 - Owns every account. The account owner signs in, accepts the platforms’ terms and makes the keys.
 - Provides the logo, real product photos, a product list, current offers, and any words or claims to avoid.
 - Names an approver, a backup, and a person who speaks each language used.
-- Checks and approves each week’s posts, schedules TikTok, clicks Post on Reddit, and looks at the live accounts once a day.
+- Checks and approves each week’s posts, and looks at the live accounts once a day. It also schedules TikTok and clicks Post on Reddit, unless posting through Chrome is on.
 - Tells the Provider before the setup if special advertising rules apply, for example for gold, finance, health or alcohol, and gets its own legal advice on them.
 - Answers the Provider’s questions within 3 working days.
 

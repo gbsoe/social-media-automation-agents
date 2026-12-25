@@ -1,6 +1,6 @@
 # Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.17)
+Last updated: 25 December 2026 (version 8.18)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
