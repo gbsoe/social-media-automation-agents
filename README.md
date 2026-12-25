@@ -6,6 +6,8 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
+**Last updated:** 25 December 2026 (version 7)
+
 ## Choose your agent
 
 | | Claude Code | OpenCode |
@@ -21,7 +23,7 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-Version 7 of the guide, 25 December 2026. Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included: your agent writes and tests them on your computer, one step at a time, by following the guide.
+Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included: your agent writes and tests them on your computer, one step at a time, by following the guide.
 
 ## The guide
 
@@ -105,6 +107,12 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 - Platform rules and APIs change. Check the official pages linked in the guide before you write code.
 - Finance, gold, alcohol and health products have special advertising rules. Ask someone who knows the local law first.
 - This project is not connected to Anthropic, OpenCode, Meta, TikTok, Google, YouTube, ElevenLabs or Shopify.
+
+## Updates
+
+| Date | Version | What changed |
+|---|---|---|
+| 25 December 2026 | 7 | First version on GitHub: Claude Code and OpenCode, YouTube, AI video and sound, scenarios |
 
 ## Credits
 
