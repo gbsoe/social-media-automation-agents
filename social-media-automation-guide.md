@@ -1,6 +1,6 @@
 # Social media automation agents, using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.25)
+Last updated: 25 December 2026 (version 8.26)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -29,7 +29,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
 You use one chat box: **Claude Code** or **OpenCode**. It prepares a week of posts and videos, shows them to you, and posts only what you approve.
 
-**Which one?** Claude Code, if you have no preference: this guide was written for it first, and approving in the chat is simpler. OpenCode is open source and lets you choose the AI model. Its steps are in [guide-opencode.md](guide-opencode.md), and they are newer and less tested. This guide says "Claude" for both.
+**Which one?** Claude Code, if you have no preference: this guide was written for it first, and approving in the chat is simpler. OpenCode is open source and lets you choose the AI model. Its steps are in [guide-opencode.md](guide-opencode.md), and the author's own setup runs live with it. This guide says "Claude" for both.
 
 **What you type**
 
@@ -255,7 +255,7 @@ Use one folder for each brand in each country, with its own accounts and approve
 
 **Test it before you rely on it**
 
-The author has tested it with the real social media accounts of one project. The newest corrections to the scripts (0.9.2) have not had an independent check yet. Do the two-week test in Step 12 with one brand before you use it for more, or share it.
+The author runs his own setup of this automation live with OpenCode, on the real social media accounts of one project. The ready scripts (0.9.2) are newer than that setup, and their latest corrections have not had an independent check yet. Do the two-week test in Step 12 with one brand before you use it for more, or share it.
 
 **How to start with Claude Code**
 

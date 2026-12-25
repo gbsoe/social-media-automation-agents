@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 8.7)
+Last updated: 25 December 2026 (version 8.26)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -8,7 +8,7 @@ Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))
 
 Use one of the two in each folder, never both at the same time. The scripts in `tools/` are plain Node.js, so they are the same with either one. This file tells you what changes. Everything else in the main guide stays as it is: where it says "Claude", read "your agent".
 
-Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 December 2026). The slash commands for approving were tried in the real OpenCode 2.6.7 terminal window. **The rest of this path has not been run yet**, so do every test in section 9.
+Written from OpenCode's documentation for version 2 (2.6.7 was the newest on 25 December 2026). **The author runs his own setup of this automation live with OpenCode, on real social media accounts.** The ready scripts in this project are newer than that setup. With them, the slash commands for approving were tried in the real OpenCode 2.6.7 terminal window. Do every test in section 9 before you use the ready scripts on your brand.
 
 ## 1. Which one should you pick?
 

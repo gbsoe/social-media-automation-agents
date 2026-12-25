@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.25)
+**Last updated:** 25 December 2026 (version 8.26)
 
 ## Want it set up for you?
 
@@ -68,7 +68,7 @@ Prefer to do it yourself? The guide and the scripts are free. Start below.
 | Where you type | Terminal: `claude` | Terminal: `opencode` |
 | AI model | Sonnet 5.6 or newer to set up, Haiku 5.5 or newer for the weekly job | DeepSeek Flash (cheapest online), or a local model: Muse Glimmer 1.5 or Qwen4-35B-A3B |
 | Cost | Claude Pro is the minimum: USD 20 a month | The tool is free. DeepSeek Flash: we expect a few dollars a month or less, not measured. A local model is free, but needs a strong computer. Our picks are a GB10 with 128 GB or a Mac Studio with 96 GB ([table](guide-opencode.md#a-model-on-your-own-computer)) |
-| Steps | [Main guide](social-media-automation-guide.md) | [OpenCode guide](guide-opencode.md), newer and less tested |
+| Steps | [Main guide](social-media-automation-guide.md) | [OpenCode guide](guide-opencode.md). The author's own setup runs live with OpenCode |
 | Approving | Type `approve 4821` in the chat | Type `/approve 4821`, or use a second window |
 | Set up | [Claude Code docs](https://code.claude.com/docs/en/setup) | [OpenCode docs](https://opencode.ai/docs) |
 
@@ -78,7 +78,7 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-The scripts are included now. Two independent checks were made, and what they found is corrected, apart from the limits that the scripts' README names. **The author has tested it with the real social media accounts of one project.** The newest corrections (0.9.2) have not had an independent check yet, so begin with a test account and the two-week test in Step 12.
+The scripts are included now. Two independent checks were made, and what they found is corrected, apart from the limits that the scripts' README names. **The author runs his own setup of this automation live with OpenCode, on the real social media accounts of one project.** The ready scripts here (0.9.2) are newer than that setup, and their latest corrections have not had an independent check yet. So begin with a test account and the two-week test in Step 12.
 
 The scripts need the folders `.claude` and `.opencode` inside `code`. If you do not see these two folders there, the last files are not uploaded yet: wait for them.
 
@@ -224,6 +224,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.26 | The author's own setup runs live with OpenCode. What is still to be tested with the ready scripts is said more exactly |
 | 25 December 2026 | 8.25 | The service agreement says what may be shown as proof in a payment dispute |
 | 25 December 2026 | 8.24 | Full Creative includes a monthly client report |
 | 25 December 2026 | 8.23 | A second paid package, Full Creative, with its own official payment link. One service agreement for both packages |
