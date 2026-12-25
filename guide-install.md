@@ -1,6 +1,6 @@
 # Install everything on the computer
 
-Last updated: 25 December 2026 (version 7.4)
+Last updated: 25 December 2026 (version 8.4)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -66,7 +66,7 @@ Open the app called **Terminal** and paste these one block at a time. It asks fo
 
 ```bash
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y curl git unzip ffmpeg nodejs npm
+sudo apt install -y curl git unzip ffmpeg nodejs npm bubblewrap socat
 ```
 
 ```bash
@@ -166,7 +166,7 @@ Windows 10 (version 1809 or newer) works for the tools, but Microsoft no longer 
      ```
    - OpenCode: the zip file for Windows from https://opencode.ai/docs. Unpack it, and let the agent add its folder to the PATH.
 5. Close PowerShell and open it again.
-6. **For Claude Code on Windows:** Git is needed here, because the locks in Step 4 are written for its command window. Add one more line to the `deny` list in `.claude/settings.json`: `"PowerShell"`. Without it, Claude could run the same commands through PowerShell, where those locks do not count.
+6. **For Claude Code on Windows:** Git is needed here, because the locks in Step 4 are written for its command window. The line `"PowerShell"` in the `deny` list must stay: without it, Claude could run the same commands where those locks do not count. Windows has no sandbox here, so the approvals are less protected than on Ubuntu or a Mac (Step 4).
 7. **Never sleep:** Settings > System > Power. Set sleep to Never. Or paste:
 
    ```powershell
@@ -239,7 +239,8 @@ The agent runs these and shows a table with yes or no.
 | `node --version` | 22.19 or newer |
 | `ffmpeg -version` | It shows a version |
 | `git --version` | It shows a version |
-| `claude --version` or `opencode --version` | It shows a version |
+| `claude --version` or `opencode --version` | Claude Code 2.1.295 or newer, or OpenCode 2 |
+| `node tools/check_setup.mjs`, after the scripts are in the folder | It says that the computer is ready, with the sandbox |
 | Chrome | `/chrome` says "Enabled". With OpenCode, the work window opens |
 | Free space and memory | At least 50 GB and 8 GB |
 | Time zone | The same as `TIMEZONE` in `config.md` |

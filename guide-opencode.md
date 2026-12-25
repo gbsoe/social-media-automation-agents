@@ -1,6 +1,6 @@
 # Using OpenCode instead of Claude Code
 
-Last updated: 25 December 2026 (version 8.3)
+Last updated: 25 December 2026 (version 8.4)
 
 Part of the [social media automation guide](social-media-automation-guide.md).
 
@@ -64,24 +64,48 @@ This takes the place of `.claude/settings.json` in Step 4. The rules are read fr
 
     { "action": "shell", "resource": "*", "effect": "ask" },
     { "action": "shell", "resource": "node tools/fetch_products.mjs *", "effect": "allow" },
-    { "action": "shell", "resource": "node tools/finish_media.mjs *", "effect": "allow" },
     { "action": "shell", "resource": "node tools/check_calendar.mjs", "effect": "allow" },
     { "action": "shell", "resource": "node tools/daily_check.mjs --quiet", "effect": "allow" },
+    { "action": "shell", "resource": "node tools/report.mjs --quiet *", "effect": "allow" },
+    { "action": "shell", "resource": "node tools/finish_media.mjs *", "effect": "allow" },
     { "action": "shell", "resource": "node tools/reddit_open.mjs *", "effect": "allow" },
-    { "action": "shell", "resource": "npx hyperframes render *", "effect": "allow" },
 
     { "action": "grep", "resource": "*", "effect": "ask" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
 
     { "action": "read", "resource": "*.env", "effect": "deny" },
-    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.tmp*", "effect": "deny" },
     { "action": "read", "resource": "*pending.json", "effect": "deny" },
+    { "action": "read", "resource": "*.social-approval*", "effect": "deny" },
+    { "action": "read", "resource": "*google-reports*", "effect": "deny" },
     { "action": "edit", "resource": "*.env", "effect": "deny" },
     { "action": "edit", "resource": "*approvals.json", "effect": "deny" },
     { "action": "edit", "resource": "*pending.json", "effect": "deny" },
+    { "action": "edit", "resource": "*.social-approval*", "effect": "deny" },
+    { "action": "edit", "resource": "*publish-log.jsonl", "effect": "deny" },
+    { "action": "edit", "resource": "*reports/last-run/*", "effect": "deny" },
+    { "action": "edit", "resource": "*alerts-sent.json", "effect": "deny" },
+    { "action": "edit", "resource": "*ai-spend.tsv", "effect": "deny" },
+    { "action": "edit", "resource": "*reports/results.tsv", "effect": "deny" },
+    { "action": "edit", "resource": "*reports/analytics-*", "effect": "deny" },
+    { "action": "edit", "resource": "*reports/WEEK-*", "effect": "deny" },
+    { "action": "edit", "resource": "*reports/MONTH-*", "effect": "deny" },
+    { "action": "edit", "resource": "*platform-pause.json", "effect": "deny" },
+    { "action": "edit", "resource": "*threads-key.json", "effect": "deny" },
+    { "action": "edit", "resource": "content/*tools/*", "effect": "deny" },
+    { "action": "edit", "resource": "reports/*tools/*", "effect": "deny" },
+    { "action": "edit", "resource": "*STOP.txt", "effect": "deny" },
+    { "action": "edit", "resource": "tools/*", "effect": "deny" },
+    { "action": "edit", "resource": "jobs/*", "effect": "deny" },
+    { "action": "edit", "resource": ".claude/*", "effect": "deny" },
+    { "action": "edit", "resource": ".opencode/*", "effect": "deny" },
+    { "action": "edit", "resource": "*opencode.json", "effect": "deny" },
     { "action": "shell", "resource": "*.env*", "effect": "deny" },
     { "action": "shell", "resource": "*approvals.json*", "effect": "deny" },
     { "action": "shell", "resource": "*pending.json*", "effect": "deny" },
+    { "action": "shell", "resource": "*social-approval*", "effect": "deny" },
+    { "action": "shell", "resource": "*google-reports*", "effect": "deny" },
+    { "action": "shell", "resource": "*STOP.txt*", "effect": "deny" },
     { "action": "shell", "resource": "*chat.mjs*", "effect": "deny" },
     { "action": "shell", "resource": "*publish.mjs*--live*", "effect": "deny" }
   ]
@@ -89,7 +113,8 @@ This takes the place of `.claude/settings.json` in Step 4. The rules are read fr
 ```
 
 - When OpenCode asks, choose "once". "Always" saves the answer for this folder. It can never lift a "deny".
-- When all the tests have passed, add "deny" lines for editing `*opencode.json`, `*.opencode/*`, `*chat.mjs` and `*publish.mjs`. Take them out only while a person is there to update a script.
+- These locks fit the ready scripts. If the agent has to write the scripts itself, leave out the "deny" lines for editing `tools/*`, `jobs/*`, `.claude/*` and `.opencode/*` until all the tests have passed. To update a script later, a person takes them out for that time.
+- HyperFrames is not on the "allow" list. OpenCode has no sandbox, so it asks you before it makes a video.
 - Never start this folder with `--auto`. It says yes to everything that is not on the "deny" list.
 
 **A second lock, outside the folder.** OpenCode also has "policies". A policy in your own settings file, `~/.config/opencode/opencode.json`, is stronger than anything written in the project folder. So even a changed project file should not open these:
@@ -107,7 +132,7 @@ This takes the place of `.claude/settings.json` in Step 4. The rules are read fr
 
 This applies to every OpenCode folder on the computer. OpenCode's page shows this order for model providers and not for files, so test it (section 9).
 
-**The same limit as in Claude Code:** these locks stop the agent's own tools and the commands as written. They do not stop a new script from opening the same file. So read what the agent asks for before you say yes to a command that you do not know.
+**Weaker than Claude Code here:** OpenCode has no sandbox. These locks stop the agent's own tools and the commands as written. They do not stop a new program, which you allow, from reading the approval key. So read what the agent asks for before you say yes to a command that you do not know.
 
 ## 4. The rules file
 
@@ -132,7 +157,7 @@ HyperFrames' skills are installed in `.claude/skills`, and OpenCode reads that f
 | `/stop-posting` | `stop posting` | Nothing more goes out |
 | `/start-posting`, then `/start 5150` | `start posting`, `start 5150` | Posting begins again |
 
-**Never type the number without the slash command.** A normal message goes to the AI, which would then know the number.
+**Never type the number without the slash command.** A normal message goes to the AI, which would then know the number. With the ready scripts, the number then stops working at once, and nothing is approved. Ask for a new one.
 
 Everything else is normal conversation, as in the main guide.
 
@@ -261,7 +286,7 @@ All four are free. The tests are from December 2026, by a few people, and none w
    ```
 
    Add `--spec-type draft-dflash2` for more speed. It loads a small helper model of 1.6 to 3 GB.
-3. Tell OpenCode where it is. Add this part to `opencode.json`:
+3. Tell OpenCode where it is. Open `opencode.json` in a text editor and add this part yourself, because the agent may not change that file:
 
    ```json
    "model": "local/glimmer",
@@ -282,7 +307,7 @@ All four are free. The tests are from December 2026, by a few people, and none w
 
 4. Start `opencode`, type `/models` and choose glimmer. For the weekly job, write `WEEKLY_MODEL: local/glimmer` in `config.md`.
 
-- **Not enough memory?** Use 32768 in place of 65536, in both places. Without `-c` it reserves memory for a very long text, about 47 GB.
+- **With 96 or 128 GB** you can use 131072 in place of 65536, in both places. **Not enough memory?** Use 32768. Without `-c` it reserves memory for a very long text, about 47 GB.
 - **"Unknown model architecture"** means that your llama.cpp is too old. Update it.
 - **Is it using the graphics card?** The first lines in the window name the card. If they say 0 layers, it runs on the processor and is very slow.
 - **Two models, one address:** llama.cpp can also work as a router. Write both models in a file `models.ini`, start `llama-server --models-preset models.ini --port 8080`, and OpenCode picks one by its name. Each change loads the model again, which takes time. If memory is short, add `--models-max 1`.
@@ -319,13 +344,16 @@ We have not run any of these four ourselves. The commands are from the makers' p
 
 | Computer | Price seen | Qwen4-35B-A3B | Muse Glimmer 1.5 | Pick it when |
 |---|---|---|---|---|
-| **Mac mini M5 Pro, 48 GB (our pick)** | USD 2,299 | 70 to 100 | 15 to 23 | You want both models, little noise and an easy setup |
-| Mac Studio M5 Max, 64 GB | USD 3,799 | 90 to 130 | 31 to 67 | You use the agent all day, or run several brands |
-| Mini PC with Ryzen AI Max+ 395, 64 GB, such as GMKtec EVO-X2 | About USD 2,200 | 41 to 109 | Not found. Slow, we expect | You want Linux or Windows, and mostly Qwen4 |
-| GB10 box, 128 GB, such as ASUS Ascent GX10 or NVIDIA DGX Spark | USD 5,999 to 6,950 | 54 to 105 | 40 to 52, in one window | You want Glimmer at a steady speed, bigger models, or many people at once. If you already have one, use it |
+| **GB10 box, 128 GB (our pick for Linux)**, such as ASUS Ascent GX10 or NVIDIA DGX Spark | USD 5,999 to 6,950 | 54 to 105 | 40 to 52, in one window | You want a small Linux box that only does this, with room for bigger models |
+| **Mac Studio M5 Ultra, 96 GB (our pick for a Mac)** | From USD 5,499 | 160 to 380 | About 57 | You want the fastest one here, and little work to set it up |
+| Mac Studio M5 Max, 64 GB | USD 3,799 | 90 to 130 | 31 to 67 | You want to spend less, and it still runs both |
+| Mac mini M5 Pro, 48 GB | USD 2,299 | 70 to 100 | 15 to 23 | The lowest price that still runs both |
+| Mini PC with Ryzen AI Max+ 395, 64 GB, such as GMKtec EVO-X2 | About USD 2,200 | 41 to 109 | Not found. Slow, we expect | Linux or Windows for less money, mostly with Qwen4 |
 | Mac mini M6, 32 GB | From USD 899 with 16 GB. 32 GB costs more | Does not fit well | About 9 | Not our pick: too slow for an agent |
 
-- The speeds are tokens (pieces of words) a second. They come from different testers and settings, some with a helper model that makes it faster, so compare them only roughly. The author's own figure for Glimmer on a GB10 is 40 to 51, in one window. The other numbers are from published tests.
+**Why 96 or 128 GB?** Both models also run with less. With more memory the agent can keep a longer text in mind, you can load both models at once, and next year's bigger models may still fit.
+
+- The speeds are tokens (pieces of words) a second. They come from different testers and settings, some with a helper model that makes it faster, so compare them only roughly. The author's own figure for Glimmer on a GB10 is 40 to 51, in one window. The other numbers are from published tests. Glimmer on the M5 Ultra is one person's test, on a Mac Studio whose memory size may differ.
 - An agent reads a lot before it writes, so it feels slower than these numbers.
 - Qwen4 uses only a part of the model for each word, so it is fast on all of these. Glimmer uses the whole model each time, so it needs fast memory. On Meta's own test Glimmer is better at agent work.
 - Prices are for the US, before tax, seen in October to December 2026. Look again before you buy.
@@ -350,19 +378,33 @@ permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: read, resource: "*", effect: allow }
   - { action: read, resource: "*.env", effect: deny }
-  - { action: read, resource: "*.env.*", effect: deny }
+  - { action: read, resource: "*.env.tmp*", effect: deny }
   - { action: read, resource: "*pending.json", effect: deny }
+  - { action: read, resource: "*.social-approval*", effect: deny }
+  - { action: read, resource: "*google-reports*", effect: deny }
   - { action: glob, resource: "*", effect: allow }
   - { action: skill, resource: "*", effect: allow }
   - { action: edit, resource: "content/*", effect: allow }
   - { action: edit, resource: "reports/*", effect: allow }
+  - { action: edit, resource: "reports/publish-log.jsonl", effect: deny }
+  - { action: edit, resource: "reports/last-run/*", effect: deny }
+  - { action: edit, resource: "reports/alerts-sent.json", effect: deny }
+  - { action: edit, resource: "reports/ai-spend.tsv", effect: deny }
+  - { action: edit, resource: "reports/results.tsv", effect: deny }
+  - { action: edit, resource: "reports/analytics-*", effect: deny }
+  - { action: edit, resource: "reports/WEEK-*", effect: deny }
+  - { action: edit, resource: "reports/MONTH-*", effect: deny }
+  - { action: edit, resource: "reports/platform-pause.json", effect: deny }
+  - { action: edit, resource: "reports/threads-key.json", effect: deny }
+  - { action: edit, resource: "content/*tools/*", effect: deny }
+  - { action: edit, resource: "reports/*tools/*", effect: deny }
   - { action: edit, resource: "calendar.tsv", effect: allow }
   - { action: shell, resource: "node tools/fetch_products.mjs *", effect: allow }
-  - { action: shell, resource: "node tools/finish_media.mjs *", effect: allow }
   - { action: shell, resource: "node tools/check_calendar.mjs", effect: allow }
+  - { action: shell, resource: "node tools/report.mjs --quiet *", effect: allow }
+  - { action: shell, resource: "node tools/finish_media.mjs *", effect: allow }
   - { action: shell, resource: "node tools/ai_clip.mjs *", effect: allow }
   - { action: shell, resource: "node tools/ai_sound.mjs *", effect: allow }
-  - { action: shell, resource: "npx hyperframes render *", effect: allow }
 ---
 
 Follow every rule in CLAUDE.md. You prepare drafts. You never publish and never approve.
@@ -370,7 +412,7 @@ Follow every rule in CLAUDE.md. You prepare drafts. You never publish and never 
 
 The first line forbids everything, also Chrome and any other connector. Only the lines below it open something. Searching inside files (`grep`) stays closed, because it could show what is in `.env`.
 
-In `jobs/run.sh`, replace the `claude -p` command, which runs over several lines, with this one:
+The ready scripts do the rest by themselves when `config.md` says `AGENT: opencode`. Only without them: in `jobs/run.sh`, replace the `claude -p` command, which runs over several lines, with this one:
 
 ```bash
 opencode run --standalone --agent weekly "$(cat jobs/weekly-drafts.md)" \
@@ -431,5 +473,5 @@ Read on 25 December 2026, most as copies saved on 24 December.
 - DeepSeek with OpenCode: https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/
 - Muse Glimmer 1.5, memory and commands: https://flaviocopes.com/muse-glimmer-1-5/ (an article)
 - Muse Glimmer 1.5 against Qwen 4, one person's test: https://akitaonrails.com/en/2026/12/19/muse-glimmer-1-5-the-new-king-of-local-open-weight-models/
-- Speeds and prices of the computers: https://llmcheck.net/blog/muse-glimmer-1-5-mac/, https://llmcheck.net/models/qwen4-35b-a3b-on-m5-pro/, https://www.olares.com/benchmarks/models/muse-glimmer-1.5-30b, https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/, https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html, https://adigitalboom.com/guides/mac-mini-vs-mac-studio/, https://physicalailab.io/en/nvidia-dgx-spark-price-specs-buy/, https://computingforgeeks.com/ryzen-ai-max-395-mini-pc-comparison/
+- Speeds and prices of the computers: https://llmcheck.net/blog/muse-glimmer-1-5-mac/, https://llmcheck.net/models/qwen4-35b-a3b-on-m5-pro/, https://www.olares.com/benchmarks/models/muse-glimmer-1.5-30b, https://gpuwerk.com/blog/qwen4-35b-a3b-dgx-spark/, https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html, https://adigitalboom.com/guides/mac-mini-vs-mac-studio/, https://libre-software.net/ai/qwen4-35b-a3b-mac-studio-m5-ultra/, https://llmcheck.net/benchmarks, https://physicalailab.io/en/nvidia-dgx-spark-price-specs-buy/, https://computingforgeeks.com/ryzen-ai-max-395-mini-pc-comparison/
 - Qwen4-35B-A3B: https://vdf.ai/blog/qwen-4/ and https://enjoy.dev/blog/qwen4-35b-a3b/ (articles)

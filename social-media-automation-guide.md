@@ -1,6 +1,6 @@
 # Social media automation using Claude Code and OpenCode: setup guide for any brand and any country
 
-Last updated: 25 December 2026 (version 8.3)
+Last updated: 25 December 2026 (version 8.4)
 
 It runs on the brand's own computer, with the brand's own accounts.
 
@@ -108,8 +108,8 @@ The automation can stop without a sound: the computer sleeps, the internet is do
 | If something looks wrong | `What failed or is late, and what must I do?` |
 | Every day, to be sure the agents run | `Did all jobs run today? Show me the last time of each one.` |
 | Friday | `Is next week ready and approved?` |
-| Monday | `Show the weekly report.` |
-| The 8th of the month | `Show the monthly report.` |
+| Monday evening | `Show the weekly report.` |
+| The 8th of the month, in the evening | `Show the monthly report.` |
 
 A good answer is short: each post of today with its link, the last time that each job ran, what needs you, and **what the agent could not check**.
 
@@ -163,7 +163,7 @@ The AI model comes on top: see the next table. A heavy week may need a higher pl
 |---|---|---|---|---|
 | **Our pick** | Claude Code | **Claude Pro is the minimum plan.** Sonnet 5.6 or newer to set up and change the scripts, Haiku 5.5 or newer for the weekly job | USD 20 a month, or USD 17 a month if you pay for a year | You want the least trouble |
 | **Cheapest online** | OpenCode | **DeepSeek Flash** (V4.1), through DeepSeek's API | You pay for each use, for 1 million tokens: USD 0.15 to 0.30 in, USD 0.60 to 1.20 out. We expect a few dollars a month or less, but have not measured it | You want the lowest cost |
-| **On your own computer** | OpenCode | **Muse Glimmer 1.5** (Meta, 30B, 18 December 2026), or **Qwen4-35B-A3B** (3 December 2026) | USD 0 for the model, but it needs a strong computer: our pick is a Mac mini M5 Pro with 48 GB, about USD 2,299 | The brand's texts must not leave the computer |
+| **On your own computer** | OpenCode | **Muse Glimmer 1.5** (Meta, 30B, 18 December 2026), or **Qwen4-35B-A3B** (3 December 2026) | USD 0 for the model, but it needs a strong computer: our picks are a GB10 with 128 GB or a Mac Studio with 96 GB, from about USD 5,500. It starts at about USD 2,200 | The brand's texts must not leave the computer |
 
 - **Claude Pro has a usage limit** that all your Claude work shares. Haiku uses less of it than Sonnet. If the weekly job stops at the limit, use Claude Max (from USD 100 a month) or run the job at a quiet time.
 - **Choose the model in Claude Code:** type `/model sonnet` before you set up or change scripts. The weekly job uses Haiku by itself (Step 11). `sonnet` and `haiku` always mean the newest version, so you do not have to change them later.
@@ -204,10 +204,10 @@ The table above is for an AI that works online (Claude or DeepSeek). For a local
 
 | | Computer | Price seen | Runs the model with |
 |---|---|---|---|
-| **Our pick** | Mac mini M5 Pro, 48 GB | USD 2,299 | oMLX |
-| Faster | Mac Studio M5 Max, 64 GB | USD 3,799 | oMLX |
-| Linux or Windows, mostly for Qwen4 | Mini PC with Ryzen AI Max+ 395, 64 GB | About USD 2,200 | llama.cpp |
-| Steady speed with Glimmer, or bigger models | GB10 box, 128 GB | USD 5,999 to 6,950 | llama.cpp |
+| **Our pick for Linux** | GB10 box, 128 GB, such as ASUS Ascent GX10 or NVIDIA DGX Spark | USD 5,999 to 6,950 | llama.cpp |
+| **Our pick for a Mac** | Mac Studio M5 Ultra, 96 GB | From USD 5,499 | oMLX |
+| Less money | Mac Studio M5 Max, 64 GB | USD 3,799 | oMLX |
+| Lowest price that still works | Mac mini M5 Pro, 48 GB, or a mini PC with Ryzen AI Max+ 395, 64 GB | About USD 2,200 to 2,300 | oMLX, or llama.cpp on the mini PC |
 
 Speeds, setup and an easier way with Ollama: [guide-opencode.md](guide-opencode.md), section 7.
 
@@ -307,8 +307,8 @@ If the country has more than one time zone, choose the one where most customers 
 
 **The rest:**
 
-- Account names, exactly as the live accounts show them: `FACEBOOK_PAGE`, `INSTAGRAM_ACCOUNT` and `TIKTOK_ACCOUNT`.
-- `THREADS` and `YOUTUBE`: yes or no (start both with no, and turn them on when Facebook and Instagram run well), with `THREADS_ACCOUNT` and `YOUTUBE_CHANNEL`.
+- Account names, exactly as the live accounts show them: `FACEBOOK_PAGE`, `INSTAGRAM_ACCOUNT` and `TIKTOK_ACCOUNT`. Also `FACEBOOK_PAGE_ID`, the number of the Page (open the Page, then About, then Page transparency), because two Pages can have the same name.
+- `THREADS` and `YOUTUBE`: yes or no (start both with no, and turn them on when Facebook and Instagram run well), with `THREADS_ACCOUNT` and `YOUTUBE_CHANNEL`. The last one is the channel's id, which starts with `UC` (YouTube, Settings, Advanced settings).
 - `REDDIT`: yes or no (start with no), `REDDIT_ACCOUNT` and `REDDIT_COMMUNITIES` ([guide-reddit.md](guide-reddit.md), section 3).
 - `META_API_VERSION`: the newest version that the app dashboard offers.
 - `APPROVER` and `BACKUP_APPROVER`.
@@ -341,7 +341,7 @@ Secrets (tokens, API keys, webhook addresses) go into a file called `.env`. Make
 
 If the computer is not ready yet, follow [guide-install.md](guide-install.md) with the person first. Then run the checks in its section 6: Node.js (22.19 or newer), FFmpeg, Git, Google Chrome, time zone and sleep.
 
-Sign in to Claude Code with `/login`: Chrome does not work with an API key. On Windows, add `"PowerShell"` to the `deny` list in Step 4.
+Sign in to Claude Code with `/login`: Chrome does not work with an API key.
 
 Video tool: HyperFrames (open source, makes MP4 videos from web pages on this computer).
 
@@ -417,38 +417,132 @@ social-brand-xx/
 
 ```json
 {
+  "env": {
+    "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1"
+  },
+  "disableAutoMode": "disable",
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [ {
-        "type": "command",
-        "command": "node",
-        "args": ["${CLAUDE_PROJECT_DIR}/.claude/hooks/chat.mjs"],
-        "timeout": 60,
-        "onFailure": "block"
-      } ] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/chat.mjs"
+            ],
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      }
     ]
   },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "node tools/fetch_products.mjs *",
+      "node tools/daily_check.mjs *",
+      "node tools/reddit_open.mjs *",
+      "node tools/ai_clip.mjs *",
+      "node tools/ai_sound.mjs *",
+      "node tools/alert.mjs *",
+      "node tools/publish.mjs *",
+      "node tools/backup.mjs",
+      "node tools/youtube_login.mjs",
+      "node tools/refresh_threads_token.mjs *",
+      "node tools/read_comments.mjs",
+      "node tools/read_results.mjs",
+      "node tools/read_analytics.mjs *",
+      "node tools/report.mjs *",
+      "node tools/check_setup.mjs"
+    ],
+    "network": {
+      "allowedDomains": [
+        "cdn.jsdelivr.net",
+        "fonts.googleapis.com",
+        "fonts.gstatic.com"
+      ]
+    },
+    "filesystem": {
+      "denyRead": [
+        "~/.social-approval",
+        "~/Documents",
+        "~/Desktop",
+        "~/Downloads",
+        "~/Pictures"
+      ],
+      "denyWrite": [
+        "./approvals.json",
+        "./pending.json",
+        "./tools",
+        "./jobs",
+        "./.claude",
+        "./.opencode",
+        "./opencode.json",
+        "./CLAUDE.md",
+        "./config.md"
+      ],
+      "allowWrite": [
+        "~/.cache/hyperframes",
+        "~/.hyperframes"
+      ]
+    }
+  },
   "permissions": {
+    "disableBypassPermissionsMode": "disable",
     "allow": [
       "Edit(content/**)",
       "Edit(calendar.tsv)",
       "Edit(reports/**)",
       "Bash(node tools/fetch_products.mjs *)",
-      "Bash(node tools/finish_media.mjs *)",
       "Bash(node tools/check_calendar.mjs)",
       "Bash(node tools/daily_check.mjs --quiet)",
+      "Bash(node tools/report.mjs --quiet *)",
+      "Bash(node tools/finish_media.mjs *)",
       "Bash(node tools/reddit_open.mjs *)",
       "Bash(npx hyperframes render *)"
     ],
     "deny": [
+      "PowerShell",
       "Read(./.env)",
+      "Read(./.env.tmp*)",
       "Edit(./.env)",
       "Edit(./approvals.json)",
       "Read(./pending.json)",
       "Edit(./pending.json)",
-      "Bash(node .claude/hooks/chat.mjs *)",
+      "Edit(./reports/publish-log.jsonl)",
+      "Edit(./reports/last-run/**)",
+      "Edit(./reports/alerts-sent.json)",
+      "Edit(./reports/ai-spend.tsv)",
+      "Edit(./reports/results.tsv)",
+      "Edit(./reports/analytics-*)",
+      "Edit(./reports/WEEK-*)",
+      "Edit(./reports/MONTH-*)",
+      "Edit(./reports/platform-pause.json)",
+      "Edit(./reports/threads-key.json)",
+      "Edit(./content/**/tools/**)",
+      "Edit(./reports/**/tools/**)",
+      "Read(~/.social-approval/**)",
+      "Edit(~/.social-approval/**)",
+      "Read(~/.config/social-*/**)",
+      "Edit(~/.config/social-*/**)",
+      "Bash(*chat.mjs*)",
+      "Bash(*.env*)",
+      "Bash(*approvals.json*)",
+      "Bash(*pending.json*)",
+      "Bash(*social-approval*)",
+      "Bash(*google-reports*)",
+      "Bash(*STOP.txt*)",
       "Bash(node tools/publish.mjs)",
-      "Bash(node tools/publish.mjs --live *)"
+      "Bash(*publish.mjs*--live*)",
+      "Edit(./tools/**)",
+      "Edit(./jobs/**)",
+      "Edit(./.claude/**)",
+      "Edit(./.opencode/**)",
+      "Edit(./opencode.json)"
     ]
   }
 }
@@ -456,17 +550,23 @@ social-brand-xx/
 
 Write the chat program (Step 7) before you add the `hooks` part. While the file is missing, that part blocks every message in this folder.
 
-Test each `deny` line: ask Claude to do it, and confirm it is refused.
+This block fits the ready scripts. **If you write the scripts yourself,** leave out `./tools` and `./jobs` in `denyWrite`, and the last five lines of `deny`, until all the tests in Step 11 have passed. To update a script later, a person takes them out for that time.
 
-When all the tests in Step 11 have passed, add these lines to the `deny` list too, so that a working script is not changed by accident. Take them out only while a person is there to update a script.
+Test the `deny` lines: ask Claude to do it, and confirm it is refused.
 
-```json
-"Edit(./tools/publish.mjs)",
-"Edit(./.claude/hooks/chat.mjs)",
-"Edit(./.claude/settings.json)"
-```
+**The sandbox.** The `sandbox` part turns on Claude Code's own sandbox. Programs that Claude writes then cannot read the approval key, and cannot change the approvals, the scripts or the rules.
 
-**What these locks can and cannot do.** They stop Claude's own file tools and the commands as written. They do not stop another script from opening the same file. The stronger protection is in Step 11: the weekly job may run only the few commands on its list. So never give that job plain `Bash`, and do not run this folder in a mode that skips permission checks.
+| Where | Sandbox |
+|---|---|
+| Linux, and WSL2 on Windows | Yes, after `sudo apt-get install bubblewrap socat` |
+| Mac | Yes, nothing to install. Not tested by us |
+| Windows without WSL2 | No |
+| OpenCode, everywhere | No |
+
+- It needs Claude Code 2.1.295 or newer. `node tools/check_setup.mjs` says whether it works. Run it after every update, because Claude Code goes on without a sandbox if it cannot start one.
+- Auto mode and the mode without questions are off in this folder.
+
+**What this can and cannot do.** A 4-digit number cannot stop a program that has full control of your user account, and the maker of Claude Code says that its sandbox is not a complete security border. Where there is no sandbox, only the question "may I run this command?" protects the approvals. So never allow a command that you do not understand, and never run this folder in a mode that skips questions.
 
 ### Step 5: write `brand.md`
 
@@ -521,6 +621,7 @@ Next to each caption file, save a small file with the same name and `.meta.json`
 
 - `photo_source`: `brand`, or `customer` for a customer's photo, video or review. `customer` needs a `P-` number in `notes`. Needed for every post with a file.
 - `music_source`: `none`, `music_via` (as `MUSIC_VIA` says) or `other`. `other` needs an `M-` number in `notes`. Needed for every video.
+- An AI picture needs the word AI in its text on Facebook and Threads, such as "Picture made with AI".
 - `media_urls`: the public address of each picture for Instagram, and of each picture or video for Threads.
 - Several files in one cell of `calendar.tsv` are separated by a semicolon.
 
@@ -548,8 +649,10 @@ Rules for the program:
 - A number works once, for 24 hours, and dies after five wrong tries.
 - A post with a mistake is listed with the mistake, and cannot be approved.
 - A second `show next week` marks what is new or changed, and asks approval only for that.
-- It refuses `show`, `approve` and `start` when the environment has `SOCIAL_JOB=1` (the weekly job sets it), when `permission_mode` is `dontAsk` or `bypassPermissions`, or when the message has any other words.
+- It refuses `show`, `approve` and `start` when the environment has `SOCIAL_JOB=1` (the weekly job sets it), when `permission_mode` is anything other than `default`, `plan` or `acceptEdits`, when Claude's own shell started it, or when the message has any other words.
 - `approvals.json` and `pending.json` are sealed with the same key, which lies in the person's home folder and not in this one. If a program or a person edits these files, no approval counts. A plain salted hash is not enough: there are only 10,000 numbers, and a computer tries them all at once.
+- What went out is also written beside the key. If the same post comes back at another time, the list says `CAREFUL`, or refuses it.
+- `stop posting` is remembered beside the key too. It holds even if `STOP.txt` disappears.
 - The number appears only in the chat answer, never in `review.html` or a report, because Claude can read those.
 
 **Why the number is needed.** Claude Code also runs this program for messages that no person typed, such as a repeating task that Claude itself set up. So the words "approve week" alone would not prove that a person wrote them. The number is shown to the person and is not given to Claude, so only someone who has just been shown the posts can type it. (Claude Code keeps a log of the chat on the computer, and the number is in it. That is why it works only once, and why rule 3 forbids looking for it.) If the program is missing or not running, nothing is approved, because Claude cannot write `approvals.json`.
@@ -763,7 +866,7 @@ If a platform shows a pop-up about new terms, the account owner reads it and dec
 | B. Publisher | Every 10 minutes | No | Only approved posts |
 | C. Daily check | Every day 18:00 | No | No |
 | D. Backup | Friday 19:00 | No | No |
-| E. Reports | Monday 09:00, and the 8th 09:00 | No | No |
+| E. Reports | Monday 17:45, and the 8th 17:45 | No | No |
 
 **A. Weekly drafts.** Write `jobs/weekly-drafts.md` with the instruction: "Follow reports/PLAN-<month>.md and social-media-automation-guide.md steps 6 to 8 for next Monday to Sunday. Add rows as draft. Do not use Chrome. If AI_VIDEO_VIA is flow, write each scene idea in content/<date>/clip.md and add a line that starts with CLIPS TO MAKE to reports/NEXT-WEEK.md. Write reports/NEXT-WEEK.md listing what the approver must check."
 
@@ -787,7 +890,7 @@ touch jobs/started
 
 claude -p "$(cat jobs/weekly-drafts.md)" --model haiku --append-system-prompt-file CLAUDE.md \
   --strict-mcp-config --permission-mode dontAsk \
-  --allowedTools "Read,Glob,Grep,Edit(content/**),Edit(calendar.tsv),Edit(reports/**),Bash(node tools/fetch_products.mjs *),Bash(node tools/finish_media.mjs *),Bash(node tools/check_calendar.mjs),Bash(node tools/ai_clip.mjs *),Bash(node tools/ai_sound.mjs *),Bash(npx hyperframes render *)" \
+  --allowedTools "Edit(content/**),Edit(calendar.tsv),Edit(reports/**),Bash(node tools/fetch_products.mjs *),Bash(node tools/finish_media.mjs *),Bash(node tools/check_calendar.mjs),Bash(node tools/report.mjs --quiet *),Bash(node tools/ai_clip.mjs *),Bash(node tools/ai_sound.mjs *),Bash(npx hyperframes render *)" \
   > "reports/weekly-$(date +%F).log" 2>&1
 code=$?
 
@@ -806,6 +909,8 @@ fi
 ```
 
 `--model haiku` uses the newest Haiku, which is fast and uses less of the plan. If the drafts are too weak, change it to `sonnet`.
+
+`Read` is not on the list on purpose: Claude Code then reads only inside this folder. Take out `npx hyperframes render` where there is no sandbox. The job then writes `VIDEOS TO RENDER`, and you type "render the videos".
 
 Two of these flags matter for safety:
 
@@ -839,7 +944,7 @@ Also write `tools/alert.mjs`. If the alert itself cannot be sent, write that in 
 - `BACKUP_FOLDER` must be private: a second drive, or a cloud folder shared with nobody. Never a public link and never a public GitHub repository, because the folder holds unpublished offers.
 - Keys are not backed up. If the computer breaks, the owners make new ones. That is safer, and takes about half an hour.
 
-**E. Reports.** `tools/report.mjs --week` and `--month` (plain code, no AI, Step 13). Each sends one alert with the headline. If it runs twice, it never overwrites suggestions that are already there.
+**E. Reports.** `tools/report.mjs --week` and `--month` (plain code, no AI, Step 13). Each sends one alert with the headline. Claude's suggestions stand in their own file, `reports/SUGGESTIONS-2027-03.md`, so a report that runs twice never loses them.
 
 **To restore on a new computer:** unzip the newest file, **create `STOP.txt` first**, do Step 2 and Step 9.1 again, run `npm ci`, and compare the calendar with the live accounts. A post that went out after the backup must be marked `live` by hand, or it could go out twice. The key that seals the approvals is not in the backup, so approve the open posts again. Then type `start posting`.
 
@@ -850,8 +955,8 @@ Schedule on Mac or Linux (`chmod +x jobs/run.sh`, then `crontab -e`; use the rea
 */10 * * * *  cd /path/to/social-brand-xx && /path/to/node tools/publish.mjs --live
 0 18 * * *    cd /path/to/social-brand-xx && /path/to/node tools/daily_check.mjs
 0 19 * * 5    cd /path/to/social-brand-xx && /path/to/node tools/backup.mjs
-0 9 * * 1     cd /path/to/social-brand-xx && /path/to/node tools/report.mjs --week
-0 9 8 * *     cd /path/to/social-brand-xx && /path/to/node tools/report.mjs --month
+45 17 * * 1   cd /path/to/social-brand-xx && /path/to/node tools/report.mjs --week
+45 17 8 * *   cd /path/to/social-brand-xx && /path/to/node tools/report.mjs --month
 0 10 * * 1    cd /path/to/social-brand-xx && /path/to/node tools/refresh_threads_token.mjs   # only if Threads is on
 ```
 
@@ -864,6 +969,8 @@ schtasks /Create /SC WEEKLY /D THU /ST 09:00 /TN "social-brand-xx-weekly-drafts"
 schtasks /Create /SC MINUTE /MO 10 /TN "social-brand-xx-publisher" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\publish.mjs --live"
 schtasks /Create /SC DAILY /ST 18:00 /TN "social-brand-xx-daily-check" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\daily_check.mjs"
 schtasks /Create /SC WEEKLY /D FRI /ST 19:00 /TN "social-brand-xx-backup" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\backup.mjs"
+schtasks /Create /SC WEEKLY /D MON /ST 17:45 /TN "social-brand-xx-weekly-report" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\report.mjs --week"
+schtasks /Create /SC MONTHLY /D 8 /ST 17:45 /TN "social-brand-xx-monthly-report" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\report.mjs --month"
 schtasks /Create /SC WEEKLY /D MON /ST 10:00 /TN "social-brand-xx-threads-token" /TR "cmd /c cd /d C:\social\social-brand-xx && node tools\refresh_threads_token.mjs"
 ```
 
@@ -972,12 +1079,12 @@ Every link gets tags, for example:
 | Report | When | File | What it tells you | Type |
 |---|---|---|---|---|
 | Daily | Every day 18:00 | `reports/TODAY.md` | What went out, what failed or is late, what needs you | "How is social media today?" |
-| Weekly | Monday 09:00 | `reports/WEEK-2027-W10.md` | Results of each platform, the three best and three worst posts, visits and orders | "Show the weekly report" |
-| Monthly | The 8th, 09:00 | `reports/MONTH-2027-03.md` | The month against the plan and against the month before, what was spent on AI, and **suggestions for next month** | "Show the monthly report" |
+| Weekly | Monday 17:45 | `reports/WEEK-2027-W09.md` | Results of the week before, for each platform, the three best and three worst posts, visits and orders | "Show the weekly report" |
+| Monthly | The 8th, 17:45 | `reports/MONTH-2027-03.md` | The month against the plan and against the month before, what was spent on AI, and **suggestions for next month** | "Show the monthly report" |
 
 `tools/report.mjs` (plain code, no AI) collects the numbers and writes the tables, so that no number is made up. Claude writes only the suggestions. The monthly report comes on the 8th, because by then every post of the month has had seven days.
 
-The numbers come from the platforms and the shop only. With `RESULTS: api`, `tools/read_results.mjs` (plain code) reads them through the official connections, seven days after each post, so that every post had the same time. With `manual`, the report lists what is needed, the person reads it out from each app, and Claude fills it in with a mark that a person gave it. TikTok and Reddit are always manual. A missing number is shown as missing, with the reason, and never as 0. Visits and sales on the website can come from Google Analytics by themselves: [guide-google.md](guide-google.md), section 4.
+The numbers come from the platforms and the shop only. With `RESULTS: api`, `tools/read_results.mjs` (plain code) reads them through the official connections, seven days after each post, so that every post had the same time. With `manual`, the report lists what is needed, the person reads it out from each app, and Claude writes it in `reports/numbers-by-hand.tsv`. The report marks it with a star. Example: "TikTok of 2 March: 1200 views". TikTok and Reddit are always manual. A missing number is shown as missing, with the reason, and never as 0. Visits and sales on the website can come from Google Analytics by themselves: [guide-google.md](guide-google.md), section 4.
 
 The weekly and monthly reports hold:
 

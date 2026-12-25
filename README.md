@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.3)
+**Last updated:** 25 December 2026 (version 8.4)
 
 ## Choose your agent
 
@@ -17,7 +17,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 | What it is | Anthropic's coding agent | An open source coding agent |
 | Where you type | Terminal: `claude` | Terminal: `opencode` |
 | AI model | Sonnet 5.6 or newer to set up, Haiku 5.5 or newer for the weekly job | DeepSeek Flash (cheapest online), or a local model: Muse Glimmer 1.5 or Qwen4-35B-A3B |
-| Cost | Claude Pro is the minimum: USD 20 a month | The tool is free. DeepSeek Flash: we expect a few dollars a month or less, not measured. A local model is free, but needs a strong computer. Our pick is a Mac mini M5 Pro with 48 GB ([table](guide-opencode.md#a-model-on-your-own-computer)) |
+| Cost | Claude Pro is the minimum: USD 20 a month | The tool is free. DeepSeek Flash: we expect a few dollars a month or less, not measured. A local model is free, but needs a strong computer. Our picks are a GB10 with 128 GB or a Mac Studio with 96 GB ([table](guide-opencode.md#a-model-on-your-own-computer)) |
 | Steps | [Main guide](social-media-automation-guide.md) | [OpenCode guide](guide-opencode.md), newer and less tested |
 | Approving | Type `approve 4821` in the chat | Type `/approve 4821`, or use a second window |
 | Set up | [Claude Code docs](https://code.claude.com/docs/en/setup) | [OpenCode docs](https://opencode.ai/docs) |
@@ -28,7 +28,7 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included yet: they are written, and mistakes found in an independent check are being fixed. Until then, your agent writes and tests them on your computer by following the guide.
+Nothing has been tested with a real brand yet, so start with the two-week test in Step 12. The scripts are not included yet: they are written, the mistakes found in an independent check are fixed, and a second check comes next. Until then, your agent writes and tests them on your computer by following the guide.
 
 ## The guide
 
@@ -151,6 +151,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.4 | Computer for a local AI model: GB10 with 128 GB or Mac Studio with 96 GB. Stronger locks with a sandbox, and times and names that match the scripts |
 | 25 December 2026 | 8.3 | Local AI model: llama.cpp on Linux and Windows, oMLX on a Mac, Ollama as the easiest. A second computer table in the main guide |
 | 25 December 2026 | 8.2 | Which computer to buy for a local AI model: Mac mini, Mac Studio, mini PC or GB10 |
 | 25 December 2026 | 8.1 | Weekly and monthly reports, with suggestions that go into the next monthly plan |
