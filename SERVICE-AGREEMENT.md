@@ -2,7 +2,7 @@
 
 > This is the standard agreement for the [paid setup](README.md#want-it-set-up-for-you). It is here so that you can read it first. It is not an open offer: it binds nobody until both sides have filled in and signed their own copy. Please do not write your details in this file or in a GitHub issue.
 >
-> Version 1.1, 25 December 2026
+> Version 1.2, 25 December 2026
 
 ## 1. Key terms
 
@@ -26,6 +26,8 @@ The Client signs as a business, not as a consumer. If the Client is an agency, i
 ## 2. The work
 
 The Provider sets up the Automation for the brand, trains the Client’s team and supports it for 12 months. “The Automation” is the free project “Social media automation agents, using Claude Code and OpenCode”, with settings for the Client’s brand, on the Client’s computer.
+
+The setup, training and support are done remotely, by call and screen sharing. Visits are not included.
 
 ### Setup
 

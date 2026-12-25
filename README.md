@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.15)
+**Last updated:** 25 December 2026 (version 8.16)
 
 ## Want it set up for you?
 
@@ -27,6 +27,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 **What the price covers**
 
 - One brand in one country.
+- **Remote:** the setup, training and support are done remotely, by call and screen sharing. Visits are not included.
 - The setup, with training and a two-week test. The 12 months start after the setup is accepted.
 - **Updates to the agents**, whenever there is a new version during the 12 months.
 - Every month: one call, a check of the tools and keys, repairs, answers and small changes. All monthly work together is up to 10 hours.
@@ -181,6 +182,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.16 | The paid setup, training and support are remote |
 | 25 December 2026 | 8.15 | The paid service includes updates to the agents |
 | 25 December 2026 | 8.14 | The service agreement for the paid setup, and what the price covers |
 | 25 December 2026 | 8.13 | A PayPal link for the paid setup: the first year is paid upfront |
