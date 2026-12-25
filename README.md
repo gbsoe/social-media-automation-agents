@@ -8,7 +8,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 > **Read the [disclaimer](DISCLAIMER.md) before you use this project.** You use it at your own risk and are responsible for what you publish.
 
-**Last updated:** 25 December 2026 (version 8.8)
+**Last updated:** 25 December 2026 (version 8.9)
 
 ## Choose your agent
 
@@ -28,7 +28,7 @@ Pick one for each folder. The posting scripts are plain Node.js, so they stay th
 
 ## Status
 
-The scripts are included now. Two independent checks were made, and what they found is corrected, apart from the limits that the scripts' README names. The newest corrections have not had an independent check yet. **Nothing has been tested with a real brand or a real account,** so begin with a test account and the two-week test in Step 12.
+The scripts are included now. Two independent checks were made, and what they found is corrected, apart from the limits that the scripts' README names. **The author has tested it with the real social media accounts of one project.** The newest corrections (0.9.2) have not had an independent check yet, so begin with a test account and the two-week test in Step 12.
 
 The scripts need the folders `.claude` and `.opencode` inside `code`. If you do not see these two folders there, the last files are not uploaded yet: wait for them.
 
@@ -154,6 +154,7 @@ The full text applies: [DISCLAIMER.md](DISCLAIMER.md).
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 8.9 | The author has tested it with the real social media accounts of one project |
 | 25 December 2026 | 8.8 | The scripts are here, in the folder `code` (version 0.9.2, after two checks). Claude Code does not start without its sandbox. Notice about credit |
 | 25 December 2026 | 8.7 | Settings for a local AI model on a GB10 and a Mac Studio: one model, 128K of context, low thinking for daily work and medium for coding |
 | 25 December 2026 | 8.6 | Small corrections, so that the guide matches the scripts: AI labels, picture sizes, numbers in the reports |
