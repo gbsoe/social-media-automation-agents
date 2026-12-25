@@ -3,7 +3,7 @@
 Working code for the guide **Social media automation agents, using Claude Code and OpenCode**.
 Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe)). License: Apache 2.0, see `LICENSE` and `NOTICE`. Read the [disclaimer](https://github.com/gbsoe/social-media-automation-agents/blob/main/DISCLAIMER.md) before you use it.
 
-Version 0.9.2, 25 December 2026. Two independent checks were made, of 0.9.0 and of 0.9.1. What they found is corrected here, apart from the limits under "What stays open". The author has tested it with the real social media accounts of one project. **The newest corrections (0.9.2) have not had an independent check yet. Start with a test account, not with your brand.**
+Version 0.9.2, 25 December 2026. Two independent checks were made, of 0.9.0 and of 0.9.1. What they found is corrected here, apart from the limits under "What stays open". The author runs his own setup of this automation live with OpenCode, on the real social media accounts of one project. These scripts are newer than that setup. **Their newest corrections (0.9.2) have not had an independent check yet. Start with a test account, not with your brand.**
 
 An agent prepares the posts. A person approves them in the chat with a 4-digit number. A plain script without AI posts only what was approved. No npm packages are needed.
 
@@ -223,7 +223,7 @@ It takes one to two minutes. The tests make their own folder and pretend platfor
 ### Not covered by these tests
 
 - `failIfUnavailable` in the real Claude Code. It is written as Claude Code's own page says.
-- Real accounts. The tests here use pretend servers only; the author's own test with real accounts was separate. Begin with a dry run, then one post to a test account.
+- Real accounts. The tests here use pretend servers only; the author's own setup, which runs with real accounts, is separate. Begin with a dry run, then one post to a test account.
 - macOS and Windows, with their sandbox or without one. `jobs/run.ps1` was never started.
 - `cron` and Task Scheduler.
 - The weekly job with a real model, such as Haiku, Sonnet, DeepSeek or a local one.
