@@ -6,7 +6,7 @@ It works for any brand and any country. Everything that differs is a setting in 
 
 **Made by George B Sumantri ([@gbsoe](https://github.com/gbsoe))**
 
-**Last updated:** 25 December 2026 (version 7.5)
+**Last updated:** 25 December 2026 (version 7.6)
 
 ## Choose your agent
 
@@ -60,6 +60,21 @@ Nothing has been tested with a real brand yet, so start with the two-week test i
 | YouTube Shorts and longer videos | Automatic, after approval. Off until you turn it on |
 | TikTok | Prepared by the agent, scheduled by a person in TikTok Studio, once a week |
 | Reddit | Prepared by the agent. It opens in your Chrome, and a person clicks Post. Off until you turn it on |
+
+## Official API pages
+
+| Service | Used for | Official page | Steps in this guide |
+|---|---|---|---|
+| Facebook Page | Posts, photos, reels | [Posts](https://developers.facebook.com/documentation/pages-api/posts), [reels](https://developers.facebook.com/docs/video-api/guides/reels-publishing) | [guide-meta.md](guide-meta.md) |
+| Instagram | Photos, carousels, reels | [Content publishing](https://developers.facebook.com/documentation/instagram-platform/content-publishing) | [guide-meta.md](guide-meta.md) |
+| Threads | Text, photos, videos | [Get started](https://developers.facebook.com/documentation/threads/get-started), [create posts](https://developers.facebook.com/documentation/threads/create-posts) | [guide-meta.md](guide-meta.md) |
+| YouTube | Shorts and longer videos | [Upload a video](https://developers.google.com/youtube/v3/docs/videos/insert) | [guide-youtube.md](guide-youtube.md) |
+| TikTok | Rules only. This guide uses TikTok Studio, not the API | [Rules for posting apps](https://developers.tiktok.com/doc/content-sharing-guidelines) | [Main guide](social-media-automation-guide.md), Step 9.3 |
+| Reddit | No API. A person clicks Post | | [guide-reddit.md](guide-reddit.md) |
+| Google Analytics | Weekly visits and sales | [Run a report](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport) | [guide-google.md](guide-google.md) |
+| Google Ads | Paused ad drafts | [Create a campaign](https://developers.google.com/google-ads/api/docs/campaigns/create-campaigns), [access levels](https://developers.google.com/google-ads/api/docs/api-policy/access-levels) | [guide-google.md](guide-google.md) |
+| Gemini | AI video, music and voice | [Omni Flash](https://ai.google.dev/gemini-api/docs/omni), [prices](https://ai.google.dev/gemini-api/docs/pricing) | [guide-video-and-sound.md](guide-video-and-sound.md) |
+| DeepSeek | AI model for OpenCode | [Use it in OpenCode](https://api-docs.deepseek.com/quick_start/agent_integrations/opencode/), [prices](https://api-docs.deepseek.com/quick_start/pricing) | [guide-opencode.md](guide-opencode.md) |
 
 ## What you need
 
@@ -126,6 +141,7 @@ Read social-media-automation-guide.md and guide-opencode.md, and start with step
 
 | Date | Version | What changed |
 |---|---|---|
+| 25 December 2026 | 7.6 | A table with the official API page of each service, on this page |
 | 25 December 2026 | 7.5 | A two-minute daily check by hand, with short prompts for Claude Code and OpenCode, and a warning that reports made through Chrome can be incomplete |
 | 25 December 2026 | 7.4 | Google Analytics and Google Ads, step by step through the API or Chrome. Which folders to make on the computer. Signing in again when an account signs you out |
 | 25 December 2026 | 7.3 | Tools, plugins and MCP servers for Claude Code and OpenCode |
